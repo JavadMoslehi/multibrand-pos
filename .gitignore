@@ -1,65 +1,13 @@
-# Default ignore-all whitelist policy
-*
-
-# Project & build configuration
-!/.gitignore
-!/makefile
-!/Makefile
-!/*.sln
-!/*.vcxproj
-!/*.vcxproj.filters
-
-# Source & headers
-!/Inc/
-!/Inc/**/
-!/Inc/**
-!/Src/
-!/Src/**/
-!/Src/**
-
-# Tests
-!/tests/
-!/tests/**/
-!/tests/**
-
-# Terminal UI images & fonts
-!/images_and_fonts/
-!/images_and_fonts/images/
-!/images_and_fonts/images/**
-!/images_and_fonts/font/
-!/images_and_fonts/font/**
-
-# Exclude stray archives inside images folder
-images_and_fonts/images/*.rar
-images_and_fonts/images/*.zip
-
-# Build artifacts & IDE temporary files
+.vs/
+*.user
+obj_Sxx_*/
+out/
+Debug/
+Release/
 *.o
 *.obj
-*.a
-*.lib
-*.so
-*.dll
-*.exe
 *.elf
-*.bin
-*.map
-*.sys
 *.dasm
+*.map
 *.pdb
-*.ilk
-*.pch
-*.idb
-*.tlog
-*.log
-*.suo
-*.user
-*.vcxproj.user
-!/targets/
-!/targets/**
-!/switches/
-!/switches/**
-!/workspaces/
-!/workspaces/**
-!/docs/
-!/docs/*.md
+__pycache__/
