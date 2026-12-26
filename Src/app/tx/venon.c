@@ -81,6 +81,13 @@ bool venon_paid_amount(const venon_t *offer, const char *total,
 bool venon_select_credit(venon_t *offer, const char *total, bool use_credit)
 {
     char paid[MAXIMUM_NUMBER_OF_AMOUNT + 1];
+    /* Market 1 reports a balance but does not apply it to this purchase. */
+    if (offer && offer->market == '1') {
+        if (use_credit || !venon_total_valid(total) ||
+            (offer->credit[0] && !digit_count(offer->credit))) return false;
+        hps_zero_obj(offer->credit);
+        return true;
+    }
     if (!venon_paid_amount(offer, total, paid)) return false;
     if (use_credit) return offer->market == '2' && venon_total_valid(offer->credit);
     if (offer->market == '2') {

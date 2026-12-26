@@ -32,13 +32,13 @@ void business_setting_set_turning_ratings_setting(
 
 turning_ratings_setting business_setting_get_turning_ratings_setting(const business_setting *const self)
 {
-    static const turning_ratings_setting empty = { 0 };
+    static const turning_ratings_setting empty;
     return self ? self->turningRatingsSetting : empty;
 }
 
 business_setting *(business_setting_default)(business_setting *self)
 {
-    static const business_setting empty = { 0 };
+    static const business_setting empty;
     if (self) *self = empty;
     return self;
 }
@@ -88,7 +88,7 @@ bool (business_setting_equals)(const business_setting *a, const business_setting
 
 bool (business_setting_is_default)(const business_setting *self)
 {
-    static const business_setting empty = { 0 };
+    static const business_setting empty;
     return business_setting_equals(self, &empty);
 }
 

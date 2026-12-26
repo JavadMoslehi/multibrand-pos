@@ -1,5 +1,5 @@
 SDKDIRECTORY    = C:\PaxPayPro2014
-path      =$(SDKDIRECTORY)\build\gcc410\bin
+PATH      = $(SDKDIRECTORY)\build\gcc410\bin;$(PATH)
 NAME      = PaxMonitor
 GCCDIR    = $(SDKDIRECTORY)\build\gcc410
 GCCBIN    = $(GCCDIR)\bin
@@ -11,12 +11,14 @@ POSLIB    = s80api
 # GCC runtime headers are needed by all C targets. PAL adds the vendor SDK separately.
 COREINC   = -I.\Inc -isystem $(GCCDIR)\lib\gcc\arm-elf\4.1.0\include -isystem $(GCCDIR)\include -isystem $(GCCDIR)\arm-elf\include
 
+C89FLAGS  = -std=c89 -pedantic-errors
 ASM       = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) -Os -msoft-float -mlittle-endian -ffunction-sections -D_S80_POS $(PALINC) -c -Wall
-GCC       = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) -std=gnu99 -fno-builtin -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c -w
-PALINC    = $(COREINC) -I.\Src -I.\Src\pal\sdk -I$(SDKDIRECTORY)\include
-GCC_PAL   = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) -std=gnu99 -fno-builtin -Os -msoft-float -mlittle-endian -ffunction-sections -D_S80_POS $(PALINC) -c -w
-GCC_CORE  = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) -std=c99 -pedantic -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c -Wall -Wextra
-GCC_C89   = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) -std=c89 -pedantic-errors -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c -Wall -Wextra -ffreestanding -fno-builtin
+GCC       = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) $(C89FLAGS) -fno-builtin -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c
+# Search vendor headers after standard headers to avoid shadowing GCC stddef.h.
+PALINC    = $(COREINC) -I.\Src -I.\Src\pal\sdk -idirafter "$(LOCOBJ)\sdk89" -idirafter $(SDKDIRECTORY)\include -idirafter "$(DEVICE_DIR)\limits-tail"
+GCC_PAL   = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) $(C89FLAGS) -fno-builtin -Os -msoft-float -mlittle-endian -ffunction-sections -D_S80_POS $(PALINC) -c
+GCC_CORE  = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) $(C89FLAGS) -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c -Wall -Wextra
+GCC_C89   = $(GCCBIN)\arm-elf-gcc $(BUILD_DEFINE) $(C89FLAGS) -Os -msoft-float -mlittle-endian -ffunction-sections $(COREINC) -c -Wall -Wextra -ffreestanding -fno-builtin
 GCC_HPS   = $(GCC_C89)
 
 LINK      = $(GCCBIN)\arm-elf-ld -T$(POSLIBDIR)\mldscript_s80 -Map $(LOCOBJ)\$(NAME).map --gc-sections --cref -nostartfiles $(GCCLIB) -L$(POSLIBDIR)

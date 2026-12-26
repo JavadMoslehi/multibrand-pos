@@ -28,7 +28,7 @@
 extern "C" {
 #endif
 
-//#define NET_NONBLOCK
+/*#define NET_NONBLOCK */
 #define RET_SSL_CONNECTING	1
 #define RET_SSL_OK			0
 
@@ -285,7 +285,7 @@ typedef enum
 	CERT_ISSUER,   /* Cannot find the certificate issuer */
 	CERT_SELF_SIGN,/* The certificateis is self-signed */
     CERT_CA_ISSUER,/* the issuer of CA could not be found */
-	CERT_NA=100,   /* Unknown reason */
+	CERT_NA=100   /* Unknown reason */
 }CERT_INVAL_CODE;
 
 /*
@@ -362,7 +362,7 @@ int SslCertsSet(int s, SSL_BUF_T *cert_chains, int cert_chains_num,
 
 void SslGetVer(char str[10]);
 
-// Add only when added at the end to prevent the impact of previous commands
+/* Add only when added at the end to prevent the impact of previous commands */
 enum
 {
 	SSL_CMD_SET_REQ_CERT  = 1,
@@ -371,7 +371,7 @@ enum
 	SSL_CMD_SET_TLSEXT_SNI,
 	SSL_CMD_SET_TLSEXT_NOSIGALG,
 	SSL_CMD_SET_CERT_NOSELFSIG,
-	SSL_CMD_SET_NO_SESS_ID,
+	SSL_CMD_SET_NO_SESS_ID
 };
 
 int SslParaCtl(int s, int cmd, char *arg, int len);

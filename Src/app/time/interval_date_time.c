@@ -34,7 +34,7 @@ void interval_date_time_set_start_value(interval_date_time *const self, hps_date
 
 hps_datetime_t interval_date_time_get_start_value(const interval_date_time *const self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return self ? self->start : empty;
 }
 
@@ -45,7 +45,7 @@ void interval_date_time_set_end_value(interval_date_time *const self, hps_dateti
 
 hps_datetime_t interval_date_time_get_end_value(const interval_date_time *const self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return self ? self->end : empty;
 }
 
@@ -65,7 +65,7 @@ void interval_date_time_set_end(interval_date_time *iv, short y, char m, char d,
 
 interval_date_time *(interval_date_time_default)(interval_date_time *self)
 {
-    static const interval_date_time empty = { 0 };
+    static const interval_date_time empty;
     if (self) *self = empty;
     return self;
 }
@@ -117,7 +117,7 @@ bool (interval_date_time_equals)(const interval_date_time *a, const interval_dat
 
 bool (interval_date_time_is_default)(const interval_date_time *self)
 {
-    static const interval_date_time empty = { 0 };
+    static const interval_date_time empty;
     return interval_date_time_equals(self, &empty);
 }
 

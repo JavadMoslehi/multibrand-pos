@@ -6,21 +6,23 @@
 #include "app/emv/kahroba.h"
 #include "pal/device/pal_system.h"
 
-//====================================================================================================================
+/*==================================================================================================================== */
 #include "app/customer/customer.h"
 #include "app/tx/transaction.h"
-//====================================================================================================================
+/*==================================================================================================================== */
 
 int kahroba_set_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* input_transaction) {
 	int i;
 	hps_cstr_bytes_field(date_time_string, unsigned char, 20) = { 0 };
-	////dateTime_toString(dateTime, dateTimeString, sizeof(dateTimeString));
-	//dateTime_toString(&inputTransaction->solarDateTime, dateTimeString, sizeof(dateTimeString));
-	date_time_to_string(&input_transaction->date_time.gregorian, date_time_string, sizeof(date_time_string));
+	/*//dateTime_toString(dateTime, dateTimeString, sizeof(dateTimeString)); */
+	/*dateTime_toString(&inputTransaction->solarDateTime, dateTimeString, sizeof(dateTimeString)); */
+	date_time_to_string(&input_transaction->date_time.gregorian, (char *)date_time_string, sizeof(date_time_string));
+	{
 	hps_cstr_bytes_field(date_string, unsigned char, 6) = { 0 };
-	string_substring_from_index_to_length(date_string, date_time_string, 2, 6);
+	string_substring_from_index_to_length((char *)date_string, (const char *)date_time_string, 2, 6);
+	{
 	hps_cstr_bytes_field(time_string, unsigned char, 6) = { 0 };
-	string_sub_string_from_index(time_string, date_time_string, 8);
+	string_sub_string_from_index((char *)time_string, (const char *)date_time_string, 8);
 
 	for (i = 0; i < output_tlvs_length; i++) {
 		if (tlv_getLength(&outputTlvs[i]) == 0) {
@@ -34,13 +36,13 @@ int kahroba_set_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* in
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, EMV_VALUE_TERMINAL_VERIFICATION_RESULT);
 				break;
 			case EMV_TAG_TRANSACTION_DATE:
-				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, date_string);
+				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, (const char *)date_string);
 				break;
 			case EMV_TAG_TRANSACTION_TYPE:
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, EMV_VALUE_TRANSACTION_TYPE);
 				break;
 			case EMV_TAG_AMOUNT_AUTHORISED:
-				//string_convertHexStringToUnsignedCharArray(temporary, &temporaryLength, EMV_VALUE_AMOUNT_AUTHORISED);
+				/*string_convertHexStringToUnsignedCharArray(temporary, &temporaryLength, EMV_VALUE_AMOUNT_AUTHORISED); */
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, input_transaction->amount);
 				break;
 			case EMV_TAG_AMOUNT_OTHER:
@@ -50,17 +52,17 @@ int kahroba_set_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* in
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, EMV_VALUE_TERMINAL_COUNTRY_CODE);
 				break;
 			case EMV_TAG_TRANSACTION_TIME:
-				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, time_string);
+				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, (const char *)time_string);
 				break;
-			case EMV_TAG_CARD_HOLDER_VERIFICATION_RESULT://?????
+			case EMV_TAG_CARD_HOLDER_VERIFICATION_RESULT:/*????? */
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, EMV_VALUE_CARD_HOLDER_VERIFICATION_RESULT);
 				break;
 			case EMV_TAG_TERMINAL_TYPE:
 				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, EMV_VALUE_TERMINAL_TYPE);
 				break;
 			case EMV_TAG_UNPREDICTABLE_NUMBER:
-				//string_convertHexStringToUnsignedCharArray(temporary, &temporaryLength, stringOfRandomNumber);
-				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, input_transaction->kahroba.random_number);
+				/*string_convertHexStringToUnsignedCharArray(temporary, &temporaryLength, stringOfRandomNumber); */
+				string_convert_hex_string_to_unsigned_char_array(temporary, &temporary_length, (const char *)input_transaction->kahroba.random_number);
 				break;
 			default:
 				break;
@@ -69,8 +71,11 @@ int kahroba_set_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* in
 		}
 	}
 	return 0;
+	}
+	}
 }
 int kahroba_transmit(transaction_t* transaction) {
+	int32_t tlvs_list_for_field55_length;
 	int32_t i;
 	int32_t result;
 	uint16_t tags_list_must_be_present_in_field55[] = {
@@ -100,22 +105,22 @@ int kahroba_transmit(transaction_t* transaction) {
 		EMV_TAG_ISSUER_IDENTIFICATION_NUMBER,
 	};
 	
-	//------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------ */
 	Tlv* tlvsListForField55 = tlvArray_new(ARRAY_LENGTH(tags_list_must_be_present_in_field55));
 	if (tlvsListForField55 == NULL) {
 		/*goto cleanup;*/
 		return -1;
 	}
 
-	int32_t tlvs_list_for_field55_length = ARRAY_LENGTH(tags_list_must_be_present_in_field55);
+	tlvs_list_for_field55_length = ARRAY_LENGTH(tags_list_must_be_present_in_field55);
 	for (i = 0; i < tlvs_list_for_field55_length; i++) {
 		tlv_setTag(&tlvsListForField55[i], tags_list_must_be_present_in_field55[i]);
 	}
-	//------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------ */
 	switch (result = kahroba_get_data(tlvsListForField55, tlvs_list_for_field55_length, transaction)) {
-	case 0://only response 0 is successfull
+	case 0:/*only response 0 is successfull */
 	{
-		//tlvArray_debug(tlvsListForField55, tlvsListForField55Length);
+		/*tlvArray_debug(tlvsListForField55, tlvsListForField55Length); */
 
 		for (i = 0; i < tlvs_list_for_field55_length; i++) {
 			hps_vec_storage(hex_string, int8_t, TLV_MAXIMUM_LENGTH_OF_VALUE + 1) = { 0 };
@@ -123,28 +128,28 @@ int kahroba_transmit(transaction_t* transaction) {
 			switch (tlv_getTag(&tlvsListForField55[i])) {
 			case EMV_TAG_TRACK_2_EQUIVALENT_DATA:
 				hps_cstr_copy_unbounded(customer_magnetic_card_track2,
-					hex_string +
+					(const char *)hex_string +
 					unsigned_short_get_number_of_digits_of_value(tlv_getTag(&tlvsListForField55[i])) +
 					unsigned_short_get_number_of_digits_of_value(tlv_getLength(&tlvsListForField55[i])));
-				transaction_set_track2(transaction, hex_string +
+				transaction_set_track2(transaction, (char *)hex_string +
 					unsigned_short_get_number_of_digits_of_value(tlv_getTag(&tlvsListForField55[i])) +
 					unsigned_short_get_number_of_digits_of_value(tlv_getLength(&tlvsListForField55[i])));
 				break;
 
 			case EMV_TAG_TRACK_1_CVC3:
-				////the lines that has been commented is true, but shaparak want to get 2020202020202020202020202020202020202020202020202020202020 as field 56
-				//char tagString[(sizeof(uint16_t) * 2) + 1] = { 0 };
-				//char lengthString[(sizeof(uint16_t) * 2) + 1] = { 0 };
-				//sprintf(tagString, "%X", tlv_getTag(&tlvsListForField55[i]));
-				//sprintf(lengthString, "%X", tlv_getLength(&tlvsListForField55[i]));
-				//transaction_setField56(transaction, hexString + strlen(tagString) + strlen(lengthString));
+				/*//the lines that has been commented is true, but shaparak want to get 2020202020202020202020202020202020202020202020202020202020 as field 56 */
+				/*char tagString[(sizeof(uint16_t) * 2) + 1] = { 0 }; */
+				/*char lengthString[(sizeof(uint16_t) * 2) + 1] = { 0 }; */
+				/*sprintf(tagString, "%X", tlv_getTag(&tlvsListForField55[i])); */
+				/*sprintf(lengthString, "%X", tlv_getLength(&tlvsListForField55[i])); */
+				/*transaction_setField56(transaction, hexString + strlen(tagString) + strlen(lengthString)); */
 
 
-				//transaction_setField56(transaction, "\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20");
+				/*transaction_setField56(transaction, "\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20\x20"); */
 				break;
 
 			case EMV_TAG_LAST_4_DIGITS_OF_PAN:
-				transaction_kahroba_set_last4_digits_of_pan(transaction, hex_string +
+				transaction_kahroba_set_last4_digits_of_pan(transaction, (char *)hex_string +
 					unsigned_short_get_number_of_digits_of_value(tlv_getTag(&tlvsListForField55[i])) +
 					unsigned_short_get_number_of_digits_of_value(tlv_getLength(&tlvsListForField55[i])));
 				break;
@@ -157,7 +162,7 @@ int kahroba_transmit(transaction_t* transaction) {
                 const size_t hex_length = hps_cstr_length(label_hex);
                 if (hex_length >= 4u &&
                     hps_hex_decode(label_hex + 4u, hex_length - 4u, o, sizeof(o) - 1u) == HPS_OK)
-                    transaction_kahroba_set_application_lable(transaction, o);
+                    transaction_kahroba_set_application_lable(transaction, (char *)o);
 			}
 			break;
 
@@ -167,15 +172,15 @@ int kahroba_transmit(transaction_t* transaction) {
 			}
 		}
 		LOG_DBG(LOG_MOD_CARD, "transaction.amount: %s", transaction->amount);
-		//---------------------------------------------------------------------------------------------------------------------
+		/*--------------------------------------------------------------------------------------------------------------------- */
 		pal_system_beep_freq(4, 200);
-		//---------------------------------------------------------------------------------------------------------------------
+		/*--------------------------------------------------------------------------------------------------------------------- */
 	}
 	break;
 	default:
 	{
 		LOG_DBG(LOG_MOD_CARD, "kahroba_getData() result: %d", result);
-		//display error
+		/*display error */
 		tlvArray_delete(tlvsListForField55, tlvs_list_for_field55_length);
 		display_beep_not_ok();
 		return -2;
@@ -187,36 +192,44 @@ int kahroba_transmit(transaction_t* transaction) {
 }
 
 int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* transaction) {
-	//============================================================================================================================
+	uint8_t sw2;
+	int output_tlv_array_length;
+	response_apdu* responseApdu;
+	uint8_t sw1;
+	unsigned short output_array_length;
+	Tlv* outputTlvArray;
+	/*============================================================================================================================ */
 	int i;
-	//int j;
-	//============================================================================================================================
+	/*int j; */
+	/*============================================================================================================================ */
 	int transmitting_result = 0;
-	//============================================================================================================================
+	/*============================================================================================================================ */
 	command_apdu* commandApdu = NULL;
 	if ((commandApdu = command_apdu_new()) == NULL) {
 		return (transmitting_result = -1);
 	}
-	response_apdu* responseApdu = NULL;
+	responseApdu = NULL;
 	if ((responseApdu = response_apdu_new()) == NULL) {
 		command_apdu_new(commandApdu);
 		return (transmitting_result = -1);
 	}
-	//============================================================================================================================
-	uint8_t sw1 = 0;
-	uint8_t sw2 = 0;
-	//============================================================================================================================
+	/*============================================================================================================================ */
+	sw1 = 0;
+	sw2 = 0;
+	/*============================================================================================================================ */
 #define OUTPUT_ARRAY_MAXIMUM_LENGTH			RESPONSE_APDU_DATA_OUT_MAXIMUM_LENGTH
-	unsigned char* output_array = unsigned_char_array_new(OUTPUT_ARRAY_MAXIMUM_LENGTH);//unsigned char output[OUTPUT_ARRAY_MAXIMUM_LENGTH];
+	{
+	unsigned char* output_array = unsigned_char_array_new(OUTPUT_ARRAY_MAXIMUM_LENGTH);/*unsigned char output[OUTPUT_ARRAY_MAXIMUM_LENGTH]; */
 	if (output_array == NULL) {
 		response_apdu_delete(responseApdu);
 		command_apdu_new(commandApdu);
 		return (transmitting_result = -1);
 	}
-	unsigned short output_array_length;
-	//============================================================================================================================
+
+	/*============================================================================================================================ */
+	{
 	hps_cstr_define(description, 100);
-	//============================================================================================================================
+	/*============================================================================================================================ */
 	Tlv* foundTlv = tlv_new();
 	if (!foundTlv) {
 		unsigned_char_array_delete(output_array);
@@ -224,13 +237,13 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		command_apdu_new(commandApdu);
 		return (transmitting_result = -1);
 	}
-	//============================================================================================================================
+	/*============================================================================================================================ */
 
 #define OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH					50
-	//Tlv outputTlvs[OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH] = { 0 };
-	Tlv* outputTlvArray = tlvArray_new(OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
-	int output_tlv_array_length = 0;
-	//============================================================================================================================
+	/*Tlv outputTlvs[OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH] = { 0 }; */
+	outputTlvArray = tlvArray_new(OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+	output_tlv_array_length = 0;
+	/*============================================================================================================================ */
 	if (outputTlvArray == NULL) {
 		tlv_delete(foundTlv);
 		unsigned_char_array_delete(output_array);
@@ -239,12 +252,12 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		return (transmitting_result = -1);
 	}
 	else {
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 
 
 
 
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		emv_select_file_by_name_get_command_apdu(commandApdu, EMV_PAYMENT_SYSTEM_DIRECTORY_2);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
 		case 0:
@@ -258,21 +271,23 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			unsigned short tags_list[] = { EMV_TAG_APPLICATION_IDENTIFIER };
 			tlv_findTagsListFromThisUnsignedCharArrayAsTlv(outputTlvArray, &output_tlv_array_length, output_array, output_array_length, tags_list, ARRAY_LENGTH(tags_list));
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 			tlv_reset(foundTlv);
 			tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_APPLICATION_IDENTIFIER);
-			//tlv_debug(foundTlv);
+			/*tlv_debug(foundTlv); */
+			}
 		}
 		else {
 			return -3;
 		}
 
 
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		tlv_getValue(foundTlv, output_array, &output_array_length);
-		unsigned_char_array_convert_to_hex_string(transaction->kahroba.application_id, output_array, output_array_length);
+		unsigned_char_array_convert_to_hex_string((char *)transaction->kahroba.application_id, output_array, output_array_length);
 		emv_select_application_by_aid_get_command_apdu(commandApdu, output_array, output_array_length);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
 		case 0:
@@ -286,34 +301,36 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_getValueFromUnsignedCharArrayAsTlv(outputTlvs, output_tlvs_length, output_array, output_array_length);
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			unsigned short tags_list[] = { EMV_TAG_PROCESSING_OPTIONS_DATA_OBJECT_LIST, EMV_TAG_ISSUER_IDENTIFICATION_NUMBER };
 			tlv_findTagsListFromThisUnsignedCharArrayAsTlv(outputTlvArray, &output_tlv_array_length, output_array, output_array_length, tags_list, ARRAY_LENGTH(tags_list));
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 			{
 				tlv_reset(foundTlv);
 				tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_ISSUER_IDENTIFICATION_NUMBER);
 				unsigned_char_array_reset(output_array, OUTPUT_ARRAY_MAXIMUM_LENGTH);
 				tlv_getValue(foundTlv, output_array, &output_array_length);
-				unsigned_char_array_convert_to_hex_string(transaction->kahroba.bin, output_array, output_array_length);
-				//	"transaction_kahroba_getBin(transaction): %s",
-				//	transaction_kahroba_getBin(transaction));
+				unsigned_char_array_convert_to_hex_string((char *)transaction->kahroba.bin, output_array, output_array_length);
+				/*	"transaction_kahroba_getBin(transaction): %s", */
+				/*	transaction_kahroba_getBin(transaction)); */
 			}
 
 			tlv_reset(foundTlv);
 			tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_PROCESSING_OPTIONS_DATA_OBJECT_LIST);
-			//tlv_debug(foundTlv);
+			/*tlv_debug(foundTlv); */
+			}
 		}
 		else {
 			return -3;
 		}
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		unsigned_char_array_reset(output_array, OUTPUT_ARRAY_MAXIMUM_LENGTH);
 		tlv_getValue(foundTlv, output_array, &output_array_length);
-		//emv_getProcessingOption_getCommandApdu(commandApdu, outputArray, outputArrayLength);
+		/*emv_getProcessingOption_getCommandApdu(commandApdu, outputArray, outputArrayLength); */
 		emv_get_processing_option_get_command_apdu(commandApdu, output_array, output_array_length, transaction->amount);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
 		case 0:
@@ -326,29 +343,32 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		iso14443_parse_response_apdu(responseApdu, &output_array_length, &output_array[0], &sw1, &sw2);
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_getValueFromUnsignedCharArrayAsTlv(outputTlvs, output_tlvs_length, output_array, output_array_length);
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			uint16_t tags_list[] = { EMV_TAG_APPLICATION_INTERCHANGE_PROFILE, EMV_TAG_APPLICATION_FILE_LOCATOR };
 			tlv_findTagsListFromThisUnsignedCharArrayAsTlv(outputTlvArray, &output_tlv_array_length, output_array, output_array_length, tags_list, ARRAY_LENGTH(tags_list));
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 			tlv_reset(foundTlv);
 			tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_APPLICATION_FILE_LOCATOR);
+			}
 		}
 		else {
 			return -3;
 		}
 
-		//=======================================================================================================================================
-		// save two tags for cdol1
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
+		/* save two tags for cdol1 */
+		/*======================================================================================================================================= */
 
+		{
 		hps_vec_storage(afl, unsigned char, 100) = { 0 };
 		unsigned short afl_length = 0;
 		tlv_getValue(foundTlv, afl, &afl_length);
 		LOG_TRACE(LOG_MOD_CARD, "AFL: bytes=%u", (unsigned int)afl_length);
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		LOG_DBG(LOG_MOD_CARD, "reading record number: %hhd", afl[1]);
 		emv_read_record_get_command_apdu(commandApdu, afl[1]);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
@@ -363,30 +383,33 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		iso14443_parse_response_apdu(responseApdu, &output_array_length, &output_array[0], &sw1, &sw2);
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_getValueFromUnsignedCharArrayAsTlv(outputTlvs, output_tlvs_length, output_array, output_array_length);
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			uint16_t tags_list[] = {
 				EMV_TAG_CARD_RISK_MANAGEMENT_DATA_OBJECT_LIST_1,
 			};
 			tlv_findTagsListFromThisUnsignedCharArrayAsTlv(outputTlvArray, &output_tlv_array_length, output_array, output_array_length, tags_list, ARRAY_LENGTH(tags_list));
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 			tlv_reset(foundTlv);
 			tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_CARD_RISK_MANAGEMENT_DATA_OBJECT_LIST_1);
-			//tlv_debug(foundTlv);
+			/*tlv_debug(foundTlv); */
+			}
 		}
 		else {
 			return -3;
 		}
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
+		{
 		hps_vec_storage(cdol1, unsigned char, 100) = { 0 };
 		unsigned short cdol1_length = 0;
 		tlv_getValue(foundTlv, cdol1, &cdol1_length);
 		LOG_TRACE(LOG_MOD_CARD, "CDOL1: bytes=%u", (unsigned int)cdol1_length);
-		//=======================================================================================================================================
-		//transaction_kahroba_setPinRequirement(transaction, true);
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
+		/*transaction_kahroba_setPinRequirement(transaction, true); */
+		/*======================================================================================================================================= */
 		LOG_DBG(LOG_MOD_CARD, "reading record number: %hhd", afl[2]);
 		emv_read_record_get_command_apdu(commandApdu, afl[2]);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
@@ -400,22 +423,24 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		iso14443_parse_response_apdu(responseApdu, &output_array_length, &output_array[0], &sw1, &sw2);
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_getValueFromUnsignedCharArrayAsTlv(outputTlvs, output_tlvs_length, output_array, output_array_length);
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			unsigned short tags_list[] = { EMV_TAG_CARD_RISK_MANAGEMENT_DATA_OBJECT_LIST_1 };
 			tlv_findTagsListFromThisUnsignedCharArrayAsTlv(outputTlvArray, &output_tlv_array_length, output_array, output_array_length, tags_list, ARRAY_LENGTH(tags_list));
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 			tlv_reset(foundTlv);
 			tlvArray_findFirstElementByTag(foundTlv, outputTlvArray, output_array_length, EMV_TAG_CARD_RISK_MANAGEMENT_DATA_OBJECT_LIST_1);
-			//tlv_debug(foundTlv);
+			/*tlv_debug(foundTlv); */
+			}
 		}
 		else {
 			return -3;
 		}
 
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		emv_generate_application_cryptogram_get_command_apdu(commandApdu, cdol1, cdol1_length, transaction);
 		switch (transmitting_result = iso14443_transmit(commandApdu, responseApdu)) {
 		case 0:
@@ -430,10 +455,11 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 		iso14443_parse_response_apdu(responseApdu, &output_array_length, &output_array[0], &sw1, &sw2);
 		LOG_DBG(LOG_MOD_CARD, "description: %s", iso14443_get_description_of_response_apdu(responseApdu, description));
 		if (iso14443_is_ok_response_apdu(responseApdu)) {
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_getValueFromUnsignedCharArrayAsTlv(outputTlvs, output_tlvs_length, output_array, output_array_length);
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			tlvArray_reset(outputTlvArray, OUTPUT_TLV_ARRAY_MAXIMUM_LENGTH);
+			{
 			unsigned short tags_list[] = {
 				EMV_TAG_CRYPTOGRAM_INFORMATION_DATA,
 				EMV_TAG_APPLICATION_TRANSACTION_COUNTER,
@@ -445,7 +471,7 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 				output_array, (int)output_array_length,
 				tags_list, ARRAY_LENGTH(tags_list));
 
-			//tlvArray_debug(outputTlvArray, outputTlvArrayLength);
+			/*tlvArray_debug(outputTlvArray, outputTlvArrayLength); */
 
 			for (i = 0; i < output_tlv_array_length; i++) {
 				switch (tlv_getTag(&outputTlvArray[i])) {
@@ -453,17 +479,18 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 				{
 					hps_cstr_define(temp_array, 499);
 					unsigned short temp_array_length = 0;
-					tlv_getValue(&outputTlvArray[i], temp_array, &temp_array_length);
-					unsigned_char_array_convert_to_hex_string(transaction->kahroba.application_cryptogram, temp_array, temp_array_length);
+					tlv_getValue(&outputTlvArray[i], (uint8_t *)temp_array, &temp_array_length);
+					unsigned_char_array_convert_to_hex_string((char *)transaction->kahroba.application_cryptogram, (const unsigned char *)temp_array, temp_array_length);
 				}
 				break;
 				}
+			}
 			}
 		}
 		else {
 			return -3;
 		}
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		(string_convert_string_as_decimal_base_to_unsigned_long_long(transaction->amount) > 2000000) ?
 			transaction_kahroba_set_pin_requirement(transaction, true)
 			:
@@ -471,9 +498,11 @@ int kahroba_get_data(Tlv outputTlvs[], int output_tlvs_length, transaction_t* tr
 			;
 		LOG_DBG(LOG_MOD_CARD, "transaction_kahroba_getPinRequirement(transaction): %s", string_boolalpha(transaction_kahroba_get_pin_requirement(transaction)));
 		kahroba_set_data(outputTlvs, output_tlvs_length, transaction);
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
 		goto deletingObjects;
-		//=======================================================================================================================================
+		/*======================================================================================================================================= */
+		}
+		}
 	}
 deletingObjects:
 	LOG_DBG(LOG_MOD_CARD, "in deletingObjects, transmittingResult: %d", transmitting_result);
@@ -483,5 +512,7 @@ deletingObjects:
 	response_apdu_delete(responseApdu);
 	command_apdu_new(commandApdu);
 	return transmitting_result;
+	}
+	}
 }
 

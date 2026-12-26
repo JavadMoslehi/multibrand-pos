@@ -15,7 +15,7 @@ char keyboard_get_key(void) {
 	}
 	return '\0';
 }
-//int kb_CancelPressed(void) {
+/*int kb_CancelPressed(void) { */
 int keyboard_is_pressed_cancle_key(void) {
 	return (keyboard_get_key() == KBD_CANCEL);
 }

@@ -75,8 +75,11 @@ static int transfer(int fd,unsigned char *p,int n,int sending)
     if (!sending) *p = reply[index_rx++];
     return 1;
 }
-const hal_network_io_t hal_network_io = {.time_ms=ticks,.async_open=open_socket,
-    .socket_close=close_socket,.async_transfer=transfer};
+const hal_network_io_t hal_network_io = {
+    0,0,0,0,0,0,0,0,0,0,0,0,close_socket,
+    0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,ticks,
+    0,0,0,0,open_socket,transfer
+};
 static int pack(payment_exchange_t *x,hps_byte_buffer_t *b,transaction_t *t)
 {
     (void)x;
@@ -92,7 +95,7 @@ static int pack(payment_exchange_t *x,hps_byte_buffer_t *b,transaction_t *t)
 static int unpack(payment_exchange_t *x,const unsigned char *p,int n,transaction_t *t)
 { (void)x; assert(n == 1 && *p == 42); t->result.action_code = 0; return 1; }
 static bool matches(const payment_exchange_t *x) { (void)x; return !mismatch; }
-const payment_switch_t payment_switch = {.pack=pack,.unpack=unpack,.matches=matches};
+const payment_switch_t payment_switch = {0,0,NULL,pack,unpack,matches,NULL,NULL};
 static void poll_steps(int count)
 {
     while (count-- > 0) { clock_ms += 100; followup_poll(true); }

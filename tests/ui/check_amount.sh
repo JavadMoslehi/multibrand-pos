@@ -12,7 +12,7 @@ cat >"$d/posapi.h" <<'STUB'
 void ScrClrLine(unsigned char top, unsigned char bottom);
 int CLcdBgDrawGif(int x, int y, char *name);
 STUB
-"$cc" -std=gnu99 -I"$d" -IInc -ffunction-sections -Wl,--gc-sections \
+"$cc" -std=c89 -pedantic-errors -I"$d" -IInc -ffunction-sections -Wl,--gc-sections \
     tests/ui/test_prompt.c Src/pal/ui/pal_display.c -o "$d/prompt"
 "$d/prompt"
 echo 'PASS amount redraw keeps both physical prompt lines'
@@ -33,7 +33,7 @@ int GetTermInfo(uchar *);
 void PciGetRandom(uchar *);
 STUB
 for mode in -DRELEASE=1 -DPOS_DEBUG_FOLLOWUP=1; do
-    "$cc" -std=gnu99 "$mode" -I"$d" -IInc -ffunction-sections -Wl,--gc-sections \
+    "$cc" -std=c89 -pedantic-errors "$mode" -I"$d" -IInc -ffunction-sections -Wl,--gc-sections \
         tests/ui/test_tones.c Src/pal/monitor/pal_system.c Src/pal/ui/pal_display.c -o "$d/tones"
     "$d/tones"
 done

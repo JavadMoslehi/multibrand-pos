@@ -63,7 +63,7 @@ unsigned char device_get_has_contact_reader(const device *const self)
 
 device *(device_default)(device *self)
 {
-    static const device empty = { 0 };
+    static const device empty;
     if (self) *self = empty;
     return self;
 }
@@ -115,7 +115,7 @@ bool (device_equals)(const device *a, const device *b)
 
 bool (device_is_default)(const device *self)
 {
-    static const device empty = { 0 };
+    static const device empty;
     return device_equals(self, &empty);
 }
 

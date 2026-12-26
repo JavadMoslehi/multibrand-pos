@@ -10,7 +10,7 @@ typedef struct {
 } BITMAP_T;
 
 
-//BaseBarCode_GetBmpFile refer
+/*BaseBarCode_GetBmpFile refer */
 #define MODULE_SIZE_BASE   1
 #define MODULE_SIZE_TINY   2
 #define MODULE_SIZE_SMALL  4
@@ -27,15 +27,15 @@ typedef struct {
 #define BARCODE_ERR_MERGE_BMP		(BARCODE_ERR_BASE-5)	/* Bmp merge error */
 
 typedef enum {	
-	QRCODE,     //2
-	PDF417,     //2
-	GRIDMATRIX, //2
-	AZTEC,      //2
-	CODE128,    //1
-	CODE39,     //1
-	EAN13,      //1
-	EAN128,     //1
-    ITFCODE,
+	QRCODE,     /*2 */
+	PDF417,     /*2 */
+	GRIDMATRIX, /*2 */
+	AZTEC,      /*2 */
+	CODE128,    /*1 */
+	CODE39,     /*1 */
+	EAN13,      /*1 */
+	EAN128,     /*1 */
+    ITFCODE
 	}ENCODED_TYPE;
 
 
@@ -44,7 +44,7 @@ typedef struct {
 	char *String;
 	int Len;
 	int SizeLevel;
-    int Height;      //for 1
+    int Height;      /*for 1 */
 	int CorrectionLevel;
 	int Column;
 	int AztecSize;

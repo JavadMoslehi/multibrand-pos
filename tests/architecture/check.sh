@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../.."
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 cc=${CC:-gcc}
-flags="Src/app/i18n/text.c Src/app/i18n/language.c Src/hps/i18n/hps_i18n.c -IInc -std=gnu99 -fcommon -ffunction-sections -fdata-sections -Wl,--gc-sections"
+flags="Src/app/i18n/text.c Src/app/i18n/language.c Src/hps/i18n/hps_i18n.c -IInc -std=c89 -pedantic-errors -fcommon -ffunction-sections -fdata-sections -Wl,--gc-sections"
 $cc $flags -DRELEASE Src/service/transaction_flow.c -pthread tests/architecture/test_exchange.c Src/service/payment_exchange.c \
     Src/pal/posix/pal_posix_sync.c Src/hps/sync/hps_sync.c Src/hps/memory/hps_byte_buffer.c \
     Src/hps/memory/hps_mem.c -o "$d/exchange"
@@ -53,15 +53,15 @@ $cc $flags -DRELEASE tests/architecture/test_mobile.c Src/app/terminal/terminal.
 echo 'PASS simulated modem startup, PPP timing, signal expiry and icon recovery'
 
 mkdir "$d/include"
-for layer in hal pal hps diagnostics build; do
+for layer in base hal pal hps diagnostics build; do
     ln -s "$PWD/Inc/$layer" "$d/include/$layer"
 done
 for header in Inc/hal/*/*.h Inc/pal/*/*.h; do
-    printf '#include "%s"\n' "${header#Inc/}" | "$cc" -I"$d/include" -std=gnu99 -fsyntax-only -x c -
+    printf '#include "%s"\ntypedef int header_probe_t;\n' "${header#Inc/}" | "$cc" -I"$d/include" -std=c89 -pedantic-errors -fsyntax-only -x c -
 done
 for mode in -DRELEASE -DPOS_DEBUG_FOLLOWUP=1; do
-    "$cc" -I"$d/include" -std=gnu99 "$mode" -fsyntax-only Src/hal/*/*.c
-    "$cc" -IInc -std=gnu99 "$mode" -fsyntax-only Src/service/*.c Src/app/menu/menu_render.c Src/app/ui/wifi_setup.c
+    "$cc" -I"$d/include" -std=c89 -pedantic-errors "$mode" -fsyntax-only Src/hal/*/*.c
+    "$cc" -IInc -std=c89 -pedantic-errors "$mode" -fsyntax-only Src/service/*.c Src/app/menu/menu_render.c Src/app/ui/wifi_setup.c
 done
 echo 'PASS independent HAL and PAL headers, isolated HAL, service and UI syntax'
 sh tests/i18n/check.sh

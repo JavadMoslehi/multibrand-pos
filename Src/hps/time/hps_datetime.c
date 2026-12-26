@@ -506,7 +506,7 @@ uint8_t hps_datetime_get_weekday(const hps_datetime_t *const self)
 
 hps_datetime_t *(hps_datetime_default)(hps_datetime_t *self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -555,7 +555,7 @@ bool (hps_datetime_equals)(const hps_datetime_t *a, const hps_datetime_t *b)
 
 bool (hps_datetime_is_default)(const hps_datetime_t *self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return hps_datetime_equals(self, &empty);
 }
 

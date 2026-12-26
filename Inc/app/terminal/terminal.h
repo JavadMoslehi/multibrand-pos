@@ -1,7 +1,7 @@
-#ifndef _TERMINAL_H__//#ifndef __MERCHANT_H__
+#ifndef _TERMINAL_H__/*#ifndef __MERCHANT_H__ */
 #define _TERMINAL_H__
 #include "hps/string/hps_fixed_str.h"
-//====================================================================================================
+/*==================================================================================================== */
 #include "app/base/primitive_types.h"
 #include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
@@ -49,10 +49,10 @@
 #include "hal/storage/hal_storage.h"
 
 
-//====================================================================================================
-//====================================================================================================
-//bool terminalconfig_loadFile(void);
-//bool terminalConfig_saveFile(void);
+/*==================================================================================================== */
+/*==================================================================================================== */
+/*bool terminalconfig_loadFile(void); */
+/*bool terminalConfig_saveFile(void); */
 
 
 void merchant_format(void);
@@ -123,7 +123,7 @@ void merchant_change_keyboard_beep(void);
 void merchant_change_two_line(void);
 void terminal_change_sleep(void);
 void terminal_auto_change_connection(void);
-//void merchant_ChangePreviousShift(void);
+/*void merchant_ChangePreviousShift(void); */
 bool ui_change_print_current_shift(void);
 void merchant_change_active_sim(void);
 
@@ -156,7 +156,7 @@ void terminal_terminal_config_change_hdlc_tel2(void);
 void merchant_change_hdlc_nii(void);
 void merchant_change_hdlc_tone(void);
 
-//bool terminal_connectToManagement(unsigned char, bool);
+/*bool terminal_connectToManagement(unsigned char, bool); */
 bool terminal_management_auto_ready(void);
 int terminal_connect_to_management(unsigned char, bool);
 
@@ -172,7 +172,7 @@ void merchant_print_cnn_settings(void);
 
 
 
-//bool merchant_UpdateNikookariFile(void);
+/*bool merchant_UpdateNikookariFile(void); */
 
 
 
@@ -214,11 +214,11 @@ int merchant_show_last_transaction_summary_and_get_confirm(transaction_t* pTranI
 
 
 
-//-----------------------------------------------------------------------------------------------------------------------------------------------
+/*----------------------------------------------------------------------------------------------------------------------------------------------- */
 unsigned char to_bcd(unsigned char c);
 void terminal_get_date_time(hps_datetime_t* outputDateTime);
 void terminal_set_date_time(hps_datetime_t* inputDateTime);
-//-----------------------------------------------------------------------------------------------------------------------------------------------
+/*----------------------------------------------------------------------------------------------------------------------------------------------- */
 
 int terminal_picc_detector();
 transaction_t* terminal_get_last_transaction_from_file_by_terminal_id(transaction_t* outputTransaction, char* inputTerminalId);

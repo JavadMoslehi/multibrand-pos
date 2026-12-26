@@ -58,39 +58,39 @@ extern terminal_shift_t subShift[BUSINESS_ID_MAXIMUM_SUB_COUNT];
 
 #include "app/config/shift_auto_info.h"
 
-//int		sh_CreateNewShift(void);
-//int		sh_StartCurrentShift(void);
-//int		sh_EndCurrentShift(void);
-//int	    sh_ReportShiftBatch(DWORD i_dwShiftBatchNo,DWORD i_dwBatchNo,BYTE i_byChangeShift , char* i_User);
-//int	    sh_ReportShiftBatch_new(DWORD i_dwShiftBatchNo,DWORD i_dwBatchNo,BYTE i_byChangeShift , char* i_User ,char* i_Time1 , char* i_Time2 , char* i_Date1 , char* i_Date2);
-//int		sh_ShiftReport(void);
-//int		sh_InitializeShiftBatch(void);
-//int		sh_ShowCurShiftInfo(void);
-//int     sh_ShitStatementReport(void);
-//int     sh_GetShiftNumber(DWORD *dw_shiftNo);
-//int     sh_GetTerminalShiftStatus(void);
-//byte    sh_GetBatchShiftRecord(DWORD i_dwShiftNo,char* i_User ,char* i_Time1 , char* i_Time2 ,char* i_Date1 , char* i_Date2,ShiftBatchhInfo* o_pRecord);
-//int		sh_AddShiftUserId(void);
-//int		sh_DeleteRecordInFile(void);
-//int		sh_ResetShiftUserId(void);
-//int		sh_ChangeShiftPass(void);
-//int		sh_FindUser(char * userid);
-//int		sh_FindPass(char * userid);
-//int     sh_DeleteShiftAllUser(void);
-//int     sh_GetShiftUser(DWORD dw_shiftNo , char *shiftUser);
-//int     sh_SearchShiftNoAndUser(DWORD dw_shiftNo , char* UserId);
-//int     sh_SearchShift(DWORD dw_shiftNo , int ShiftType);
-//int		sh_AddAutoShift(void);
-//int     sh_Automatic_Shift(void);
-//int     sh_FindShiftNoAuto(char* i_byaCurtDate, char* i_byaCurTime, int State , ShiftAutoInfo* o_pRecord);
-//int	    sh_StartAutoShift(ShiftAutoInfo* i_pRecord);
-//int     sh_IsShifdefineUser(void);
-//int     sh_IsShifdefineDuring(void);
-//int     sh_CheckShiftUserPass(char * userid);
-//int		sh_FindEndTime(DWORD i_dwShiftNo , ShiftAutoInfo* o_pRecord);
-//int		sh_CheckDuringTimeForPermission(void);
-//int		sh_CheckEntryUser(char * i_User);
-//int		sh_CheckDuringTime(char * i_Time);
+/*int		sh_CreateNewShift(void); */
+/*int		sh_StartCurrentShift(void); */
+/*int		sh_EndCurrentShift(void); */
+/*int	    sh_ReportShiftBatch(DWORD i_dwShiftBatchNo,DWORD i_dwBatchNo,BYTE i_byChangeShift , char* i_User); */
+/*int	    sh_ReportShiftBatch_new(DWORD i_dwShiftBatchNo,DWORD i_dwBatchNo,BYTE i_byChangeShift , char* i_User ,char* i_Time1 , char* i_Time2 , char* i_Date1 , char* i_Date2); */
+/*int		sh_ShiftReport(void); */
+/*int		sh_InitializeShiftBatch(void); */
+/*int		sh_ShowCurShiftInfo(void); */
+/*int     sh_ShitStatementReport(void); */
+/*int     sh_GetShiftNumber(DWORD *dw_shiftNo); */
+/*int     sh_GetTerminalShiftStatus(void); */
+/*byte    sh_GetBatchShiftRecord(DWORD i_dwShiftNo,char* i_User ,char* i_Time1 , char* i_Time2 ,char* i_Date1 , char* i_Date2,ShiftBatchhInfo* o_pRecord); */
+/*int		sh_AddShiftUserId(void); */
+/*int		sh_DeleteRecordInFile(void); */
+/*int		sh_ResetShiftUserId(void); */
+/*int		sh_ChangeShiftPass(void); */
+/*int		sh_FindUser(char * userid); */
+/*int		sh_FindPass(char * userid); */
+/*int     sh_DeleteShiftAllUser(void); */
+/*int     sh_GetShiftUser(DWORD dw_shiftNo , char *shiftUser); */
+/*int     sh_SearchShiftNoAndUser(DWORD dw_shiftNo , char* UserId); */
+/*int     sh_SearchShift(DWORD dw_shiftNo , int ShiftType); */
+/*int		sh_AddAutoShift(void); */
+/*int     sh_Automatic_Shift(void); */
+/*int     sh_FindShiftNoAuto(char* i_byaCurtDate, char* i_byaCurTime, int State , ShiftAutoInfo* o_pRecord); */
+/*int	    sh_StartAutoShift(ShiftAutoInfo* i_pRecord); */
+/*int     sh_IsShifdefineUser(void); */
+/*int     sh_IsShifdefineDuring(void); */
+/*int     sh_CheckShiftUserPass(char * userid); */
+/*int		sh_FindEndTime(DWORD i_dwShiftNo , ShiftAutoInfo* o_pRecord); */
+/*int		sh_CheckDuringTimeForPermission(void); */
+/*int		sh_CheckEntryUser(char * i_User); */
+/*int		sh_CheckDuringTime(char * i_Time); */
 
 #endif
 

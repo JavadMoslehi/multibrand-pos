@@ -17,7 +17,7 @@
 #include "hal/device/hal_random.h"
 #include "hps/memory/hps_memory.h"
 
-//==================================================================================================
+/*================================================================================================== */
 int transaction_reset(transaction_t* current_transaction) {
 	if (current_transaction == NULL) {
 		return -1;
@@ -65,9 +65,9 @@ int transaction_kahroba_set_application_id(transaction_t* current_transaction, c
 	if (hps_cstr_is_empty(application_id)) {
 		return -3;
 	}
-	hps_cstr_append(current_transaction->kahroba.application_id, ARRAY_LENGTH(current_transaction->kahroba.application_id), application_id);
+	hps_cstr_append((char *)current_transaction->kahroba.application_id, ARRAY_LENGTH(current_transaction->kahroba.application_id), application_id);
 	{
-		size_t used = hps_cstr_length(current_transaction->kahroba.application_id);
+		size_t used = hps_cstr_length((const char *)current_transaction->kahroba.application_id);
 		hps_memset(current_transaction->kahroba.application_id + used, 0,
 		           sizeof(current_transaction->kahroba.application_id) - used);
 	}
@@ -78,7 +78,7 @@ void transaction_kahroba_set_bin(transaction_t* current_transaction, uint8_t* bi
 		return;
 	}
 	hps_memset(current_transaction->kahroba.bin, 0, sizeof(current_transaction->kahroba.bin));
-	hps_cstr_copy_padded(current_transaction->kahroba.bin, bin, sizeof(current_transaction->kahroba.bin) - 1);
+	hps_cstr_copy_padded((char *)current_transaction->kahroba.bin, (const char *)bin, sizeof(current_transaction->kahroba.bin) - 1);
 }
 uint8_t* transaction_kahroba_get_bin(transaction_t* current_transaction) {
 	if (current_transaction) {
@@ -91,11 +91,11 @@ void transaction_kahroba_set_last4_digits_of_pan(transaction_t* current_transact
 		return;
 	}
 	hps_memset(current_transaction->kahroba.last4_digits_of_pan, 0, sizeof(current_transaction->kahroba.last4_digits_of_pan));
-	hps_cstr_copy_padded(current_transaction->kahroba.last4_digits_of_pan, last4_digits_of_pan, sizeof(current_transaction->kahroba.last4_digits_of_pan) - 1);
+	hps_cstr_copy_padded((char *)current_transaction->kahroba.last4_digits_of_pan, last4_digits_of_pan, sizeof(current_transaction->kahroba.last4_digits_of_pan) - 1);
 }
 char* transaction_kahroba_get_last4_digits_of_pan(transaction_t* current_transaction) {
 	if (transaction_is_kahroba(current_transaction)) {
-		return current_transaction->kahroba.last4_digits_of_pan;
+		return (char *)current_transaction->kahroba.last4_digits_of_pan;
 	}
 	return NULL;
 }
@@ -104,21 +104,21 @@ void transaction_kahroba_set_application_lable(transaction_t* current_transactio
 		return;
 	}
 	hps_memset(current_transaction->kahroba.application_lable, 0, sizeof(current_transaction->kahroba.application_lable));
-	hps_cstr_copy_padded(current_transaction->kahroba.application_lable, application_lable, sizeof(current_transaction->kahroba.application_lable) - 1);
+	hps_cstr_copy_padded((char *)current_transaction->kahroba.application_lable, application_lable, sizeof(current_transaction->kahroba.application_lable) - 1);
 }
 char* transaction_kahroba_get_application_lable(transaction_t* current_transaction) {
 	if (transaction_is_kahroba(current_transaction)) {
-		return current_transaction->kahroba.application_lable;
+		return (char *)current_transaction->kahroba.application_lable;
 	}
 	return NULL;
 }
 bool transaction_is_kahroba(transaction_t* current_transaction) {
 	return
-		(hps_cstr_length(current_transaction->kahroba.application_cryptogram) > 0)
+		(hps_cstr_length((const char *)current_transaction->kahroba.application_cryptogram) > 0)
 		&&
-		(hps_cstr_length(current_transaction->kahroba.application_id) > 0)
+		(hps_cstr_length((const char *)current_transaction->kahroba.application_id) > 0)
 		&&
-		(hps_cstr_length(current_transaction->kahroba.random_number) > 0);
+		(hps_cstr_length((const char *)current_transaction->kahroba.random_number) > 0);
 
 }
 bool transaction_kahroba_get_pin_requirement(transaction_t* current_transaction) {
@@ -141,64 +141,64 @@ int transaction_set_reference_number(transaction_t* current_transaction, char* i
 	hps_cstr_copy(current_transaction->reference.rrn, ARRAY_LENGTH(current_transaction->reference.rrn), inputReferenceNumber);
 	return 0;
 }
-//================================================================================================================================
-//char* tran_GenerateAndSetRRN( Transaction *transaction) {
-//	char* referenceNumber = (char *) malloc(sizeof(char) * (12 + 1));
-//	//=============================================================================================
-//	{
-//		int randomNumber = common_GenerateRandomNumber(10000, 100000, transaction->solarDateTime);
-//		char stringOfRandomNumber[5 + 1];
-//		memset(&stringOfRandomNumber, 0, sizeof(stringOfRandomNumber));
-//		sprintf(stringOfRandomNumber, "%05d", randomNumber);
-//		memcpy(referenceNumber + 0, stringOfRandomNumber, 5);
-//	}
-//	//=============================================================================================
-//	{
-//		int spentDaysFromStartingSolarYear = dateTime_getSpentDaysFromStartOfSolarYear(&transaction->solarDateTime);
-//		char stringOfSpentDaysFromStartingSolarYear[3 + 1];
-//		sprintf(stringOfSpentDaysFromStartingSolarYear, "%03d", spentDaysFromStartingSolarYear);
-//		memcpy(referenceNumber + 0 + 5, stringOfSpentDaysFromStartingSolarYear, 3);
-//	}
-//	//=============================================================================================
-//	{
-//		char stringOfAuditNumber[12 + 1];
-//		char twoLastDigitsOfAuditNumber[2 + 1];
-//		
-//		memset(&stringOfAuditNumber, 0, sizeof(stringOfAuditNumber));
-//		memset(&twoLastDigitsOfAuditNumber, 0, sizeof(twoLastDigitsOfAuditNumber));
-//				
-//		
-//		sprintf(stringOfAuditNumber, "%d", transaction->auditNumber);//sprintf(stringOfAuditNumber, "%lld", transaction->auditNumber);
-//
-//		
-//		if (strlen(stringOfAuditNumber) > 1) {
-//			memcpy(twoLastDigitsOfAuditNumber, stringOfAuditNumber + (strlen(stringOfAuditNumber) - 2), 2);
-//		}
-//		else {
-//			twoLastDigitsOfAuditNumber[0] = '0';
-//			twoLastDigitsOfAuditNumber[1] = stringOfAuditNumber[0];
-//		}
-//		memcpy(referenceNumber + 0 + 5 + 3, twoLastDigitsOfAuditNumber, 2);
-//	}
-//	//=============================================================================================
-//	{
-//		char stringOfTransactionSeconds[2 + 1];
-//		memset(&stringOfTransactionSeconds, 0, sizeof(stringOfTransactionSeconds));
-//		sprintf(stringOfTransactionSeconds, "%02d", transaction->solarDateTime.Second);
-//		memcpy(referenceNumber + 0 + 5 + 3 + 2, stringOfTransactionSeconds, 2);
-//	}
-//	//=============================================================================================
-//	referenceNumber[0 + 5 + 3 + 2 + 2] = '\0';
-//	//=============================================================================================
-//	//memset(transaction->referenceNumber, 0, sizeof(transaction->referenceNumber));
-//	//strcpy(transaction->referenceNumber, referenceNumber);
-//
-//	transaction_setReferenceNumber(transaction, referenceNumber);
-//	return referenceNumber;
-//}
+/*================================================================================================================================ */
+/*char* tran_GenerateAndSetRRN( Transaction *transaction) { */
+/*	char* referenceNumber = (char *) malloc(sizeof(char) * (12 + 1)); */
+/*	//============================================================================================= */
+/*	{ */
+/*		int randomNumber = common_GenerateRandomNumber(10000, 100000, transaction->solarDateTime); */
+/*		char stringOfRandomNumber[5 + 1]; */
+/*		memset(&stringOfRandomNumber, 0, sizeof(stringOfRandomNumber)); */
+/*		sprintf(stringOfRandomNumber, "%05d", randomNumber); */
+/*		memcpy(referenceNumber + 0, stringOfRandomNumber, 5); */
+/*	} */
+/*	//============================================================================================= */
+/*	{ */
+/*		int spentDaysFromStartingSolarYear = dateTime_getSpentDaysFromStartOfSolarYear(&transaction->solarDateTime); */
+/*		char stringOfSpentDaysFromStartingSolarYear[3 + 1]; */
+/*		sprintf(stringOfSpentDaysFromStartingSolarYear, "%03d", spentDaysFromStartingSolarYear); */
+/*		memcpy(referenceNumber + 0 + 5, stringOfSpentDaysFromStartingSolarYear, 3); */
+/*	} */
+/*	//============================================================================================= */
+/*	{ */
+/*		char stringOfAuditNumber[12 + 1]; */
+/*		char twoLastDigitsOfAuditNumber[2 + 1]; */
+/*		 */
+/*		memset(&stringOfAuditNumber, 0, sizeof(stringOfAuditNumber)); */
+/*		memset(&twoLastDigitsOfAuditNumber, 0, sizeof(twoLastDigitsOfAuditNumber)); */
+/*				 */
+/*		 */
+/*		sprintf(stringOfAuditNumber, "%d", transaction->auditNumber);//sprintf(stringOfAuditNumber, "%lld", transaction->auditNumber); */
+/* */
+/*		 */
+/*		if (strlen(stringOfAuditNumber) > 1) { */
+/*			memcpy(twoLastDigitsOfAuditNumber, stringOfAuditNumber + (strlen(stringOfAuditNumber) - 2), 2); */
+/*		} */
+/*		else { */
+/*			twoLastDigitsOfAuditNumber[0] = '0'; */
+/*			twoLastDigitsOfAuditNumber[1] = stringOfAuditNumber[0]; */
+/*		} */
+/*		memcpy(referenceNumber + 0 + 5 + 3, twoLastDigitsOfAuditNumber, 2); */
+/*	} */
+/*	//============================================================================================= */
+/*	{ */
+/*		char stringOfTransactionSeconds[2 + 1]; */
+/*		memset(&stringOfTransactionSeconds, 0, sizeof(stringOfTransactionSeconds)); */
+/*		sprintf(stringOfTransactionSeconds, "%02d", transaction->solarDateTime.Second); */
+/*		memcpy(referenceNumber + 0 + 5 + 3 + 2, stringOfTransactionSeconds, 2); */
+/*	} */
+/*	//============================================================================================= */
+/*	referenceNumber[0 + 5 + 3 + 2 + 2] = '\0'; */
+/*	//============================================================================================= */
+/*	//memset(transaction->referenceNumber, 0, sizeof(transaction->referenceNumber)); */
+/*	//strcpy(transaction->referenceNumber, referenceNumber); */
+/* */
+/*	transaction_setReferenceNumber(transaction, referenceNumber); */
+/*	return referenceNumber; */
+/*} */
 bool transaction_save_in_last_transaction_file(transaction_t* current_transaction) {
 	bool b_res = false;
-	//=========================================================================================================
+	/*========================================================================================================= */
 	if (!transaction_is_financial_type(current_transaction)) return true;
 
 	{
@@ -324,7 +324,8 @@ bool transaction_has_communication_error(transaction_t* current_transaction) {
 	}
 }
 bool transaction_is_successful(transaction_t* current_transaction) {
-	//=========================================================================================================
+	bool reversed_status;
+	/*========================================================================================================= */
 	LOG_DBG(LOG_MOD_CUSTOMER, "thisTransaction->cIsoMsgType: %hhd", current_transaction->c_iso_msg_type);
 
 	switch (transaction_has_communication_error(current_transaction)) {
@@ -335,8 +336,8 @@ bool transaction_is_successful(transaction_t* current_transaction) {
 		LOG_MARK(LOG_MOD_TXN);
 		break;
 	}
-	//=========================================================================================================
-	bool reversed_status;
+	/*========================================================================================================= */
+
 	switch (current_transaction->c_iso_msg_type) {
 	case isoVerify:
 	case isoReversal:
@@ -349,15 +350,15 @@ bool transaction_is_successful(transaction_t* current_transaction) {
 		reversed_status = false;
 		break;
 	}
-	//=========================================================================================================
+	/*========================================================================================================= */
 	switch (reversed_status) {
 	case true:
 	{
 		switch (current_transaction->result.action_code) {
-			//case 80:
-			//case 84:
+			/*case 80: */
+			/*case 84: */
 		case 91:
-			//case 5:
+			/*case 5: */
 		case -1:
 			LOG_MARK(LOG_MOD_TXN);
 			return false;
@@ -406,6 +407,7 @@ void transaction_set_iso_message_type(transaction_t* current_transaction, char i
 	current_transaction->c_iso_msg_type = iso_message_type;
 }
 char* transaction_get_card_number(transaction_t* current_transaction, char* outputCardNumber) {
+	char* lpEq;
 	int n_eq_index;
 	char deleimnator_character;
 	switch (current_transaction->c_iso_msg_type) {
@@ -418,7 +420,7 @@ char* transaction_get_card_number(transaction_t* current_transaction, char* outp
 
 	}
 
-	char* lpEq = hps_cstr_find_char(current_transaction->card.track2, deleimnator_character);
+	lpEq = hps_cstr_find_char(current_transaction->card.track2, deleimnator_character);
 	if (lpEq) {
 		n_eq_index = lpEq - current_transaction->card.track2;
 	}
@@ -511,39 +513,39 @@ bool transaction_send_reversal(const transaction_t* original_transaction, bool c
 }
 
 bool transaction_should_be_send_confirmation_of_transaction(transaction_t* current_transaction) {
-	//switch (thisTransaction->cIsoMsgType) {
-	//case isoSale:
-	//case isoSalewID:
-	//case isoSale:
-	//case isoIsacoFinancial:
-	//case isoSale:
-	//
-	//case isoSale:
-	//case isoSale:
-	//
-	////case isoSale:
-	////case isoNormalCharge:
-	//	return true;
-	//}
+	/*switch (thisTransaction->cIsoMsgType) { */
+	/*case isoSale: */
+	/*case isoSalewID: */
+	/*case isoSale: */
+	/*case isoIsacoFinancial: */
+	/*case isoSale: */
+	/* */
+	/*case isoSale: */
+	/*case isoSale: */
+	/* */
+	/*//case isoSale: */
+	/*//case isoNormalCharge: */
+	/*	return true; */
+	/*} */
 	return false;
 }
 bool transaction_should_be_send_correction_of_transaction(transaction_t* current_transaction) {
-	//switch (thisTransaction->cIsoMsgType) {
-	//case isoSale:
-	//case isoSalewID:
-	//case isoSale:
-	//case isoIsacoFinancial:
-	//case isoSale:
-	//case isoSale:
-	//case isoSale:
-	//
-	//	//case isoSale:
-	//	//case isoNormalCharge:
-	//	return true;
-	//}
+	/*switch (thisTransaction->cIsoMsgType) { */
+	/*case isoSale: */
+	/*case isoSalewID: */
+	/*case isoSale: */
+	/*case isoIsacoFinancial: */
+	/*case isoSale: */
+	/*case isoSale: */
+	/*case isoSale: */
+	/* */
+	/*	//case isoSale: */
+	/*	//case isoNormalCharge: */
+	/*	return true; */
+	/*} */
 	return false;
 }
-//=================================================================================================================================
+/*================================================================================================================================= */
 transaction_t* transaction_get_last_transaction(transaction_t* outputTransaction) {
 	file_management* file;
 	transaction_t transaction;
@@ -568,15 +570,15 @@ transaction_t* transaction_get_last_transaction(transaction_t* outputTransaction
 	}
 
 	if (pv_merchant_receive_transaction2(file, &transaction, 0, 0)) {
-		//if (merchant_ShowLastTransactionSummary(&transaction)) {
-		//reciept_paper_printTransactionAgain(transaction);
-		////uiShowDialog(DIALOG_SHOW_ANY_KEY, 2, NULL, "Merchant Reportsuccsess");
+		/*if (merchant_ShowLastTransactionSummary(&transaction)) { */
+		/*reciept_paper_printTransactionAgain(transaction); */
+		/*//uiShowDialog(DIALOG_SHOW_ANY_KEY, 2, NULL, "Merchant Reportsuccsess"); */
 
 
-		// outputTransaction = transaction;
-		//memcpy(outputTransaction, &transaction, sizeof(Transaction));
+		/* outputTransaction = transaction; */
+		/*memcpy(outputTransaction, &transaction, sizeof(Transaction)); */
 
-		//}
+		/*} */
 	}
 	else {
 		ui_show_dialog(DIALOG_SHOW_ANY_KEY, 2, TXT(WAS_NOT_FOUND), TXT(TRANSACTION));
@@ -598,7 +600,7 @@ int transaction_read_from_the_end_of_file(transaction_t* outputTransaction, char
 		file_management_close_file(storage_file);
 		return 0;
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	if (storage_file) {
 		if (!file_management_seek_in_file(storage_file, file_management_get_offset(DIRECTION_OF_MOVE_IN_FILE_BACKWARD, transaction_storage_size()), FILE_SEEK_FROM_CURRENT)) {
 			file_management_close_file(storage_file);
@@ -606,14 +608,14 @@ int transaction_read_from_the_end_of_file(transaction_t* outputTransaction, char
 		}
 		raed_bytes = transaction_storage_read(storage_file, outputTransaction);
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	if (raed_bytes != transaction_storage_size()) {
 		hps_zero_obj(*outputTransaction);
 	}
 	file_management_close_file(storage_file);
 	return raed_bytes;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 int transaction_write_at_the_end_of_file(transaction_t* input_transaction, const char* inputFileName) {
 	file_management* storage_file = (file_management*)NULL;
 	int written_bytes = 0;
@@ -629,10 +631,10 @@ int transaction_write_at_the_end_of_file(transaction_t* input_transaction, const
 	}
 	return written_bytes;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
 
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 #if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
 void transaction_debug_build_confirmation(const transaction_t* original)
 {
@@ -981,7 +983,7 @@ const char* common_get_res_value(int n_process_code) {
 	case 0: return TXT(PURCHASE);
 	case 310000: return TXT(BALANCE_INQUIRY);
 	case 170000: return TXT(MOBILE_TOP_UP);
-	default: return TXT(MENU); //for next use
+	default: return TXT(MENU); /*for next use */
 	}
 }
 
@@ -1098,16 +1100,12 @@ bool (transaction_is_valid)(const transaction_t *self)
             hps_dt_is_valid_gregorian(&self->date_time.gregorian);
 }
 
-bool (transaction_equals)(const transaction_t *a, const transaction_t *b)
+static bool transaction_payload_equal(const transaction_t *a, const transaction_t *b)
 {
-    if (a == b) return true;
-    if (!a || !b) return false;
     return a->c_iso_msg_type == b->c_iso_msg_type &&
            a->process_code == b->process_code &&
            a->reference.stan == b->reference.stan &&
            a->kahroba.pin_requirement == b->kahroba.pin_requirement &&
-           a->result.action_code == b->result.action_code &&
-           a->result.communication_error == b->result.communication_error &&
            a->result.reversed == b->result.reversed &&
            a->service.recharge.operator_type == b->service.recharge.operator_type &&
            a->service.venon.market == b->service.venon.market &&
@@ -1184,12 +1182,21 @@ bool (transaction_equals)(const transaction_t *a, const transaction_t *b)
             sizeof(a->receipt.pos_id));
 }
 
+bool (transaction_equals)(const transaction_t *a, const transaction_t *b)
+{
+    if (a == b) return true;
+    if (!a || !b) return false;
+    return a->result.action_code == b->result.action_code &&
+           a->result.communication_error == b->result.communication_error &&
+           transaction_payload_equal(a, b);
+}
+
 bool (transaction_is_default)(const transaction_t *self)
 {
-    static const transaction_t empty = {
-        .result = { .action_code = -1, .communication_error = COMM_ERR_SUCCESSFUL }
-    };
-    return transaction_equals(self, &empty);
+    static const transaction_t empty;
+    return self && self->result.action_code == -1 &&
+           self->result.communication_error == COMM_ERR_SUCCESSFUL &&
+           transaction_payload_equal(self, &empty);
 }
 
 uint8_t *(transaction_to_string)(const transaction_t *self, uint8_t *buffer, size_t capacity)

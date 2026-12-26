@@ -74,7 +74,7 @@ void iso8583_field_def_set_length(iso8583_field_def_t *const self, iso8583_lengt
 
 iso8583_length_t iso8583_field_def_get_length(const iso8583_field_def_t *const self)
 {
-    static const iso8583_length_t empty = { 0 };
+    static const iso8583_length_t empty;
     return self ? self->length : empty;
 }
 
@@ -85,7 +85,7 @@ void iso8583_field_def_set_codec(iso8583_field_def_t *const self, iso8583_field_
 
 iso8583_field_codec_t iso8583_field_def_get_codec(const iso8583_field_def_t *const self)
 {
-    static const iso8583_field_codec_t empty = { 0 };
+    static const iso8583_field_codec_t empty;
     return self ? self->codec : empty;
 }
 
@@ -111,7 +111,7 @@ bool iso8583_field_def_get_required(const iso8583_field_def_t *const self)
 
 iso8583_field_def_t *(iso8583_field_def_default)(iso8583_field_def_t *self)
 {
-    static const iso8583_field_def_t empty = { 0 };
+    static const iso8583_field_def_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -164,7 +164,7 @@ bool (iso8583_field_def_equals)(const iso8583_field_def_t *a, const iso8583_fiel
 
 bool (iso8583_field_def_is_default)(const iso8583_field_def_t *self)
 {
-    static const iso8583_field_def_t empty = { 0 };
+    static const iso8583_field_def_t empty;
     return iso8583_field_def_equals(self, &empty);
 }
 

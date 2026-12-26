@@ -1,6 +1,6 @@
 #ifndef _EMV_H
 #define _EMV_H
-//====================================================================================================================
+/*==================================================================================================================== */
 #include "hal/card/hal_iso7816.h"
 #include "hal/card/hal_iso14443.h"
 #include "hps/string/cstr.h"
@@ -41,10 +41,10 @@
 #include "app/base/version.h"
 
 
-//====================================================================================================================
+/*==================================================================================================================== */
 #define	EMV_PAYMENT_SYSTEM_DIRECTORY_1		"1PAY.SYS.DDF01"
 #define	EMV_PAYMENT_SYSTEM_DIRECTORY_2		"2PAY.SYS.DDF01"
-//====================================================================================================================
+/*==================================================================================================================== */
 #define	EMV_TAG_APPLICATION_IDENTIFIER								0x4F
 #define	EMV_TAG_APPLICATION_LABLE									0x50
 #define	EMV_TAG_DEDICATED_FILE_NAME									0x84
@@ -78,28 +78,28 @@
 #define EMV_TAG_APPLICATION_LABLE									0x50
 #define EMV_TAG_ISSUER_IDENTIFICATION_NUMBER						0x42
 #define EMV_TAG_LAST_4_DIGITS_OF_PAN							0x9F25
-//====================================================================================================================
+/*==================================================================================================================== */
 #define EMV_VALUE_TERMINAL_TRANSACTION_PROCESSING_INFORMATION		"2400400288"
-#define	EMV_VALUE_TRANSACTION_TYPE									"00"//"01"
+#define	EMV_VALUE_TRANSACTION_TYPE									"00"/*"01" */
 #define	EMV_VALUE_TRANSACTION_CURRENCY_CODE							"364"
 #define	EMV_VALUE_TERMINAL_COUNTRY_CODE								"364"
 #define	EMV_VALUE_TERMINAL_TYPE										"21"
-//#define	EMV_VALUE_AMOUNT_AUTHORISED									"000000001000"//
+/*#define	EMV_VALUE_AMOUNT_AUTHORISED									"000000001000"// */
 #define	EMV_VALUE_AMOUNT_OTHER										"000000000000"
-//#define EMV_VALUE_UNPREDICTABLE_NUMBER								"FA5A4768"
-#define EMV_VALUE_CARD_HOLDER_VERIFICATION_RESULT					"240002"//"020000"
-#define EMV_VALUE_TERMINAL_VERIFICATION_RESULT						"8000008000"//"8000048000"
+/*#define EMV_VALUE_UNPREDICTABLE_NUMBER								"FA5A4768" */
+#define EMV_VALUE_CARD_HOLDER_VERIFICATION_RESULT					"240002"/*"020000" */
+#define EMV_VALUE_TERMINAL_VERIFICATION_RESULT						"8000008000"/*"8000048000" */
 #define EMV_VALUE_MERCHANT_NAME_AND_LOCATION						"46494D4500000000000000000000000000000000"
-//====================================================================================================================
+/*==================================================================================================================== */
 void emv_select_master_file_get_command_apdu(command_apdu* outputCommandApdu);
 void emv_select_file_by_name_get_command_apdu(command_apdu* outputCommandApdu, char* inputStringOfFileName);
 void emv_select_application_by_aid_get_command_apdu(command_apdu* outputCommandApdu, unsigned char input_application_aid[], unsigned short input_application_aid_length);
 void emv_get_processing_option_get_command_apdu(command_apdu* outputCommandApdu, unsigned char input_array[], int input_array_length, char* inputAmountThatItShouldBeAuthorisedByContactlessPaltform);
 void emv_read_record_get_command_apdu(command_apdu* outputCommandApdu, unsigned char record_number);
 void emv_generate_application_cryptogram_get_command_apdu(command_apdu* outputCommandApdu, unsigned char input_array[], int input_array_length, transaction_t* input_transaction);
-//====================================================================================================================
+/*==================================================================================================================== */
 
-//====================================================================================================================
+/*==================================================================================================================== */
 int int_generate_random_number(unsigned int input_floor, unsigned int input_ceil);
 
 #endif

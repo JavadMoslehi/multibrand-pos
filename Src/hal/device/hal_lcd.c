@@ -5,16 +5,16 @@
 #include "hps/memory/hps_memory.h"
 
 unsigned char screen_arabic_font_display_string_at_coordinate(unsigned char *input_string, unsigned short x_coordinate, unsigned short y_coordinate) {
-	return pal_screen_write_at(x_coordinate, y_coordinate, input_string);
+	return pal_screen_write_at(hps_coordinate_make(x_coordinate, y_coordinate), (const char *)input_string);
 }
 unsigned char screen_arabic_font_display_string_at_current_coordinate(unsigned char *input_string) {
-	return pal_screen_write(input_string);
+	return pal_screen_write((const char *)input_string);
 }
 unsigned char screen_arabic_font_display_string_at_x_coordinate(unsigned char *input_string, unsigned short x_coordinate) {
-	return pal_screen_write_at_x(x_coordinate, input_string);
+	return pal_screen_write_at_x(x_coordinate, (const char *)input_string);
 }
 unsigned char screen_arabic_font_display_string_at_y_coordinate(unsigned char *input_string, unsigned short y_coordinate) {
-	return pal_screen_write_at_y(y_coordinate, input_string);
+	return pal_screen_write_at_y(y_coordinate, (const char *)input_string);
 }
 unsigned short screen_arabic_font_set_left_indent(unsigned short indent) {
 	return pal_screen_set_left_indent(indent);
@@ -41,9 +41,9 @@ void screen_arabic_font_set_align(unsigned char align) {
 	pal_screen_align(align);
 }
 int screen_arabic_font_get_string_width(unsigned char *input_string) {
-	return pal_screen_text_width(input_string);
+	return pal_screen_text_width((const char *)input_string);
 }
-//=============================================================================================================
+/*============================================================================================================= */
 int screen_get_maximum_menu_items_which_can_be_showed(void) {
 	switch (screen_is_color()) {
 	case true:
@@ -55,7 +55,9 @@ int screen_get_maximum_menu_items_which_can_be_showed(void) {
 }
 void screen_get_size(int *width, int *height)
 {
-    pal_screen_size(width, height);
+    hps_size_t size = pal_screen_size();
+    if (width) *width = (int)size.width;
+    if (height) *height = (int)size.height;
 }
 
 int screen_get_maximum_column(void) {
@@ -84,33 +86,33 @@ int screen_get_row_height(void) {
 	return 36;
 }
 void screen_clear_line(int line_number) {
-	pal_screen_clear_rect(0, line_number * screen_get_row_height(), 320, (line_number + 1) * screen_get_row_height() - 1);
+	pal_screen_clear_rect(hps_rectangle_make(0, line_number * screen_get_row_height(), 320, (line_number + 1) * screen_get_row_height() - 1));
 }
 void screen_clear(void) {
 
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	switch (screen_is_color()) {
 	case true:
-		//screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_DARK_BLUE));
-		////-----------------------------------------------------------------------------------------------------------------------------
-		//screen_color_setBackGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_WHITE));
+		/*screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_DARK_BLUE)); */
+		/*//----------------------------------------------------------------------------------------------------------------------------- */
+		/*screen_color_setBackGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_WHITE)); */
 
 
 		screen_color_set_fore_ground_color(hal_settings.foreground());
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		screen_color_set_back_ground_color(hal_settings.background());
 		break;
 	case false:
 		break;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	pal_screen_clear();
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 }
 void screen_set_back_light(unsigned char mode) {
 	pal_screen_backlight(mode);
 }
-//==============================================================================================================
+/*============================================================================================================== */
 void screen_arabic_font_initialize() {
 	screen_arabic_font_set_reverse_mode(0, 0);
 	screen_arabic_font_set_left_indent(0);
@@ -121,9 +123,15 @@ void screen_arabic_font_initialize() {
 	screen_arabic_font_optimize_line_from_top_and_bottom(0, 0);
 	screen_arabic_font_set_align(PAL_TEXT_ALIGN_RIGHT);
 }
-//=============================================================================================================
+/*============================================================================================================= */
 int screen_color_get_lcd_information(lcd_information *lcdInformation) {
-	return pal_screen_dimensions(&lcdInformation->width, &lcdInformation->height);
+	hps_size_t size;
+    int status;
+    if (!lcdInformation) return -1;
+    status = pal_screen_query_dimensions(&size);
+    lcdInformation->width = (unsigned int)size.width;
+    lcdInformation->height = (unsigned int)size.height;
+    return status;
 }
 int screen_color_set_fore_ground_color(unsigned int rgbColor) {
 	return pal_screen_set_foreground(rgbColor);
@@ -133,7 +141,7 @@ int screen_color_set_back_ground_color(unsigned int rgbColor) {
 }
 
 
-//=============================================================================================================
+/*============================================================================================================= */
 unsigned char lcd_is_color() {
 	lcd_information lcd;
 	hps_zero_obj(lcd);
@@ -147,11 +155,11 @@ unsigned char lcd_is_color() {
 	return false;
 }
 
-//=============================================================================================================
+/*============================================================================================================= */
 
-//int screen_color_setBackGroundBoxColor() {
-//	return CLcdBgDrawBox(uint left, uint top, uint right, uint bottom, uint color);
-//}
+/*int screen_color_setBackGroundBoxColor() { */
+/*	return CLcdBgDrawBox(uint left, uint top, uint right, uint bottom, uint color); */
+/*} */
 int screen_color_clear_line(unsigned int startline, unsigned int endline) {
 	return pal_screen_clear_rows(startline, endline);
 }
@@ -159,7 +167,7 @@ int screen_color_gif_start(const char* gifFileName, int x_coordinate, int y_coor
 	int gif_no = 0;
 	switch (screen_is_color()) {
 	case true:
-		gif_no = pal_screen_start_animation(x_coordinate, y_coordinate, gifFileName);
+		gif_no = pal_screen_start_animation(hps_coordinate_make(x_coordinate, y_coordinate), gifFileName);
 		break;
 	case false:
 		break;
@@ -182,11 +190,11 @@ unsigned char screen_is_color(void)
 {
     return hal_display_has_color();
 }
-//=================================================================================================================================
+/*================================================================================================================================= */
 void screen_icon_set(unsigned char icon, unsigned char mode) {
 	pal_screen_set_icon(icon, mode);
 }
 
-//=================================================================================================================================
-//lcd_touch
+/*================================================================================================================================= */
+/*lcd_touch */
 

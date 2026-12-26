@@ -143,14 +143,14 @@ static bool ui_prompt_pin_timed(char* sz_pin, const char* szLine1, const char* s
 			hps_memset(sz_display_pin, '*', 4);
 		}
 		else {
-			//szDisplayPin[0] = '_';
+			/*szDisplayPin[0] = '_'; */
 			for (i = 1; i <= n_pin_length; i++) {
 				sz_display_pin[i] = '*';
 			}
 		}
 		sz_display_pin[4] = '\0';
 
-		pal_screen_clear_rect(0, n_l* ((screen_get_row_height() - screen_get_row_height() / 6) / 2), 320, (n_l + 1)* ((screen_get_row_height() - screen_get_row_height() / 6) / 2));
+		pal_screen_clear_rect(hps_rectangle_make(0, n_l* ((screen_get_row_height() - screen_get_row_height() / 6) / 2), 320, (n_l + 1)* ((screen_get_row_height() - screen_get_row_height() / 6) / 2)));
 		display_get_text_center(n_l, sz_display_pin);
 
 		c = keyboard_wait_for_pending_key(&timer);
@@ -192,8 +192,8 @@ static bool ui_prompt_pin_timed(char* sz_pin, const char* szLine1, const char* s
 		case KBD_CANCEL:
 			keyboard_set_key_beep_status(beep_status);
 			return false;
-			// case KBD_TIMEOUT:
-			//    return false;
+			/* case KBD_TIMEOUT: */
+			/*    return false; */
 		}
 	}
 
@@ -246,7 +246,7 @@ bool pv_get_pin_prompt_admin(char* sz_pin, const char* szLine1, const char* szLi
 			hps_memset(sz_display_pin, '*', 4);
 		}
 		else {
-			//szDisplayPin[0] = '_';
+			/*szDisplayPin[0] = '_'; */
 			for (i = 1; i <= n_pin_length; i++) {
 				sz_display_pin[i] = '*';
 			}
@@ -335,11 +335,11 @@ bool pv_get_pin_prompt_show_box(char* sz_pin, const char* szField, const char* s
 		screen_show_string_on_center(0, szField);
 
 		screen_arabic_font_set_reverse_mode(1, 1);
-		screen_show_string_on_center(1, szLine2 ? szLine2 : szLine1);//0
-		dmg_show_image(Question_Image, 0, 0, 0, 2); //0, 0, 0, 0
+		screen_show_string_on_center(1, szLine2 ? szLine2 : szLine1);/*0 */
+		dmg_show_image(Question_Image, 0, 0, 0, 2); /*0, 0, 0, 0 */
 		screen_arabic_font_set_reverse_mode(0, 0);
 
-		n_l = 3; //2
+		n_l = 3; /*2 */
 	}
 	break;
 	}
@@ -353,7 +353,7 @@ bool pv_get_pin_prompt_show_box(char* sz_pin, const char* szField, const char* s
 			hps_memset(sz_display_pin, '*', 4);
 		}
 		else {
-			//szDisplayPin[0] = '_';
+			/*szDisplayPin[0] = '_'; */
 			for (i = 1; i <= n_pin_length; i++) {
 				sz_display_pin[i] = '*';
 			}
@@ -362,7 +362,7 @@ bool pv_get_pin_prompt_show_box(char* sz_pin, const char* szField, const char* s
 
 		display_get_text_center(n_l, sz_display_pin);
 
-		//if (!(c = keyboard_getKey())) {
+		/*if (!(c = keyboard_getKey())) { */
 		c = keyboard_wait_for_pending_key(&tos);
 		if (c == '\0') {
 			return false;
@@ -406,8 +406,8 @@ bool pv_get_pin_prompt_show_box(char* sz_pin, const char* szField, const char* s
 		case KBD_CANCEL:
 		default:
 			return false;
-			// case KBD_TIMEOUT:
-			//    return false;
+			/* case KBD_TIMEOUT: */
+			/*    return false; */
 		}
 	}
 	return false;
@@ -455,10 +455,10 @@ bool pv_get_dynamic_password_from_user(char* sz_pin, const char *title, const ch
 	{
 		screen_show_string_on_center(0, szField);
 		screen_arabic_font_set_reverse_mode(1, 1);
-		screen_show_string_on_center(1, szLine1);//0
-		dmg_show_image(Question_Image, 0, 0, 0, 2); //0, 0, 0, 0
+		screen_show_string_on_center(1, szLine1);/*0 */
+		dmg_show_image(Question_Image, 0, 0, 0, 2); /*0, 0, 0, 0 */
 		screen_arabic_font_set_reverse_mode(0, 0);
-		n_l = 3; //2
+		n_l = 3; /*2 */
 	}
 	break;
 	}
@@ -469,7 +469,7 @@ bool pv_get_dynamic_password_from_user(char* sz_pin, const char *title, const ch
 			hps_memset(sz_display_pin, '*', 5);
 		}
 		else {
-			//szDisplayPin[0] = '_';
+			/*szDisplayPin[0] = '_'; */
 			for (i = 1; i <= n_pin_length; i++) {
 				sz_display_pin[i] = '*';
 			}
@@ -477,7 +477,7 @@ bool pv_get_dynamic_password_from_user(char* sz_pin, const char *title, const ch
 		sz_display_pin[5] = '\0';
 		display_get_text_center(n_l, sz_display_pin);
 
-		//if (!(keyPressedByUser = keyboard_getKey())) {
+		/*if (!(keyPressedByUser = keyboard_getKey())) { */
 		key_pressed_by_user = keyboard_wait_for_pending_key(&tos);
 		if (key_pressed_by_user == '\0') {
 			return false;
@@ -520,8 +520,8 @@ bool pv_get_dynamic_password_from_user(char* sz_pin, const char *title, const ch
 			return false;
 		default:
 			return false;
-			// case KBD_TIMEOUT:
-			//    return false;
+			/* case KBD_TIMEOUT: */
+			/*    return false; */
 		}
 	}
 	return false;
@@ -556,7 +556,7 @@ bool pv_get_pin_prompt_new(char* sz_pin, const char* szLine1, const char* szLine
 			hps_memset(sz_display_pin, '*', 4);
 		}
 		else {
-			//szDisplayPin[0] = '_';
+			/*szDisplayPin[0] = '_'; */
 			for (i = 1; i <= n_pin_length; i++) {
 				sz_display_pin[i] = '*';
 			}
@@ -564,7 +564,7 @@ bool pv_get_pin_prompt_new(char* sz_pin, const char* szLine1, const char* szLine
 		sz_display_pin[4] = '\0';
 		display_get_text_center(n_l, sz_display_pin);
 
-		//if (!(c = keyboard_getKey())) {
+		/*if (!(c = keyboard_getKey())) { */
 		c = keyboard_wait_for_pending_key(&tos);
 		if (c == '\0') {
 			return false;
@@ -634,7 +634,7 @@ int ui_confirm_amount2(const char* amt) {
 	case false:
 		screen_arabic_font_set_reverse_mode(1, 1);
 		screen_show_string_on_center(0, TXT(NOTICE));
-		dmg_show_image(Cancle_Image, 0, 0, 0, 0); //Cancle_Image  //Question_Image
+		dmg_show_image(Cancle_Image, 0, 0, 0, 0); /*Cancle_Image  //Question_Image */
 		screen_arabic_font_set_reverse_mode(0, 0);
 		break;
 	}
@@ -890,18 +890,18 @@ bool ui_show_out_of_paper_retry(void) {
 menu_result_t ui_show_menu(menu_t *menu) {
 	if (!menu || !menu->submenu.length) return MENU_STAY;
     timer_start(&g_menu_timer);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	screen_clear();
 	display_show_menu(menu);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	while (!timer_is_timed_out(&g_menu_timer)) {
-		//--------------------------------------------------------------------
+		/*-------------------------------------------------------------------- */
 		char key_pressed_by_user;
 		if (!(key_pressed_by_user = keyboard_get_key())) {
 			timer_create_delay(100);
 			continue;
 		}
-		//--------------------------------------------------------------------
+		/*-------------------------------------------------------------------- */
 		switch (key_pressed_by_user) {
 
 		case KBD_DOWN:menu_traverse_down(menu);break;
@@ -916,7 +916,7 @@ menu_result_t ui_show_menu(menu_t *menu) {
 			menu_go_to_index(menu, key_pressed_by_user);break;
 
 		case KBD_ENTER: {
-			//menu_result_t mnu_rsult = MENU_STAY;
+			/*menu_result_t mnu_rsult = MENU_STAY; */
 			menu_t* sub_menu = menu_get_submenu(menu);
 			if (menu_validate_gaurd(sub_menu)) {
 				if (sub_menu->submenu.length) {
@@ -926,8 +926,8 @@ menu_result_t ui_show_menu(menu_t *menu) {
 					}
 				}
 				else if (sub_menu->action) {
-					//screen_clear();
-					//mnu_rsult = (*sub_menu->action)();
+					/*screen_clear(); */
+					/*mnu_rsult = (*sub_menu->action)(); */
 					menu_result_t mnu_rsult = menu_action(sub_menu);
 					if (mnu_rsult == MENU_EXIT_ALL) {
 						return MENU_EXIT_ALL;
@@ -969,7 +969,7 @@ bool ui_get_amount_bonus(char* pAmount) {
 		nl = 2;
 		break;
 	}
-	//displayShowText(1, 0, "Enter Bonus Number");
+	/*displayShowText(1, 0, "Enter Bonus Number"); */
 	while (true) {
 		if (ui_get_number(sz_amount, 9, nl, false, true, false, 0)) {
 			int len = hps_cstr_length(sz_amount);
@@ -1019,9 +1019,9 @@ bool ui_get_volum(char* pVolum, int in_type) {
 	while (true) {
 		if (ui_get_number_new(sz_volum, 12, n_l, false, false, true, true)) {
 			int len = hps_cstr_length(sz_volum);
-			//strcpy(pVolum, "000000000000");
+			/*strcpy(pVolum, "000000000000"); */
 			if (len > 0)
-				//memcpy(pVolum + (12 - len), szVolum, len);
+				/*memcpy(pVolum + (12 - len), szVolum, len); */
 				hps_memcpy(pVolum, sz_volum, len);
 			
 
@@ -1078,7 +1078,7 @@ bool ui_get_amount(char* pAmount, bool is_market) {
 		}
 
 		while (true) {
-			//if (ui_GetNumber(szAmount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 9, nL, false, true, true, true)) {
+			/*if (ui_GetNumber(szAmount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 9, nL, false, true, true, true)) { */
 			if (ui_get_number_new(sz_amount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 12, n_l, false, true, true, true)) {
 				int len = hps_cstr_length(sz_amount);
 				hps_cstr_copy_unbounded(pAmount, "000000000000");
@@ -1316,7 +1316,7 @@ void ui_support_run_tcp_test(const char *ip, unsigned short port) {
 }
 
 char ui_show_not_implemented(void) {
-	//	char buff1[32], buff2[32];
+	/*	char buff1[32], buff2[32]; */
 	screen_clear();
 
 	screen_show_string_on_center(1, TXT(UNAVAILABLE));
@@ -1884,11 +1884,11 @@ void ui_show_doing_transaction(void) {
 	screen_show_string_on_center(1, TXT(TRANSACTION));
 	screen_show_string_on_center(2, TXT(PROCESSING));
 }
-//main function
+/*main function */
 bool ui_show_transaction_error2(transaction_t* trans, int b_print) {
 	int n_error = trans->result.action_code;
 	const char* szMessage = msg_get_error_message2(n_error);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	screen_clear();
 	if (szMessage != NULL) {
 		hps_cstr_field(buffer, 63);
@@ -1896,11 +1896,11 @@ bool ui_show_transaction_error2(transaction_t* trans, int b_print) {
 		screen_show_string_on_center(1, szMessage);
 		hps_cstr_format(buffer, sizeof(buffer), "%s: %02d", TXT(ERROR_CODE), n_error);
 		screen_show_string_on_center(3, buffer);
-		//if (bPrint) {
-		//	screen_showStringOnCenter(3, "Show Want To Print");
-		//}
+		/*if (bPrint) { */
+		/*	screen_showStringOnCenter(3, "Show Want To Print"); */
+		/*} */
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
 	return keyboard_wait_for_key(&g_menu_timer, b_print ? keyboard_confirm_cancel_keys : NULL, 100u) == KBD_ENTER;
@@ -1909,7 +1909,7 @@ bool ui_show_transaction_error2(transaction_t* trans, int b_print) {
 bool ui_show_transaction_error_with_timeout(transaction_t* current_transaction, bool print_status, uint16_t timeout) {
 	int n_error = current_transaction->result.action_code;
 	const char* szMessage = msg_get_error_message2(n_error);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	screen_clear();
 	if (szMessage != NULL) {
 		hps_cstr_field(buffer, 63);
@@ -1917,11 +1917,12 @@ bool ui_show_transaction_error_with_timeout(transaction_t* current_transaction, 
 		screen_show_string_on_center(1, szMessage);
 		hps_cstr_format(buffer, sizeof(buffer), "%s: %02d", TXT(ERROR_CODE), n_error);
 		screen_show_string_on_center(3, buffer);
-		//if (bPrint) {
-		//	screen_showStringOnCenter(3, "Show Want To Print");
-		//}
+		/*if (bPrint) { */
+		/*	screen_showStringOnCenter(3, "Show Want To Print"); */
+		/*} */
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
+	{
 	Timer timer = { 0 };
 	switch (keyboard_get_key_with_timer(timer_timer(&timer, 2, timeout))) {
 	case KBD_ENTER:
@@ -1937,6 +1938,7 @@ bool ui_show_transaction_error_with_timeout(transaction_t* current_transaction, 
 		break;
 	}
 	return false;
+	}
 }
 void ui_show_transaction_error(int n_error) {
 	int n_message1 = -1;
@@ -2015,28 +2017,28 @@ void ui_show_terminal_info(void) {
 	struct UI_PAGE info[4];
 	hps_memset(info, 0, sizeof(info));
 
-	// Terminal Name
+	/* Terminal Name */
 	hps_cstr_copy_unbounded(info[0].sz_line[0], TXT(TERMINAL_NAME));
 	info[0].m_LineAlignment[0] = ALIGN_RIGHT;
 
 	hps_cstr_format(info[0].sz_line[1], sizeof(info[0].sz_line[1]), "%s", terminal_config_get_main_merchant_name());
 	info[0].m_LineAlignment[1] = ALIGN_CENTER;
 
-	// Terminal ID
+	/* Terminal ID */
 	hps_cstr_copy_unbounded(info[1].sz_line[0], TXT(TERMINAL));
 	info[1].m_LineAlignment[0] = ALIGN_RIGHT;
 
 	hps_cstr_format(info[1].sz_line[1], sizeof(info[1].sz_line[1]), "%s", terminal_config_get_main_terminal_id());
 	info[1].m_LineAlignment[1] = ALIGN_CENTER;
 
-	// Marchant ID
+	/* Marchant ID */
 	hps_cstr_copy_unbounded(info[2].sz_line[0], TXT(MERCHANT));
 	info[2].m_LineAlignment[0] = ALIGN_RIGHT;
 
 	hps_cstr_format(info[2].sz_line[1], sizeof(info[2].sz_line[1]), "%s", terminal_config_get_main_merchant_id());
 	info[2].m_LineAlignment[1] = ALIGN_CENTER;
 
-	// Tel Number
+	/* Tel Number */
 	hps_cstr_copy_unbounded(info[3].sz_line[0], TXT(PHONE_NUMBER));
 	info[3].m_LineAlignment[0] = ALIGN_RIGHT;
 	
@@ -2086,9 +2088,9 @@ bool ui_show_communication_error(int n_error, int b_print) {
 	if (n_error == -1) {
 		screen_show_string_on_center(0, TXT(ERROR));
 	}
-	//if (bPrint) {
-	//	screen_showStringOnCenter(3, "Show Want To Print");
-	//}
+	/*if (bPrint) { */
+	/*	screen_showStringOnCenter(3, "Show Want To Print"); */
+	/*} */
 
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
@@ -2112,11 +2114,12 @@ bool ui_show_communication_error_with_timeout(int error_number, bool print_statu
 	if (error_number == -1) {
 		screen_show_string_on_center(0, TXT(ERROR));
 	}
-	//if (bPrint) {
-	//	screen_showStringOnCenter(3, "Show Want To Print");
-	//}
+	/*if (bPrint) { */
+	/*	screen_showStringOnCenter(3, "Show Want To Print"); */
+	/*} */
 
 
+	{
 	Timer timer = { 0 };
 	switch (keyboard_get_key_with_timer(timer_timer(&timer, 2, timout))) {
 	case KBD_ENTER:
@@ -2132,6 +2135,7 @@ bool ui_show_communication_error_with_timeout(int error_number, bool print_statu
 		break;
 	}
 	return false;
+	}
 }
 
 
@@ -2172,7 +2176,7 @@ void ui_this_device_does_not_support() {
 		break;
 
 	}
-	//keyboard_waitForPressingKey();
+	/*keyboard_waitForPressingKey(); */
 }
 void ui_show_try_after15_minutes() {
 	screen_clear();
@@ -2185,7 +2189,7 @@ void ui_show_try_after15_minutes() {
 		break;
 
 	}
-	//keyboard_waitForPressingKey();
+	/*keyboard_waitForPressingKey(); */
 }
 void ui_show_terminal_has_no_config() {
 	switch (screen_is_color()) {
@@ -2219,7 +2223,7 @@ void ui_show_invalid_pin(void) {
 		show_message_box(TXT(NULL), TXT(INCORRECT_MERCHANT_PIN), MB_ERROR, TOP, DIALOG_SHOW_SLEEP);
 		break;
 	}
-	//keyboard_waitForPressingKey();
+	/*keyboard_waitForPressingKey(); */
 }
 void ui_show_pay_id(void) {
 	screen_clear();
@@ -2227,12 +2231,12 @@ void ui_show_pay_id(void) {
 }
 bool ui_get_national_code(char* outputNationalCodeString) {
 	int ln = (screen_is_color() == true) ? 3 : 2;
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(NATIONAL_ID), TXT(ENTER_NATIONAL_ID), NULL, UNKHOWN, NULL);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	hps_memset(outputNationalCodeString, 0, 11);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	if (ui_get_number(outputNationalCodeString, 10, ln, false, false, false, true)) {
 
 		if (common_check_national_code(outputNationalCodeString)) {
@@ -2244,10 +2248,10 @@ bool ui_get_national_code(char* outputNationalCodeString) {
 }
 bool ui_get_sale_id(char* buffer) {
 	int ln = (screen_is_color() == true) ? 3 : 2;
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(PURCHASE_ID), TXT(ENTER_PURCHASE_ID), NULL, UNKHOWN, NULL);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	if (g_terminal_options.sales.purchase_id_is_national_id) {
 		hps_memset(buffer, 0, 11);
 		if (ui_get_number(buffer, 10, ln, false, false, false, true)) {
@@ -2259,11 +2263,11 @@ bool ui_get_sale_id(char* buffer) {
 		}
 		return false;
 	}
-	//==================================================================================================================
-	//=============================================================================================
-	//=============================================================================================
-	//=============================================================================================
-	//=============================================================================================
+	/*================================================================================================================== */
+	/*============================================================================================= */
+	/*============================================================================================= */
+	/*============================================================================================= */
+	/*============================================================================================= */
 	{
 		return ui_get_number(buffer, 30, ln, false, false, false, true);
 	}
@@ -2285,11 +2289,11 @@ bool ui_get_bill_id(char* buffer) {
 		return false;
 	}
 
-	//	common_PadLeft(buffer, 13, '0');
-	//	common_trimLeft(buffer, '0');
+	/*	common_PadLeft(buffer, 13, '0'); */
+	/*	common_trimLeft(buffer, '0'); */
 		check_bill_id = hps_cstr_length(buffer) >= 2u && common_check_bill_id_new(buffer);
-		//CheckBillID = common_CheckBillID(buffer);
-	//CheckBillID = true;	// No Checking Bill ID
+		/*CheckBillID = common_CheckBillID(buffer); */
+	/*CheckBillID = true;	// No Checking Bill ID */
 	if (check_bill_id) {
 		return true;
 	}
@@ -2313,11 +2317,11 @@ bool ui_get_bill_amount(char* bufferID, char* bufferAmount) {
 	show_message_box(TXT(BILL_PAYMENT), TXT(PAYMENT_ID), NULL, UNKHOWN, NULL);
 	if (!ui_get_service_digits(bufferAmount, 18, ln, false))
 		return false;
-	//    common_PadLeft(bufferAmount, 13, '0');
-	//	common_trimLeft(bufferAmount, '0');
+	/*    common_PadLeft(bufferAmount, 13, '0'); */
+	/*	common_trimLeft(bufferAmount, '0'); */
 		check_bill_amount = hps_cstr_length(bufferAmount) >= 6u && common_check_bill_amount_new(bufferID, bufferAmount);
-		//CheckBillAmount=common_CheckBillAmount(bufferID, bufferAmount);
-	//CheckBillAmount = true;	// No Checking Bill Amount
+		/*CheckBillAmount=common_CheckBillAmount(bufferID, bufferAmount); */
+	/*CheckBillAmount = true;	// No Checking Bill Amount */
 	if (check_bill_amount) {
 		return true;
 	}
@@ -2336,6 +2340,7 @@ bool ui_get_bill_amount(char* bufferID, char* bufferAmount) {
 static void ui_showBillPaymentType(char* billID, int nline) {
     if (!billID || hps_cstr_length(billID) < 2u) return;
 
+	{
 	hps_cstr_field(sz_bill_id, 127);
 	char service_code;
 
@@ -2347,32 +2352,32 @@ static void ui_showBillPaymentType(char* billID, int nline) {
 	case true: {
 		switch (service_code)
 		{
-		case WATER_BILLS_ID: // water
+		case WATER_BILLS_ID: /* water */
 			show_message_box(TXT(WATER_BILL), NULL, NULL, UNKHOWN, NULL);
-			///screen_showStringOnCenter(nline,"Water Bills");
+			/*/screen_showStringOnCenter(nline,"Water Bills"); */
 			break;
-		case ELECT_BILLS_ID:// electricity
+		case ELECT_BILLS_ID:/* electricity */
 			show_message_box(TXT(ELECTRICITY_BILL), NULL, NULL, UNKHOWN, NULL);
-			//screen_showStringOnCenter(nline, "Electricity Bills");
+			/*screen_showStringOnCenter(nline, "Electricity Bills"); */
 			break;
-		case GAS_BILLS_ID:// gas
+		case GAS_BILLS_ID:/* gas */
 			show_message_box(TXT(GAS_BILL), NULL, NULL, UNKHOWN, NULL);
-			//screen_showStringOnCenter(nline, "Gas Bills");
+			/*screen_showStringOnCenter(nline, "Gas Bills"); */
 			break;
-		case PHONE_BILLS_ID://phone
+		case PHONE_BILLS_ID:/*phone */
 			show_message_box(TXT(TELEPHONE_BILL), NULL, NULL, UNKHOWN, NULL);
-			//screen_showStringOnCenter(nline, "Phone Bills");
+			/*screen_showStringOnCenter(nline, "Phone Bills"); */
 			break;
-		case MOBILE_BILLS_ID:// mobile
+		case MOBILE_BILLS_ID:/* mobile */
 			show_message_box(TXT(MOBILE_PHONE_BILL), NULL, NULL, UNKHOWN, NULL);
-			//screen_showStringOnCenter(nline, "Mobile Bills");
+			/*screen_showStringOnCenter(nline, "Mobile Bills"); */
 			break;
-		case SHAHR_BILLS_ID://SHAHRDARI
+		case SHAHR_BILLS_ID:/*SHAHRDARI */
 			show_message_box(TXT(MUNICIPALITY_BILL), NULL, NULL, UNKHOWN, NULL);
-			//screen_showStringOnCenter(nline, "Municipality Bills");
+			/*screen_showStringOnCenter(nline, "Municipality Bills"); */
 			break;
-			//case '8':
-			//case '9':
+			/*case '8': */
+			/*case '9': */
 		default:
 			break;
 		}
@@ -2381,32 +2386,32 @@ static void ui_showBillPaymentType(char* billID, int nline) {
 		screen_arabic_font_set_reverse_mode(true, true);
 		switch (service_code)
 		{
-		case WATER_BILLS_ID: // water
+		case WATER_BILLS_ID: /* water */
 			screen_show_string_on_center(0, TXT(WATER_BILL));
-			///screen_showStringOnCenter(nline,"Water Bills");
+			/*/screen_showStringOnCenter(nline,"Water Bills"); */
 			break;
-		case ELECT_BILLS_ID:// electricity
+		case ELECT_BILLS_ID:/* electricity */
 			screen_show_string_on_center(0, TXT(ELECTRICITY_BILL));
-			//screen_showStringOnCenter(nline, "Electricity Bills");
+			/*screen_showStringOnCenter(nline, "Electricity Bills"); */
 			break;
-		case GAS_BILLS_ID:// gas
+		case GAS_BILLS_ID:/* gas */
 			screen_show_string_on_center(0, TXT(GAS_BILL));
-			//screen_showStringOnCenter(nline, "Gas Bills");
+			/*screen_showStringOnCenter(nline, "Gas Bills"); */
 			break;
-		case PHONE_BILLS_ID://phone
+		case PHONE_BILLS_ID:/*phone */
 			screen_show_string_on_center(0, TXT(TELEPHONE_BILL));
-			//screen_showStringOnCenter(nline, "Phone Bills");
+			/*screen_showStringOnCenter(nline, "Phone Bills"); */
 			break;
-		case MOBILE_BILLS_ID:// mobile
+		case MOBILE_BILLS_ID:/* mobile */
 			screen_show_string_on_center(0, TXT(MOBILE_PHONE_BILL));
-			//screen_showStringOnCenter(nline, "Mobile Bills");
+			/*screen_showStringOnCenter(nline, "Mobile Bills"); */
 			break;
-		case SHAHR_BILLS_ID://SHAHRDARI
+		case SHAHR_BILLS_ID:/*SHAHRDARI */
 			screen_show_string_on_center(0, TXT(MUNICIPALITY_BILL));
-			//screen_showStringOnCenter(nline, "Municipality Bills");
+			/*screen_showStringOnCenter(nline, "Municipality Bills"); */
 			break;
-			//case '8':
-			//case '9':
+			/*case '8': */
+			/*case '9': */
 		default:
 			break;
 		}
@@ -2415,6 +2420,7 @@ static void ui_showBillPaymentType(char* billID, int nline) {
 	}
 
 
+	}
 	}
 }
 bool ui_show_bill_details(char* bufferID, char* bufferAmount) {
@@ -2425,14 +2431,14 @@ bool ui_show_bill_details(char* bufferID, char* bufferAmount) {
 	char* p = bufferAmount;
 
 	screen_clear();
-	//   screen_showStringOnCenter(0, messageFeild);
+	/*   screen_showStringOnCenter(0, messageFeild); */
 
 	while (*p == '0') p++;
 	hps_cstr_copy(buffer, sizeof(buffer), *p ? p : "0");
 	common_thousands_group(buffer, buff2);
 	hps_cstr_format(buffer, sizeof(buffer), "%s %s %s", TXT(AMOUNT), buff2, TXT(RIAL_3));
 
-	//sprintf(buffer, "%s %s ", "Customer Bill Payment Amount", *p ? p : "0");
+	/*sprintf(buffer, "%s %s ", "Customer Bill Payment Amount", *p ? p : "0"); */
 
 	show_message_box(TXT(BILL_PAYMENT), NULL, NULL, UNKHOWN, NULL);
 	ui_showBillPaymentType(bufferID, 1);
@@ -2447,10 +2453,10 @@ bool ui_show_bill_details(char* bufferID, char* bufferAmount) {
 		bmp_draw_bg_image(0, 0, "Question.jpg");
 		break;
 	case false:
-		//screen_arabicFont_setReverseMode(true, true);
-		//screen_showStringOnCenter(0, "Notice");
-		//dmgShowImage(Question_Image, 0, 0, 0, 0);
-		//screen_arabicFont_setReverseMode(0, 0);
+		/*screen_arabicFont_setReverseMode(true, true); */
+		/*screen_showStringOnCenter(0, "Notice"); */
+		/*dmgShowImage(Question_Image, 0, 0, 0, 0); */
+		/*screen_arabicFont_setReverseMode(0, 0); */
 		break;
 	}
 
@@ -2507,9 +2513,11 @@ void ui_show_verify_not_done(void) {
 	                          UI_DIALOG_END);
 }
 bool ui_get_shamsi_date(hps_datetime_t* dtGreg, const char* szline1, const char* szline2) {
+	hps_datetime_t dtShamsi;
 
 	LOG_MARK(LOG_MOD_TERMINAL);
-	hps_datetime_t dtShamsi;
+
+	{
 	hps_cstr_define(date_s, 10);
 	int ln = (screen_is_color() == true) ? 3 : 2;
 
@@ -2525,10 +2533,12 @@ bool ui_get_shamsi_date(hps_datetime_t* dtGreg, const char* szline1, const char*
 	}
 
 	return false;
+	}
 }
 bool ui_get_shamsi_time(hps_datetime_t* dtGreg, const char* szline1, const char* szline2) {
 	LOG_MARK(LOG_MOD_TERMINAL);
 
+	{
 	hps_datetime_t dtTime = { 0 };
 	hps_cstr_define(date_s, 5);
 	int ln = (screen_is_color() == true) ? 3 : 2;
@@ -2545,10 +2555,11 @@ bool ui_get_shamsi_time(hps_datetime_t* dtGreg, const char* szline1, const char*
 	}
 
 	return false;
+	}
 }
 int ui_get_numberof_report(bool b_no_first_zero) {
-	//char data[5] = "_";
-	//TODO: Added by Moslehi for handling exception
+	/*char data[5] = "_"; */
+	/*TODO: Added by Moslehi for handling exception */
 	hps_cstr_define_from(data, 20, "_");
 	int ln = (screen_is_color() == true) ? 3 : 2;
 
@@ -2557,8 +2568,8 @@ int ui_get_numberof_report(bool b_no_first_zero) {
 	screen_show_string_on_center(1, TXT(TRANSACTION_COUNT));
 	screen_show_string_on_center(2, TXT(TRANSACTION_COUNT));
 
-	//if (ui_GetNumber(data, 6 + 1, ln, false, false, bNoFirstZero, true)) {
-	//TODO: Added by Moslehi for handling exception because length of data has been increased to 21 characters
+	/*if (ui_GetNumber(data, 6 + 1, ln, false, false, bNoFirstZero, true)) { */
+	/*TODO: Added by Moslehi for handling exception because length of data has been increased to 21 characters */
 	if (ui_get_number(data, (21) + 1, ln, false, false, b_no_first_zero, true)) {
 		return hps_cstr_to_int(data);
 	}
@@ -2827,7 +2838,7 @@ bool ui_get_rerefence_numberfor_rep(char* buffer) {
 	int ln = (screen_is_color() == true) ? 3 : 2;
 
 	screen_clear();
-	//TODO: This block must be eddited
+	/*TODO: This block must be eddited */
 	if (g_device_model == DEVICE_MODEL_S80_MONO || g_device_model == DEVICE_MODEL_S80_MONO_GPRS) {
 		screen_arabic_font_set_reverse_mode(1, 1);
 		screen_show_string_on_center(0, TXT(REPORTS_2));
@@ -2894,7 +2905,7 @@ bool ui_get_date_1(char* buffer, int n_line) {
 	while (!timer_is_timed_out(&ts)) {
 		hps_cstr_copy(sz_display_number, sizeof(sz_display_number), buffer);
 		n_length = hps_cstr_length(buffer);
-		// screen_showStringOnCenter(nLine,  szDisplayNumber);//must
+		/* screen_showStringOnCenter(nLine,  szDisplayNumber);//must */
 		display_get_text_center(n_line, sz_display_number);
 
 		c = keyboard_wait_for_pending_key(&ts);
@@ -2979,6 +2990,7 @@ bool ui_get_date_1(char* buffer, int n_line) {
 	return false;
 }
 bool ui_get_date(char* buffer, int n_line, int flag, int* timeTypeOutput) {
+	int timeType;
 	int	n_max_length = 10;
 	hps_cstr_define(sz_temp, 2);
 	int n_length;
@@ -2992,8 +3004,8 @@ bool ui_get_date(char* buffer, int n_line, int flag, int* timeTypeOutput) {
 	timer_set_timer_number(&ts, 0);
 	timer_set_time_out(&ts, 1 MINUTES);
 
-	//0 is shamsi and 1 is miladi
-	int timeType = 0;
+	/*0 is shamsi and 1 is miladi */
+	timeType = 0;
 
 	terminal_get_date_time(&dtMiladi);
 	date_time_convert_date_from_gregorian_to_persian(&dtShamsi, &dtMiladi);
@@ -3007,7 +3019,7 @@ bool ui_get_date(char* buffer, int n_line, int flag, int* timeTypeOutput) {
 	while (!timer_is_timed_out(&ts)) {
 		hps_cstr_copy(sz_display_number, sizeof(sz_display_number), buffer);
 		n_length = hps_cstr_length(buffer);
-		// screen_showStringOnCenter(nLine,  szDisplayNumber);//must
+		/* screen_showStringOnCenter(nLine,  szDisplayNumber);//must */
 		display_get_text_center(n_line, sz_display_number);
 
 		c = keyboard_wait_for_pending_key(&ts);
@@ -3096,7 +3108,7 @@ bool ui_get_date(char* buffer, int n_line, int flag, int* timeTypeOutput) {
 			break;
 		case KBD_ALPHA:
 			if (flag == SYSTEM_TIME) {
-				//toggle between 0 and 1
+				/*toggle between 0 and 1 */
 				timeType = timeType ^ 1;
 				if (timeType == 0) {
 					hps_cstr_copy_unbounded(buffer, sz_shamsi);
@@ -3146,7 +3158,7 @@ bool ui_get_time_1(char* buffer, int n_line, const char *line2) {
 	while (!timer_is_timed_out(&ts)) {
 		hps_cstr_copy(sz_display_number, sizeof(sz_display_number), buffer);
 		n_length = hps_cstr_length(buffer);
-		// screen_showStringOnCenter(nLine,  szDisplayNumber);//must
+		/* screen_showStringOnCenter(nLine,  szDisplayNumber);//must */
 		display_get_text_center(n_line, sz_display_number);
 
 		c = keyboard_wait_for_pending_key(&ts);
@@ -3253,7 +3265,7 @@ bool ui_get_time(char* buffer, int n_line, const char *line2, int timeType) {
 	while (!timer_is_timed_out(&ts)) {
 		hps_cstr_copy(sz_display_number, sizeof(sz_display_number), buffer);
 		n_length = hps_cstr_length(buffer);
-		// screen_showStringOnCenter(nLine,  szDisplayNumber);//must
+		/* screen_showStringOnCenter(nLine,  szDisplayNumber);//must */
 		display_get_text_center(n_line, sz_display_number);
 
 		c = keyboard_wait_for_pending_key(&ts);
@@ -3424,25 +3436,25 @@ void ui_show_max_file_count(void) {
 	                          UI_DIALOG_END);
 }
 void ui_show_menu_second(void) {
-	////////    char szShamsi[9] = {0};
-	////////    hps_datetime_t dtMiladi;
-	////////    hps_datetime_t dtShamsi;
-	////////    terminal_getDateTime(&dtMiladi);
-	////////    dateTime_convertDateFromGregorianToPersian(&dtShamsi, &dtMiladi);
-	////////    dateTime_convertDateToStringFormatYYMMDD(&dtShamsi, szShamsi);
-	////////    char szTime[7] = {0};
-	////////    //char szDate[10] = {0};
-	////////    //screen_clear();
-	////////    sprintf(szTime, "%2.2d:%2.2d", dtMiladi.Hour, dtMiladi.Minute);
-	////////    displayShowTextFromRight(0, 0, szTime);
-	////////    //displayShowTextFromRight(0,7,szShamsi);
-	////////    ui_ShowTextWithAlignment(0, ALIGN_LEFT, szShamsi);
-	////////    //screen_showStringOnCenter(1, "Swipe Your Card");
-	////////    //screen_showStringOnCenter(2, "Swipe Your Card");
-	////////    //ui_ShowTextWithAlignment(3,ALIGN_RIGHT,"Key");
+	/*//////    char szShamsi[9] = {0}; */
+	/*//////    hps_datetime_t dtMiladi; */
+	/*//////    hps_datetime_t dtShamsi; */
+	/*//////    terminal_getDateTime(&dtMiladi); */
+	/*//////    dateTime_convertDateFromGregorianToPersian(&dtShamsi, &dtMiladi); */
+	/*//////    dateTime_convertDateToStringFormatYYMMDD(&dtShamsi, szShamsi); */
+	/*//////    char szTime[7] = {0}; */
+	/*//////    //char szDate[10] = {0}; */
+	/*//////    //screen_clear(); */
+	/*//////    sprintf(szTime, "%2.2d:%2.2d", dtMiladi.Hour, dtMiladi.Minute); */
+	/*//////    displayShowTextFromRight(0, 0, szTime); */
+	/*//////    //displayShowTextFromRight(0,7,szShamsi); */
+	/*//////    ui_ShowTextWithAlignment(0, ALIGN_LEFT, szShamsi); */
+	/*//////    //screen_showStringOnCenter(1, "Swipe Your Card"); */
+	/*//////    //screen_showStringOnCenter(2, "Swipe Your Card"); */
+	/*//////    //ui_ShowTextWithAlignment(3,ALIGN_RIGHT,"Key"); */
 }
 bool ui_is_settlement(void) {
-	//bool bRet;
+	/*bool bRet; */
 	screen_clear();
 	screen_show_string_on_center(1, TXT(START_SETTLEMENT));
 	if (keyboard_wait_for_pressing_key() == KBD_ENTER) {
@@ -3543,7 +3555,7 @@ bool ui_change_voucher_number(void) {
 	hps_cstr_copy(sz_data, sizeof(sz_data), terminal_config_get_charge_terminal_id());
 	screen_clear();
 	show_message_box(TXT(VOUCHER_SETTINGS), TXT(VOUCHER_TERMINAL_ID), NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Manager Terminal Voucher Terminal ID");
+	/*displayShowText(1, 0, "Manager Terminal Voucher Terminal ID"); */
 	if (ui_get_number(sz_data, 8, ln, false, false, false, true)) {
 				terminal_config_set_charge_terminal_id(sz_data);
 		return true;
@@ -3632,7 +3644,7 @@ bool ui_change_connection_ssl(void) {
 
 	screen_clear();
 	show_message_box(TXT(CONNECTION_SECURITY_TLS), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Manager Connection SSL");
+	/*displayShowText(1, 0, "Manager Connection SSL"); */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(TLS));
 	if (terminal_config_get_ssl_status())
 		display_show_text_hightlight(2, 0, buffer1);
@@ -3721,7 +3733,7 @@ bool ui_change_show_transaction(const char* szTitleUtf8, int index) {
 
 	screen_clear();
 	show_message_box(szTitleUtf8, NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, id);
+	/*displayShowText(1, 0, id); */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(ENABLED));
 	if (g_terminal_menu_status[index])
 		display_show_text(2, 0, buffer1);
@@ -3825,10 +3837,10 @@ bool ui_change_two_line(void) {
 
 		switch (c) {
 		case KBD_KEY1:
-			g_terminal_two_line_status = 0;//off
+			g_terminal_two_line_status = 0;/*off */
 			return true;
 		case KBD_KEY2:
-			g_terminal_two_line_status = 1;//on
+			g_terminal_two_line_status = 1;/*on */
 			return true;
 
 
@@ -3856,9 +3868,9 @@ bool ui_change_two_line(void) {
 
 		case KBD_ENTER:
 			if (line_select == 1) {
-				g_terminal_two_line_status = 0;//off
+				g_terminal_two_line_status = 0;/*off */
 			} else if (line_select == 2) {
-				g_terminal_two_line_status = 1;//on
+				g_terminal_two_line_status = 1;/*on */
 			}
 
 			return true;
@@ -3908,10 +3920,10 @@ bool ui_change_receipt_sign(void) {
 
 		switch (c) {
 		case KBD_KEY1:
-			g_terminal_receipt_sign_status = 0;//off
+			g_terminal_receipt_sign_status = 0;/*off */
 			return true;
 		case KBD_KEY2:
-			g_terminal_receipt_sign_status = 1;//on
+			g_terminal_receipt_sign_status = 1;/*on */
 			return true;
 
 
@@ -3940,10 +3952,10 @@ bool ui_change_receipt_sign(void) {
 		case KBD_ENTER:
 
 			if (line_select == 1) {
-				g_terminal_receipt_sign_status = 0;//off
+				g_terminal_receipt_sign_status = 0;/*off */
 			}
 			else if (line_select == 2) {
-				g_terminal_receipt_sign_status = 1;//on
+				g_terminal_receipt_sign_status = 1;/*on */
 			}
 
 			return true;
@@ -3987,11 +3999,11 @@ bool ui_change_keyboard_beep(void) {
 
 		switch (c) {
 		case KBD_KEY1:
-			terminal_config_set_key_beep_status(false);//off
+			terminal_config_set_key_beep_status(false);/*off */
 			keyboard_set_key_beep_status(terminal_config_get_key_beep_status());
 			return true;
 		case KBD_KEY2:
-			terminal_config_set_key_beep_status(true);//on
+			terminal_config_set_key_beep_status(true);/*on */
 			keyboard_set_key_beep_status(terminal_config_get_key_beep_status());
 			return true;
 
@@ -4015,11 +4027,11 @@ bool ui_change_keyboard_beep(void) {
 
 		case KBD_ENTER:
 			if (line_select == 1) {
-				terminal_config_set_key_beep_status(false);//off
+				terminal_config_set_key_beep_status(false);/*off */
 				keyboard_set_key_beep_status(terminal_config_get_key_beep_status());
 			}
 			else if (line_select == 2) {
-				terminal_config_set_key_beep_status(true);//on
+				terminal_config_set_key_beep_status(true);/*on */
 				keyboard_set_key_beep_status(terminal_config_get_key_beep_status());
 			}
 
@@ -4063,10 +4075,10 @@ bool ui_change_sleep(void) {
 
 		switch (c) {
 		case KBD_KEY1:
-			g_terminal_sleep_status = false;//off
+			g_terminal_sleep_status = false;/*off */
 			return true;
 		case KBD_KEY2:
-			g_terminal_sleep_status = true;//on
+			g_terminal_sleep_status = true;/*on */
 			return true;
 
 		case KBD_DOWN:
@@ -4089,10 +4101,10 @@ bool ui_change_sleep(void) {
 
 		case KBD_ENTER:
 			if (line_select == 1) {
-				g_terminal_sleep_status = false;//off
+				g_terminal_sleep_status = false;/*off */
 			}
 			else if (line_select == 2) {
-				g_terminal_sleep_status = true;//on
+				g_terminal_sleep_status = true;/*on */
 			}
 
 			return true;
@@ -4202,13 +4214,13 @@ bool ui_change_print_current_shift(void) {
 
 	screen_clear();
 	show_message_box(TXT(PRINT_CURRENTSHIFT_SHORT), NULL, NULL, UNKHOWN, NULL);
-	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(ON));//sprintf(buffer1, "%d - %s", 1, TXT(ENABLE));
+	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(ON));/*sprintf(buffer1, "%d - %s", 1, TXT(ENABLE)); */
 	if (terminal_config_get_shift_printing_status()==true)
 		display_show_text_hightlight(2, 0, buffer1);
 	else
 		display_show_text(2, 0, buffer1);
 
-	hps_cstr_format(buffer2, sizeof(buffer2), "%d - %s", 2, TXT(OFF));//sprintf(buffer2, "%d - %s", 2, TXT(DISABLE));
+	hps_cstr_format(buffer2, sizeof(buffer2), "%d - %s", 2, TXT(OFF));/*sprintf(buffer2, "%d - %s", 2, TXT(DISABLE)); */
 	if (terminal_config_get_shift_printing_status()==true)
 		display_show_text(3, 0, buffer2);
 	else
@@ -4225,10 +4237,10 @@ bool ui_change_print_current_shift(void) {
 
 		switch (c) {
 		case KBD_KEY1:
-			terminal_config_set_shift_printing_status(true);//Enable
+			terminal_config_set_shift_printing_status(true);/*Enable */
 			return true;
 		case KBD_KEY2:
-			terminal_config_set_shift_printing_status(false);//Disable
+			terminal_config_set_shift_printing_status(false);/*Disable */
 			return true;
 
 		case KBD_DOWN:
@@ -4252,10 +4264,10 @@ bool ui_change_print_current_shift(void) {
 		case KBD_ENTER:
 
 			if (line_select == 1) {
-				terminal_config_set_shift_printing_status(true);//Enable
+				terminal_config_set_shift_printing_status(true);/*Enable */
 			}
 			else if (line_select == 2) {
-				terminal_config_set_shift_printing_status(false);//Disable
+				terminal_config_set_shift_printing_status(false);/*Disable */
 			}
 
 			return true;
@@ -4274,7 +4286,7 @@ bool ui_change_connection_local_port(void) {
 	hps_cstr_format(sz_data, sizeof(sz_data), "%d", g_terminal_network_settings.gprs.local_port);
 	screen_clear();
 	show_message_box(TXT(LOCAL_PORT), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Manager Connection Local Port");
+	/*displayShowText(1, 0, "Manager Connection Local Port"); */
 	if (ui_get_number(sz_data, 16, ln, false, false, false, true)) {
 		g_terminal_network_settings.gprs.local_port = (short)hps_cstr_to_int(sz_data);
 		return true;
@@ -4291,7 +4303,7 @@ bool ui_change_connection_wifi_local_port(void) {
 	hps_cstr_format(sz_data, sizeof(sz_data), "%d", g_terminal_network_settings.wifi.local_port);
 	screen_clear();
 	show_message_box(TXT(LOCAL_PORT), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Manager Connection Local Port");
+	/*displayShowText(1, 0, "Manager Connection Local Port"); */
 	if (ui_get_number(sz_data, 16, ln, false, false, false, true)) {
 		g_terminal_network_settings.wifi.local_port = (short)hps_cstr_to_int(sz_data);
 		return true;
@@ -4321,11 +4333,11 @@ static void ui_draw_text_input(char *buffer, int length, int line, bool centered
 			column = (width - visible_count * character_width) / 2;
 		}
 	}
-	pal_screen_draw_text(column, line * screen_get_row_height(), visible);
+	pal_screen_draw_text(hps_coordinate_make(column, line * screen_get_row_height()), visible);
 }
 
 static bool ui_get_text_core(char* buffer, int n_max_length, int n_line, int bShiftOn, bool centered) {
-	//const char cAlphas[][22] = { "0_@:+-*!#%$^&~?(),\/ ", "1Qqz.", "2abc", "3def", "4ghi", "5jkl", "6mno", "7prs", "8tuv", "9wxy" };
+	/*const char cAlphas[][22] = { "0_@:+-*!#%$^&~?(),\/ ", "1Qqz.", "2abc", "3def", "4ghi", "5jkl", "6mno", "7prs", "8tuv", "9wxy" }; */
 	const char c_alphas[][22] = { "0_@:+-*!#%$^&~?(),\\/ ", "1Qqz.", "2abc", "3def", "4ghi", "5jkl", "6mno", "7prs", "8tuv", "9wxy" };
 	const char c_alpha_lens[] = { 21, 5, 4, 4, 4, 4, 4, 4, 4, 4 };
 	int n_length = hps_cstr_length(buffer);
@@ -4374,7 +4386,7 @@ static bool ui_get_text_core(char* buffer, int n_max_length, int n_line, int bSh
 		case KBD_KEY9:
 			c_index = c - KBD_KEY0;
 			if (n_length > 0 && c == c_last &&
-				pal_timer_remaining_ticks(0) > 0) { // twice pressed
+				pal_timer_remaining_ticks(0) > 0) { /* twice pressed */
 				idx = (++idx%c_alpha_lens[c_index]);
 
 				buffer[n_length - 1] = bShift_On ? _UP_CHAR(c_alphas[c_index][idx]) : c_alphas[c_index][idx];
@@ -4487,7 +4499,7 @@ bool ui_get_text_farsi(char* buffer, int n_max_length, int n_line) {
 		case KBD_KEY9:
 			c_index = c - KBD_KEY0;
 			if (c == c_last &&
-				pal_timer_remaining_ticks(0) > 0) { // twice pressed
+				pal_timer_remaining_ticks(0) > 0) { /* twice pressed */
 				idx = (++idx % (int)hps_cstr_length(keys[c_index]));
 
 				buffer[n_length - 1] = keys[c_index][idx];
@@ -4612,16 +4624,18 @@ static void ui_draw_merchant_title(const char *merchant, bool color)
 
 void ui_show_about() {
 	font_select_default_screen();
-	const char * s[] = { TXT(D210_POS_SOFTWARE),
-				 TXT(SOFTWARE_VERSION_2_0_BUILD_1397),
-				 "",
-				 TXT(TERMINAL_2),
-				 TXT(MERCHANT_2),
-				 TXT(SERIAL),
-				 TXT(READER)
-	};
+	{
+	const char *s[7];
+	s[0] = TXT(D210_POS_SOFTWARE);
+	s[1] = TXT(SOFTWARE_VERSION_2_0_BUILD_1397);
+	s[2] = "";
+	s[3] = TXT(TERMINAL_2);
+	s[4] = TXT(MERCHANT_2);
+	s[5] = TXT(SERIAL);
+	s[6] = TXT(READER);
 
 
+	{
 	hps_cstr_define(sn, 31);
 	hps_cstr_field(buffer, 127);
 	
@@ -4666,14 +4680,14 @@ void ui_show_about() {
 			display_show_text(2, 0, buffer);
 		}
 
-		//{
-		//	if (strlen(terminalConfig_getPosId()) != 0) {
-		//		strcpy(buffer, s[6]);
-		//		/* already CP1256 */
-		//		strcat(buffer, terminalConfig_getPosId());
-		//		displayShowText(3, 0, buffer);
-		//	}
-		//}
+		/*{ */
+		/*	if (strlen(terminalConfig_getPosId()) != 0) { */
+		/*		strcpy(buffer, s[6]); */
+		/*		/ * already CP1256 * / */
+		/*		strcat(buffer, terminalConfig_getPosId()); */
+		/*		displayShowText(3, 0, buffer); */
+		/*	} */
+		/*} */
 
 		{
 				display_show_text(3, 0, _temp_ver);
@@ -4684,7 +4698,7 @@ void ui_show_about() {
 			hps_zero_obj(buffer);
 			hps_cstr_copy(buffer, sizeof(buffer), "Serial:");
 			hps_cstr_append(buffer, sizeof(buffer), sn);
-			pal_screen_cursor(0, 8);
+			pal_screen_cursor(hps_coordinate_make(0, 8));
 			pal_screen_select_font(0);
 			pal_screen_print_text(buffer);
 		}
@@ -4697,21 +4711,21 @@ void ui_show_about() {
 
 		font_select_default_screen();
 
-		//screen_arabicFont_setReverseMode(1, 1);
-		//screen_showStringOnCenter(0, buffer);
-		//screen_arabicFont_setReverseMode(0, 1);
+		/*screen_arabicFont_setReverseMode(1, 1); */
+		/*screen_showStringOnCenter(0, buffer); */
+		/*screen_arabicFont_setReverseMode(0, 1); */
 		ui_draw_merchant_title(terminal_config_get_main_merchant_name(), false);
 		hps_cstr_copy(buffer, sizeof(buffer), s[3]);
 
 		hps_cstr_append(buffer, sizeof(buffer), terminal_config_get_main_terminal_id());
 		display_show_text(1, 0, buffer);		
 		
-		//if (strlen(terminalConfig_getPosId()) != 0) {
-		//	strcpy(buffer, s[6]);
-		//	/* already CP1256 */
-		//	strcat(buffer, terminalConfig_getPosId());
-		//	displayShowText(2, 0, buffer);
-		//}
+		/*if (strlen(terminalConfig_getPosId()) != 0) { */
+		/*	strcpy(buffer, s[6]); */
+		/*	/ * already CP1256 * / */
+		/*	strcat(buffer, terminalConfig_getPosId()); */
+		/*	displayShowText(2, 0, buffer); */
+		/*} */
 	
 	
 		{
@@ -4722,7 +4736,7 @@ void ui_show_about() {
 		hps_zero_obj(buffer);
 		hps_cstr_copy(buffer, sizeof(buffer), "Serial:");
 		hps_cstr_append(buffer, sizeof(buffer), sn);
-		pal_screen_cursor(0, 6);
+		pal_screen_cursor(hps_coordinate_make(0, 6));
 		pal_screen_select_font(0);
 		pal_screen_print_text(buffer);
 
@@ -4731,9 +4745,11 @@ void ui_show_about() {
 		break;
 	}
 
-	//keyboard_waitForPressingKey();
+	/*keyboard_waitForPressingKey(); */
 	timer_start(&g_menu_timer);
 	(void)keyboard_wait_for_key(&g_menu_timer, keyboard_confirm_cancel_keys, 100u);
+	}
+	}
 }
 
 bool ui_show_change_active_sim() {
@@ -4830,13 +4846,13 @@ void ui_show_no_sim_card(void) {
 }
 
 
-//This function has been defined by Moslehi
+/*This function has been defined by Moslehi */
 bool ui_display_string(const char* ids_string) {
 	keyboard_clear_buffer();
 	screen_clear();
 	if (ids_string != NULL)
 		screen_show_string_on_center(0, ids_string);
-	//screen_clear();
+	/*screen_clear(); */
 	return true;
 }
 #ifndef RELEASE
@@ -5061,7 +5077,7 @@ bool ui_show_dialog(int dlg_type, int count, ...)
     va_end(ap);
     return ui_dialog_lines_show(&items);
 }
-//=================================================================================================================
+/*================================================================================================================= */
 bool ui_merhant_qr_change_mobile_numbers(int index) {
 	hps_cstr_define(sz_data, 11);
 	char* p = (index == 1 ? g_terminal_qr.mobile_number1 : g_terminal_qr.mobile_number2);
@@ -5076,7 +5092,7 @@ bool ui_merhant_qr_change_mobile_numbers(int index) {
 	else
 		return false;
 }
-//=================================================================================================================
+/*================================================================================================================= */
 bool ui_merhant_qr_change_receipt_kind(void) {
 	char c;
 
@@ -5145,7 +5161,7 @@ bool ui_merhant_qr_change_receipt_kind(void) {
 	}
 	return false;
 }
-//=================================================================================================================
+/*================================================================================================================= */
 bool ui_customer_qr_change_mobile_numbers(int index, char *_mobile_number) {
 	hps_cstr_define(sz_data, 11);
 
@@ -5164,7 +5180,7 @@ bool ui_customer_qr_change_mobile_numbers(int index, char *_mobile_number) {
 	else
 		return false;
 }
-//=================================================================================================================
+/*================================================================================================================= */
 bool ui_customer_qr_get_invoice_number(char *_invoice_number) {
 	hps_cstr_define(sz_data, 16);
 	char* p = _invoice_number;
@@ -5179,9 +5195,9 @@ bool ui_customer_qr_get_invoice_number(char *_invoice_number) {
 	else
 		return false;
 }
-//=================================================================================================================
-//=============================================================================================================
-//=============================================================================================================
+/*================================================================================================================= */
+/*============================================================================================================= */
+/*============================================================================================================= */
 
 bool ui_net_setting_hdlc_change_tel_number(int index) {
 	hps_cstr_define(sz_data, 16);
@@ -5190,7 +5206,7 @@ bool ui_net_setting_hdlc_change_tel_number(int index) {
 	hps_cstr_copy(sz_data, sizeof(sz_data), p);
 	screen_clear();
 	show_message_box(index == 1 ? TXT(SERVER_PHONE_NUMBER) : TXT(SECONDARY_PHONE_NUMBER), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, index == 1 ? "Server phone number" : "Secondary phone number");
+	/*displayShowText(1, 0, index == 1 ? "Server phone number" : "Secondary phone number"); */
 	if (ui_get_number(sz_data, index == 1 ? 15 : 16, ln, 0x02, false, false, false)) {
 		hps_cstr_copy_unbounded(p, sz_data);
 		return true;
@@ -5316,10 +5332,10 @@ bool ui_net_setting_hdlc_change_tone() {
 	return false;
 }
 bool ui_net_setting_hdlc_change_baudrate(void) {
-	//char buffer[32] = {0};
+	/*char buffer[32] = {0}; */
 	char c;
 	char* Baudrates[] = { "1200", "2400", "9600", "14400" };
-	//int i;
+	/*int i; */
 
 	hps_cstr_define(buffer1, 63);
 	hps_cstr_define(buffer2, 63);
@@ -5330,9 +5346,9 @@ bool ui_net_setting_hdlc_change_baudrate(void) {
 
 
 	screen_clear();
-	//showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL);
+	/*showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL); */
 	screen_show_string_on_center(0, TXT(MODEM_SPEED));
-	//display_show_text(0, 0, "Set Baud Rate");
+	/*display_show_text(0, 0, "Set Baud Rate"); */
 
 
 	/*
@@ -5419,7 +5435,7 @@ bool ui_net_setting_hdlc_change_baudrate(void) {
 
 		case KBD_DOWN:
 			screen_clear();
-			//showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL);
+			/*showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL); */
 			screen_show_string_on_center(0, TXT(MODEM_SPEED));
 
 			if (line_select == 1) {
@@ -5443,7 +5459,7 @@ bool ui_net_setting_hdlc_change_baudrate(void) {
 
 		case KBD_UP:
 			screen_clear();
-		//	showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL);
+		/*	showMessageBox("Set Baud Rate", NULL, NULL, UNKHOWN, NULL); */
 			screen_show_string_on_center(0, TXT(MODEM_SPEED));
 
 			if (line_select == 1) {
@@ -5486,7 +5502,7 @@ bool ui_net_setting_hdlc_change_baudrate(void) {
 	}
 	return false;
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 bool ui_net_setting_wifi_change_dhcp(void) {
 	hps_cstr_define(buffer, 31);
 	char c;
@@ -5498,13 +5514,13 @@ bool ui_net_setting_wifi_change_dhcp(void) {
 	screen_clear();
 	show_message_box(TXT(IP_ADDRESS_SETTINGS), NULL, NULL, UNKHOWN, NULL);
 
-	//enable
+	/*enable */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(AUTOMATIC_DHCP));
 	if (g_terminal_network_settings.wifi.dhcp_flag == DHCP_IP)
 		display_show_text_hightlight(2, 0, buffer1);
 	else
 		display_show_text(2, 0, buffer1);
-	//disable
+	/*disable */
 	hps_cstr_format(buffer2, sizeof(buffer2), "%d - %s", 2, TXT(MANUAL));
 	if (g_terminal_network_settings.wifi.dhcp_flag == DHCP_IP)
 		display_show_text(3, 0, buffer2);
@@ -5581,7 +5597,7 @@ bool ui_net_setting_wifi_change_dhcp(void) {
 	}
 	return false;
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 bool ui_get_merchant_wifi_ip(void) {
 	hps_cstr_define(sz_data, 16);
 	int ln = (screen_is_color() == true) ? 3 : 2;
@@ -5589,7 +5605,7 @@ bool ui_get_merchant_wifi_ip(void) {
 	hps_cstr_copy(sz_data, sizeof(sz_data), g_terminal_network_settings.wifi.local_ip);
 	screen_clear();
 	show_message_box(TXT(SERVER_IPV4_ADDRESS), NULL, NULL, UNKHOWN, NULL);
-	// displayShowText(1, 0, "Manager Connection LAN Host IP");
+	/* displayShowText(1, 0, "Manager Connection LAN Host IP"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.wifi.local_ip, sz_data);
 		return true;
@@ -5606,7 +5622,7 @@ bool ui_get_merchant_wifi_mask(void) {
 
 	screen_clear();
 	show_message_box(TXT(SUBNET_MASK), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Manager Connection LAN Subnet Mask");
+	/*displayShowText(1, 0, "Manager Connection LAN Subnet Mask"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.wifi.subnet_mask, sz_data);
 		return true;
@@ -5623,7 +5639,7 @@ bool ui_get_merchant_wifi_gat(void) {
 
 	screen_clear();
 	show_message_box(TXT(DEFAULT_GATEWAY), NULL, NULL, UNKHOWN, NULL);
-	// displayShowText(1, 0, "Manager Connection LAN Gateway");
+	/* displayShowText(1, 0, "Manager Connection LAN Gateway"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.wifi.gate_way, sz_data);
 		return true;
@@ -5638,7 +5654,7 @@ bool ui_get_merchant_broadcast_ip_ip(void) {
 	hps_cstr_copy(sz_data, sizeof(sz_data), g_terminal_network_settings.lan.broadcast_ip_address);
 	screen_clear();
 	show_message_box(TXT(DEFAULT_GATEWAY), NULL, NULL, UNKHOWN, NULL);
-	//displayShowTextFromRight(1, 0, "Broadcast Ip");
+	/*displayShowTextFromRight(1, 0, "Broadcast Ip"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.lan.broadcast_ip_address, sz_data);
 		return true;
@@ -5653,7 +5669,7 @@ bool ui_get_merchant_sub_network_mask(void) {
 	hps_cstr_copy(sz_data, sizeof(sz_data), g_terminal_network_settings.lan.sub_network_mask);
 	screen_clear();
 	show_message_box(TXT(SUBNET_MASK), NULL, NULL, UNKHOWN, NULL);
-	//displayShowTextFromRight(1, 0, "Subnet Mask Ip");
+	/*displayShowTextFromRight(1, 0, "Subnet Mask Ip"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.lan.sub_network_mask, sz_data);
 		return true;
@@ -5662,14 +5678,14 @@ bool ui_get_merchant_sub_network_mask(void) {
 		return false;
 	}
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 bool ui_get_merchant_local_ip(void) {
 	hps_cstr_define(sz_data, 16);
 	int ln = (screen_is_color() == true) ? 3 : 2;
 	hps_cstr_copy(sz_data, sizeof(sz_data), g_terminal_network_settings.lan.local_ip);
 	screen_clear();
 	show_message_box(TXT(LOCAL_IP), NULL, NULL, UNKHOWN, NULL);
-	//displayShowTextFromRight(1, 0, "Local Ip");
+	/*displayShowTextFromRight(1, 0, "Local Ip"); */
 	if (ui_get_number(sz_data, 16, ln, 0x01, false, false, true)) {
 		hps_cstr_copy_unbounded(g_terminal_network_settings.lan.local_ip, sz_data);
 		return true;
@@ -5688,10 +5704,10 @@ bool ui_net_setting_lan_change_dhcp(void) {
 	screen_clear();
 	show_message_box(TXT(IP_ADDRESS_SETTINGS_2), NULL, NULL, UNKHOWN, NULL);
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(AUTOMATIC_DHCP));
-	if (hps_cstr_compare(g_terminal_network_settings.lan.sub_network_mask, "255.255.255.255") != 0)  //dhcp off
+	if (hps_cstr_compare(g_terminal_network_settings.lan.sub_network_mask, "255.255.255.255") != 0)  /*dhcp off */
 		display_show_text(2, 0, buffer1);
 	else
-		display_show_text_hightlight(2, 0, buffer1);  //if dhcp is on highlight it
+		display_show_text_hightlight(2, 0, buffer1);  /*if dhcp is on highlight it */
 
 	hps_cstr_format(buffer2, sizeof(buffer2), "%d - %s", 2, TXT(MANUAL));
 	if (hps_cstr_compare(g_terminal_network_settings.lan.sub_network_mask, "255.255.255.255") != 0)
@@ -5803,7 +5819,7 @@ bool ui_business_setting_turning_ratings_enable(void) {
 
 	screen_clear();
 	show_message_box(TXT(ENABLE_QUEUE_SYSTEM), NULL, NULL, UNKHOWN, NULL);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(DISABLED));
 	if (g_terminal_business_settings.turningRatingsSetting.status == false) {
 		line_select = 2;
@@ -5812,7 +5828,7 @@ bool ui_business_setting_turning_ratings_enable(void) {
 	else {
 		display_show_text(2, 0, buffer1);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 	hps_cstr_format(buffer2, sizeof(buffer2), "%d - %s", 2, TXT(ENABLED));
 	if (g_terminal_business_settings.turningRatingsSetting.status == true) {
 		line_select = 3;
@@ -5821,7 +5837,7 @@ bool ui_business_setting_turning_ratings_enable(void) {
 	else {
 		display_show_text(3, 0, buffer2);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
@@ -5898,7 +5914,7 @@ bool ui_business_setting_turning_ratings_enable(void) {
 	}
 	return false;
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 
 bool ui_get_management_code(void) {
 	hps_cstr_define(sz_data, 11);
@@ -5992,13 +6008,13 @@ bool ui_change_auto_merchant_receipt(void) {
 	hps_cstr_define(buffer2, 63);
 	hps_cstr_define(buffer3, 63);
 	int line_select = 0;
-	//int bChangeFlag;
-	//int i = 0;
+	/*int bChangeFlag; */
+	/*int i = 0; */
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(AUTO_PRINT_SECOND_RECEIPT), NULL, NULL, UNKHOWN, NULL);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer1, sizeof(buffer1), " %d - %s", 1, TXT(OFF));
 	if (terminal_config_get_merchant_reciept_status() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_OFF) {
 		display_show_text_hightlight(1, 0, buffer1);
@@ -6007,7 +6023,7 @@ bool ui_change_auto_merchant_receipt(void) {
 	else {
 		display_show_text(1, 0, buffer1);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer2, sizeof(buffer2), " %d - %s", 2, TXT(ON));
 	if (terminal_config_get_merchant_reciept_status() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ON) {
 		display_show_text_hightlight(2, 0, buffer2);
@@ -6016,7 +6032,7 @@ bool ui_change_auto_merchant_receipt(void) {
 	else {
 		display_show_text(2, 0, buffer2);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer3, sizeof(buffer3), "%d - %s", 3, TXT(OMIT_SECOND_RECEIPT));
 	if (terminal_config_get_merchant_reciept_status() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ELIMINATED) {
 		display_show_text_hightlight(3, 0, buffer3);
@@ -6025,14 +6041,14 @@ bool ui_change_auto_merchant_receipt(void) {
 	else {
 		display_show_text(3, 0, buffer3);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 
 
 
 
 
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
 	while (!timer_is_timed_out(&g_menu_timer)) {
@@ -6114,8 +6130,8 @@ bool ui_change_auto_merchant_receipt(void) {
 			else if (line_select == 3) {
 				terminal_config_set_merchant_reciept_status(SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ELIMINATED);
 			}
-			//DEBUG("terminalConfig_getMerchantRecieptStatus()");
-			//DEBUGDWORD(terminalConfig_getMerchantRecieptStatus());
+			/*DEBUG("terminalConfig_getMerchantRecieptStatus()"); */
+			/*DEBUGDWORD(terminalConfig_getMerchantRecieptStatus()); */
 			return true;
 
 		case KBD_CANCEL:
@@ -6125,7 +6141,7 @@ bool ui_change_auto_merchant_receipt(void) {
 	return false;
 }
 
-//bool ui_ChangeFirstReceipte(void) {
+/*bool ui_ChangeFirstReceipte(void) { */
 bool ui_change_customer_receipt(void) {
 	char pressed_key_by_user;
 
@@ -6133,10 +6149,10 @@ bool ui_change_customer_receipt(void) {
 	hps_cstr_define(buffer2, 63);
 	int line_select = 0;
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(RECEIPT_SETTING_R), NULL, NULL, UNKHOWN, NULL);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer1, sizeof(buffer1), " %d - %s", 1, TXT(PRINT_FIRST_RECEIPT));
 	if (terminal_config_get_customer_reciept_status() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_PRINTING) {
 		display_show_text_hightlight(2, 0, buffer1);
@@ -6145,7 +6161,7 @@ bool ui_change_customer_receipt(void) {
 	else {
 		display_show_text(2, 0, buffer1);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer2, sizeof(buffer2), " %d - %s", 2, TXT(FIRST_RECEIPT_IMAGE));
 	if (terminal_config_get_customer_reciept_status()== SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) {
 		display_show_text_hightlight(3, 0, buffer2);
@@ -6154,13 +6170,13 @@ bool ui_change_customer_receipt(void) {
 	else {
 		display_show_text(3, 0, buffer2);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 
 
 
 
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
 	while (!timer_is_timed_out(&g_menu_timer)) {
@@ -6223,10 +6239,10 @@ bool ui_change_confirmation_transaction_status(void) {
 	hps_cstr_define(buffer1, 63);
 	hps_cstr_define(buffer2, 63);
 	int line_select = 0;
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(SENDING_CONFIRMATION), NULL, NULL, UNKHOWN, NULL);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer1, sizeof(buffer1), " %d - %s", 1, TXT(BEFORE_PRINTING));
 	if (g_terminal_transaction_settings.sending_confirmation_before_paper_recipt_status == true) {
 		display_show_text_hightlight(2, 0, buffer1);
@@ -6235,7 +6251,7 @@ bool ui_change_confirmation_transaction_status(void) {
 	else {
 		display_show_text(2, 0, buffer1);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer2, sizeof(buffer2), " %d - %s", 2, TXT(AFTER_PRINTING));
 	if (g_terminal_transaction_settings.sending_confirmation_before_paper_recipt_status == false) {
 		display_show_text_hightlight(3, 0, buffer2);
@@ -6244,13 +6260,13 @@ bool ui_change_confirmation_transaction_status(void) {
 	else {
 		display_show_text(3, 0, buffer2);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 
 
 
 
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
 	while (!timer_is_timed_out(&g_menu_timer)) {
@@ -6290,11 +6306,11 @@ bool ui_change_confirmation_transaction_status(void) {
 		case KBD_ENTER:
 			if (line_select == 1) {
 				g_terminal_transaction_settings.sending_confirmation_before_paper_recipt_status = true;
-				//terminalConfig.settingsOfPaperReciept.customer = SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_PRINTING;
+				/*terminalConfig.settingsOfPaperReciept.customer = SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_PRINTING; */
 			}
 			else if (line_select == 2) {
 				g_terminal_transaction_settings.sending_confirmation_before_paper_recipt_status = false;
-				//terminalConfig.settingsOfPaperReciept.customer = SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING;
+				/*terminalConfig.settingsOfPaperReciept.customer = SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING; */
 			}
 			return true;
 
@@ -6315,7 +6331,7 @@ bool ui_change_bill_sec_receipte(void) {
 
 	screen_clear();
 	show_message_box(TXT(MERCHANT_BILL_RECEIPT), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Bill Merch Receipt");
+	/*displayShowText(1, 0, "Bill Merch Receipt"); */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(OFF));
 	if (terminal_config_get_bill_reciept_status())
 		display_show_text(2, 0, buffer1);
@@ -6389,12 +6405,12 @@ bool ui_change_reciept_paper_highlight(void) {
 
 	screen_clear();
 	show_message_box(TXT(BOLD_RECEIPT_TEXT), NULL, NULL, UNKHOWN, NULL);
-	//displayShowText(1, 0, "Bill Merch Receipt");
+	/*displayShowText(1, 0, "Bill Merch Receipt"); */
 	hps_cstr_format(buffer1, sizeof(buffer1), "%d - %s", 1, TXT(OFF));
-	//if (terminalConfig_getBillRecieptStatus())
-	//	displayShowText(2, 0, buffer1);
-	//else
-	//	displayShowTextHightlight(2, 0, buffer1);
+	/*if (terminalConfig_getBillRecieptStatus()) */
+	/*	displayShowText(2, 0, buffer1); */
+	/*else */
+	/*	displayShowTextHightlight(2, 0, buffer1); */
 	if (terminal_config_get_paper_reciept_high_light_status() == SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON)
 		display_show_text(2, 0, buffer1);
 	else
@@ -6541,8 +6557,8 @@ bool ui_is_finished_get_business_id_by_user(char* outputTerminalId, char* output
 		LOG_DBG(LOG_MOD_UI, "ui_isFinishedGetBusinessIdByUser() 8, outputMerchantId: %s", (const char*)(outputMerchantId));
 		return true;
 	case 0x03:
-		//strcpy(szTerminalID, _AGHSAT_TERMID);
-		//strcpy(szMerchantID, _AGHSAT_MERCHID);
+		/*strcpy(szTerminalID, _AGHSAT_TERMID); */
+		/*strcpy(szMerchantID, _AGHSAT_MERCHID); */
 		LOG_DBG(LOG_MOD_UI, "ui_isFinishedGetBusinessIdByUser() 9, outputTerminalId: %s", (const char*)(outputTerminalId));
 		LOG_DBG(LOG_MOD_UI, "ui_isFinishedGetBusinessIdByUser() 10, outputMerchantId: %s", (const char*)(outputMerchantId));
 
@@ -6559,23 +6575,27 @@ bool ui_is_finished_get_business_id_by_user(char* outputTerminalId, char* output
 	return false;
 }
 bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* outputMerchantId, char b_pass) {
-	//BusinessId* outputBusinessId;
-	LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 1");
+	Menu* businessIdMenu;
 	int i;
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	menu_result menuFunction;
+	/*BusinessId* outputBusinessId; */
+	LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 1");
+
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
+	{
 	char text[(1/*main*/ + BUSINESS_ID_MAXIMUM_SUB_COUNT)][24 + 1] = { 0 };
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	business_id_t businessId[1/*main*/ + BUSINESS_ID_MAXIMUM_SUB_COUNT];
 	int business_id_length = 0;
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	business_id_array_reset(businessId, ARRAY_LENGTH(businessId));
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	if (!terminal_is_provisioned()) {
 		ui_show_terminal_has_no_config();
 		screen_clear();
 		return false;
 	}
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
     if (b_pass == 0x02 && !terminal_has_charge_business_id()) {
         /* ECD shared identity. Never mix a partial dedicated pair with the main pair. */
         if (hps_cstr_has_content(terminal_config_get_charge_terminal_id()) ||
@@ -6590,7 +6610,7 @@ bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* 
 	if (ui_is_finished_get_business_id_by_user(outputTerminalId, outputMerchantId, b_pass) == true) {
 		return true;
 	}
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	terminal_config_get_current_main_and_sub_business_id(businessId, &business_id_length);
 	LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 13, businessIdLength: %d", (int)(business_id_length));
 	for (i = 0; i < business_id_length; i++) {
@@ -6598,7 +6618,7 @@ bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* 
 		LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 15, merchantId[%d]: %s", (int)(i), (const char*)(business_id_get_merchant_id(&businessId[i])));
 	}
 
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	for (i = 0; i < business_id_length; i++) {
 		if (hps_cstr_length(business_id_get_merchant_name(&businessId[i])) <= 15) {
 			hps_cstr_format(text[i], sizeof(text[i]), "%s - %d", business_id_get_merchant_name(&businessId[i]), i + 1);
@@ -6612,11 +6632,12 @@ bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* 
 		}
 		font_convert_legacy_text(text[i], -1, true);
 	}
-	//-------------------------------------------------------------------------------------------------------------------------------------------
-	menu_result menuFunction;
-	Menu* businessIdMenu = NULL;
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
+
+	businessIdMenu = NULL;
+	{
 	hps_cstr_define(title, 24);
-	//strcpy(title, "Ui Select Merchant");	
+	/*strcpy(title, "Ui Select Merchant");	 */
 	hps_cstr_copy(title, sizeof(title), TXT(SELECT_MERCHANT));
 	if (!(businessIdMenu = menu_create_menu(title, NULL, NULL, 0u, NULL, NULL, 0u))) {
 		return false;
@@ -6624,7 +6645,7 @@ bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* 
 	for (i = 0; i < business_id_length; i++) {
 		menu_add_sub_legacy_cp1256(businessIdMenu, business_id_get_merchant_name(&businessId[i]), NULL, NULL, 0u, NULL, NULL, 0u);
 	}
-	//-------------------------------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------------------------------- */
 	screen_clear();
 	menuFunction = ui_show_menu(businessIdMenu);
 	if (menuFunction != MENU_EXIT_ALL || !menu_get_submenu(businessIdMenu)) {
@@ -6636,16 +6657,18 @@ bool ui_get_merchant_id_and_terminal_id_from_user(char* outputTerminalId, char* 
 		hps_cstr_copy_unbounded(outputTerminalId, business_id_get_terminal_id(&businessId[businessIdMenu->selected_index - 1]));
 		hps_cstr_copy_unbounded(outputMerchantId, business_id_get_merchant_id(&businessId[businessIdMenu->selected_index - 1]));
 
-		//*outputBusinessId = businessId[businessIdMenu->selected_index - 1];
+		/**outputBusinessId = businessId[businessIdMenu->selected_index - 1]; */
 		LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 18, outputTerminalId: %s", (const char*)(outputTerminalId));
 		LOG_DBG(LOG_MOD_UI, "ui_getMerchantIdAndTerminalIdFromUser() 19, outputMerchantId: %s", (const char*)(outputMerchantId));
 	}
 	    menu_destroy_menu(businessIdMenu);
         return true;
+	}
+	}
 }
 
 
-//-------------------------------------------------------------------------------------------------------------
+/*------------------------------------------------------------------------------------------------------------- */
 bool ui_get_amount_editable(char* pAmount, bool is_market) {
 	hps_cstr_define(sz_amount, 12);
 	int n_l = 0;
@@ -6677,7 +6700,7 @@ bool ui_get_amount_editable(char* pAmount, bool is_market) {
 		}
 
 		while (true) {
-			//if (ui_GetNumber(szAmount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 9, nL, false, true, true, true)) {
+			/*if (ui_GetNumber(szAmount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 9, nL, false, true, true, true)) { */
 			if (ui_get_number_new(pAmount, g_terminal_options.sales.purchase_id_is_national_id ? 11 : 12, n_l, false, true, true, true)) {
 				int len = hps_cstr_length(pAmount);
 				hps_cstr_copy(sz_amount, sizeof(sz_amount), "000000000000");
@@ -6716,10 +6739,10 @@ bool ui_select_shift_status() {
 	hps_cstr_define(buffer2, 63);
 	int line_select = 0;
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
 	show_message_box(TXT(SHIFT_STATUS_2), NULL, NULL, UNKHOWN, NULL);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer1, sizeof(buffer1), " %d - %s", 1, TXT(ENABLED));
 	if (terminal_config_get_shift_status() == true) {
 		display_show_text_hightlight(2, 0, buffer1);
@@ -6728,7 +6751,7 @@ bool ui_select_shift_status() {
 	else {
 		display_show_text(2, 0, buffer1);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_cstr_format(buffer2, sizeof(buffer2), " %d - %s", 2, TXT(DISABLED));
 	if (terminal_config_get_shift_status() == false) {
 		display_show_text_hightlight(3, 0, buffer2);
@@ -6737,13 +6760,13 @@ bool ui_select_shift_status() {
 	else {
 		display_show_text(3, 0, buffer2);
 	}
-	//==================================================================================================================
+	/*================================================================================================================== */
 
 
 
 
 
-	//==================================================================================================================
+	/*================================================================================================================== */
 	keyboard_clear_buffer();
 	timer_start(&g_menu_timer);
 	while (!timer_is_timed_out(&g_menu_timer)) {
@@ -6758,7 +6781,7 @@ bool ui_select_shift_status() {
 		switch (pressed_key_by_user) {
 		case KBD_KEY1:
 			terminal_config_set_shift_status(true);
-			//terminal_startAllshifts();
+			/*terminal_startAllshifts(); */
 			return true;
 
 		case KBD_KEY2:
@@ -6789,7 +6812,7 @@ bool ui_select_shift_status() {
 		case KBD_ENTER:
 			if (line_select == 2) {
 				terminal_config_set_shift_status(true);
-				//terminal_startAllshifts();
+				/*terminal_startAllshifts(); */
 			}
 			else if (line_select == 3) {
 				terminal_config_set_shift_status(false);
@@ -6955,13 +6978,19 @@ bool ui_set_system_date_time1() {
 }
 
 bool ui_set_system_date_time() {
+	int line;
 	hps_cstr_field(date, 15);
 	hps_cstr_field(time, 15);
 	hps_cstr_field(t, 4);
-	//char tmpTime[] = "14021005110535";
+	/*char tmpTime[] = "14021005110535"; */
 	hps_cstr_define(tmp_time, 14);
 	hps_memset(tmp_time, 0, sizeof tmp_time);
 
+	{
+	hps_datetime_t DefaultDatetime;
+	hps_datetime_t dt;
+	hps_datetime_t gregorian;
+	int timeType;
 	hps_datetime_t temporaryDateTime = { 0 };
 	terminal_config_configuration_server_is_the_first_time()
 		?
@@ -6973,12 +7002,12 @@ bool ui_set_system_date_time() {
 
 
 
-	int line = (screen_is_color() == true) ? 3 : 2;
-	int timeType = 0;
+	line = (screen_is_color() == true) ? 3 : 2;
+	timeType = 0;
 
-	hps_datetime_t gregorian;
-	hps_datetime_t dt;
-	hps_datetime_t DefaultDatetime;
+
+
+
 
 
 
@@ -7033,12 +7062,12 @@ bool ui_set_system_date_time() {
 	LOG_DBG(LOG_MOD_TERM_CHG, "DT: %04d/%02d%/%02d  , %02d:%02d:%02d ", dt.year, dt.month, dt.day, dt.hour, dt.minute, dt.second);
 
 	if (timeType == 0) {
-		//shamsi
+		/*shamsi */
 		date_time_convert_date_from_persian_to_gregorian(&gregorian, &dt);
 
 	}
 	else {
-		//miladi
+		/*miladi */
 		gregorian = dt;
 	}
 	
@@ -7048,6 +7077,7 @@ bool ui_set_system_date_time() {
 
 	terminal_set_date_time(&gregorian);
 	return true;
+	}
 }
 
 bool ui_show_developer_version() {
@@ -7159,7 +7189,7 @@ bool ui_show_default_date_time(char* dateTime, hps_datetime_t* dt) {
 
 ui_dialog_lines_t *(ui_dialog_lines_default)(ui_dialog_lines_t *self)
 {
-    static const ui_dialog_lines_t empty = { 0 };
+    static const ui_dialog_lines_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -7214,7 +7244,7 @@ bool (ui_dialog_lines_equals)(const ui_dialog_lines_t *a, const ui_dialog_lines_
 
 bool (ui_dialog_lines_is_default)(const ui_dialog_lines_t *self)
 {
-    static const ui_dialog_lines_t empty = { 0 };
+    static const ui_dialog_lines_t empty;
     return ui_dialog_lines_equals(self, &empty);
 }
 

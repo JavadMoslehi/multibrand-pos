@@ -87,7 +87,7 @@ const char* menu_get_rendered_title(const Menu* menu, char* outBuf, unsigned int
 	outBuf[outCap - 1u] = '\0';
 	return outBuf;
 }
-//====================================================================
+/*==================================================================== */
 void menu_traverse_down(menu_t* menu) {
 	if (++menu->selected_index > menu->submenu.length) {
 		menu->selected_index = 1;
@@ -129,7 +129,7 @@ menu_t* menu_get_submenu(menu_t* menu) {
     return menu->submenu.data[menu->selected_index - 1];
 
 }
-//=====================================================================
+/*===================================================================== */
 
 
 static menu_result menu_set_lang_persian(void *obj, size_t obj_size) {
@@ -250,19 +250,20 @@ void menu_display_main_menu_for_mono_devices(void) {
 	}
 }
 void menu_display_main_menu_for_color_devices(void) {
+	ui_dialog_lines_t udl;
 	menu_result menuFunction = MENU_STAY;
 
 GoBack:
 	timer_start(&g_menu_timer);
 	screen_clear();
 	font_select_default_screen();
-	ui_dialog_lines_t udl = ui_dialog_lines_make(0);
+	udl = ui_dialog_lines_make(0);
 	screen_show_string_on_center(0, TXT(MAIN_MENU));
 	screen_show_string_on_center(1, TXT(MSG_1_CUSTOMER));
 	screen_show_string_on_center(2, TXT(MSG_2_MERCHANT));
 	screen_show_string_on_center(3, TXT(MSG_3_SUPPORT));
 	screen_show_string_on_center(4, TXT(MSG_4_POWER_OFF));
-	//	ui_dialog_lines_add
+	/*	ui_dialog_lines_add */
 	while (!timer_is_timed_out(&g_menu_timer)) {
 		char key_pressed_by_user = -1;
 		if (!(key_pressed_by_user = keyboard_get_key())) {
@@ -315,14 +316,14 @@ GoBack:
 			case false:
 				break;
 			}
-			////SysSleep(NULL);
+			/*//SysSleep(NULL); */
 			break;
 		case KBD_CANCEL:
 			return;
 
 		}
-		//timer_start(&menuTimer);
-		//displayShowMenu(menu);
+		/*timer_start(&menuTimer); */
+		/*displayShowMenu(menu); */
 	}
 }
 void menu_main_menu() {
@@ -393,8 +394,10 @@ void menu_destroy_sub_menu(Menu* menu) {
 	menu_pool_free(menu);
 }
 void menu_destroy_menu(Menu* pMenu) {
+	size_t i;
 	if (!pMenu) return;
-	for (int i = 0; i < pMenu->submenu.length; i++) {
+
+    for (i = 0; i < pMenu->submenu.length; i++) {
 		menu_destroy_menu(pMenu->submenu.data[i]);
 	}
 	menu_pool_free(pMenu);
@@ -418,20 +421,20 @@ Menu* menu_add_sub_legacy_cp1256(Menu* parent, char* title, menu_action_fn_t act
     menu_guard_fn_t guard, void *guard_obj, size_t guard_size) {
 	return menu_attach_sub_node(parent, menu_create_legacy_cp1256(title, action, action_obj, action_size, guard, guard_obj, guard_size));
 }
-//==================================================================================================
+/*================================================================================================== */
 void menu_show_customer_menu_after_getting_card_track2(char* inputMagneticCardTrack2) {
 	int input_magnetic_card_track2_length = hps_cstr_length(inputMagneticCardTrack2);
 	if (0 > input_magnetic_card_track2_length || input_magnetic_card_track2_length > 37) {
 		return;
 	}
-	g_connect_to_management = 0;//danger
+	g_connect_to_management = 0;/*danger */
 	hps_cstr_copy_unbounded(customer_magnetic_card_track2, inputMagneticCardTrack2);
 	menu_customer_show_menu(NULL, 0u);
 	magnetic_card_reader_try_read(NULL);
 }
 
 menu_result menu_show_customer_menu_before_getting_card_track2(void *obj, size_t obj_size) {
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	{
 		bool send_reversal_status = true;
 		if (terminal_has_pending_transactions()) {
@@ -450,13 +453,13 @@ menu_result menu_show_customer_menu_before_getting_card_track2(void *obj, size_t
 			return MENU_STAY;
 		}
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	magnetic_card_reader_reset();
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	return menu_customer_show_menu(obj, obj_size);
 }
-//=================================================================================================================================
-//==================================================================================================
+/*================================================================================================================================= */
+/*================================================================================================== */
 menu_result menu_customer_purchase_charity1(void) {
 	_CharityIndex = 1;
 	_CharityParentIndex = 1;
@@ -492,19 +495,19 @@ menu_result menu_customer_purchase_charity5(void) {
 	_CharityParentIndex = 0;
 	return MENU_EXIT_ALL;
 }
-//===================================================================================================
-//==================================================================================================
-//1
-//2
+/*=================================================================================================== */
+/*================================================================================================== */
+/*1 */
+/*2 */
 
 
-//3
-//4
-//5
-//6
+/*3 */
+/*4 */
+/*5 */
+/*6 */
 
-//7
-//==================================================================================================
+/*7 */
+/*================================================================================================== */
 static menu_result menu_venon_register(void *obj, size_t obj_size)
 {
     (void)obj;
@@ -544,9 +547,9 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 	menu_result menuFunctionResult = MENU_EXIT_ALL;
 	int ret = -1;
 	Menu* customerMenu = NULL;
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	g_oil_type = 0;
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (!terminal_is_provisioned()) {
 		LOG_WARN(LOG_MOD_EVENT, "Customer menu unavailable: main_ids=%d working_keys=%d",
 		         (int)terminal_has_business_id(), (int)terminal_config_has_working_keys());
@@ -561,7 +564,7 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 		show_message_box(TXT(LOW_BATTERY), TXT(TERMINAL_BATTERY), MB_WARRNING, TOP, DIALOG_SHOW_ANY_KEY);
 		break;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	switch (g_device_model) {
 	case DEVICE_MODEL_S80_COLOR:
 	case DEVICE_MODEL_S80_MONO:
@@ -572,7 +575,7 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 		screen_icon_set(SCREEN_ICON_BATTERY, SCREEN_ICON_DISABLE);
 		break;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (!net_preconnect(true)) {
 		switch (terminal_config_get_connection_type()) {
 		case CONNECTION_TYPE_GPRS:
@@ -597,30 +600,30 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 			break;
 		}
 
-		//if (terminalConfig_getConnectionType() == CONNECTION_TYPE_GPRS) {
-		//	showMessageBox("Can Not Connect", NULL, MB_WARRNING, TOP, NULL   );
-		//	timer_start(&menuTimer);
-		//	while (!(keyboard_getKey())) {
-		//		if (timer_isTimedOut(&menuTimer)) {
-		//			goto cleanup;
-		//		}
-		//		timer_createDelay(100);
-		//		continue;
-		//	}
-		//	goto cleanup;
-		//}
-		//else if (terminalConfig_getConnectionType() != CONNECTION_TYPE_WIFI) {
-		//	uiShowDialog(DIALOG_SHOW_ANY_KEY, 1, terminalConfig_getConnectionType() == CONNECTION_TYPE_HDLC ? "Error No Line Found" : "Error No Network Found");
-		//}
+		/*if (terminalConfig_getConnectionType() == CONNECTION_TYPE_GPRS) { */
+		/*	showMessageBox("Can Not Connect", NULL, MB_WARRNING, TOP, NULL   ); */
+		/*	timer_start(&menuTimer); */
+		/*	while (!(keyboard_getKey())) { */
+		/*		if (timer_isTimedOut(&menuTimer)) { */
+		/*			goto cleanup; */
+		/*		} */
+		/*		timer_createDelay(100); */
+		/*		continue; */
+		/*	} */
+		/*	goto cleanup; */
+		/*} */
+		/*else if (terminalConfig_getConnectionType() != CONNECTION_TYPE_WIFI) { */
+		/*	uiShowDialog(DIALOG_SHOW_ANY_KEY, 1, terminalConfig_getConnectionType() == CONNECTION_TYPE_HDLC ? "Error No Line Found" : "Error No Network Found"); */
+		/*} */
 
 		goto cleanup;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (!(customerMenu = menu_create_menu(TXT(CUSTOMER), NULL, NULL, 0u, NULL, NULL, 0u))) {
         ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(MENU_MEMORY_FULL));
 		goto cleanup;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 #ifdef _PARMISS
 	if (!g_terminal_menu_status[MENU_PRIVILEGE_OF_SALE_INDEX]) {
 	}
@@ -633,28 +636,28 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 		}
 	}
 #endif
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_SHARING_INDEX] == MENU_STATUS_SHARING_ACTIVE) {
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_SPECIAL_PROJECTS_INDEX] == MENU_STATUS_SPECIAL_SERVICES_ACTIVE) {
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_BALANCE_INDEX] == MENU_STATUS_BALANCE_ACTIVE) {
 		menu_create_sub_menu(customerMenu, TXT(BALANCE_INQUIRY), menu_customer_get_balance, obj, obj_size, NULL, NULL, 0u);
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_BILL_INDEX] == MENU_STATUS_BILL_PAYMENT_ACTIVE) {
 		menu_create_sub_menu(customerMenu, TXT(BILL_PAYMENT), menu_customer_pay_bill, obj, obj_size, NULL, NULL, 0u);
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_CHARGE_INDEX] == MENU_STATUS_CHARGE_ACTIVE) {
 		Menu* chargeMenu = NULL;
 		if (!(chargeMenu = menu_create_sub_menu(customerMenu, TXT(MOBILE_TOP_UP), NULL, NULL, 0u, NULL, NULL, 0u))) {
 			goto cleanup;
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		{
 			Menu* directChargeMenu;
 			if (!(directChargeMenu = menu_create_sub_menu(chargeMenu, TXT(DIRECT_TOP_UP), NULL, NULL, 0u, NULL, NULL, 0u))) {
@@ -688,7 +691,7 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 				}
 			}
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		{		
 			Menu* normalChargeMenu;
 			if (!(normalChargeMenu = menu_create_sub_menu(chargeMenu, TXT(VOUCHER_RECHARGE), NULL, NULL, 0u, NULL, NULL, 0u))) {
@@ -701,9 +704,9 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 						goto cleanup;
 					}
 					{
-						////1000 and 2000 tomans charge has removed by MCI operator, therefore this menu must be removed
-						//menu_createSubMenu(normalChargeOfMciMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfMci10000Rials, NULL);
-						//menu_createSubMenu(normalChargeOfMciMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfMci20000Rials, NULL);
+						/*//1000 and 2000 tomans charge has removed by MCI operator, therefore this menu must be removed */
+						/*menu_createSubMenu(normalChargeOfMciMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfMci10000Rials, NULL); */
+						/*menu_createSubMenu(normalChargeOfMciMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfMci20000Rials, NULL); */
 						menu_create_sub_menu(normalChargeOfMciMenu, TXT(MSG_50_000_RIAL), menu_normal_charge_of_mci50000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfMciMenu, TXT(MSG_100_000_RIAL), menu_normal_charge_of_mci100000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfMciMenu, TXT(MSG_200_000_RIAL), menu_normal_charge_of_mci200000_rials, obj, obj_size, NULL, NULL, 0u);
@@ -717,13 +720,13 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 						goto cleanup;
 					}
 					{
-						//menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfMtn10000Rials, NULL);
-						//menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfMtn20000Rials, NULL);
+						/*menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfMtn10000Rials, NULL); */
+						/*menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfMtn20000Rials, NULL); */
 						menu_create_sub_menu(normalChargeOfMtnMenu, TXT(MSG_50_000_RIAL), menu_normal_charge_of_mtn50000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfMtnMenu, TXT(MSG_100_000_RIAL), menu_normal_charge_of_mtn100000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfMtnMenu, TXT(MSG_200_000_RIAL), menu_normal_charge_of_mtn200000_rials, obj, obj_size, NULL, NULL, 0u);
-						//menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 500000", menu_normalChargeOfMtn500000Rials, NULL);
-						//menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 1000000", menu_normalChargeOfMtn1000000Rials, NULL);
+						/*menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 500000", menu_normalChargeOfMtn500000Rials, NULL); */
+						/*menu_createSubMenu(normalChargeOfMtnMenu, "Customer Mobile Top-Up Irancell 1000000", menu_normalChargeOfMtn1000000Rials, NULL); */
 					}
 				}
 				{
@@ -732,25 +735,25 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 						goto cleanup;
 					}
 					{
-						//menu_createSubMenu(normalChargeOfRightelMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfRightel10000Rials, NULL);
-						//menu_createSubMenu(normalChargeOfRightelMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfRightel20000Rials, NULL);
+						/*menu_createSubMenu(normalChargeOfRightelMenu, "Customer Mobile Top-Up Irancell 10000", menu_normalChargeOfRightel10000Rials, NULL); */
+						/*menu_createSubMenu(normalChargeOfRightelMenu, "Customer Mobile Top-Up Irancell 20000", menu_normalChargeOfRightel20000Rials, NULL); */
 						menu_create_sub_menu(normalChargeOfRightelMenu, TXT(MSG_50_000_RIAL), menu_normal_charge_of_rightel50000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfRightelMenu, TXT(MSG_100_000_RIAL), menu_normal_charge_of_rightel100000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfRightelMenu, TXT(MSG_200_000_RIAL), menu_normal_charge_of_rightel200000_rials, obj, obj_size, NULL, NULL, 0u);
 						menu_create_sub_menu(normalChargeOfRightelMenu, TXT(MSG_500_000_RIAL), menu_normal_charge_of_rightel500000_rials, obj, obj_size, NULL, NULL, 0u);
 					}
 				}
-				//=================================================================================================================
+				/*================================================================================================================= */
 			}
 		}
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (g_terminal_menu_status[MENU_PRIVILEGE_OF_PURCHASE_WITH_ID_INDEX] == MENU_STATUS_PURCHASE_WITH_ID_ACTIVE) {
 		menu_create_sub_menu(customerMenu, TXT(PURCHASE_WITH_ID),
 		                     menu_customer_purchase_with_id, obj, obj_size, NULL, NULL, 0u);
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	{
 		int index_title = -6;
 		int i = 0;
@@ -763,10 +766,10 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 			j = (count * i) * -1;
 		}
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	screen_clear();
 	menuFunctionResult = ui_show_menu(customerMenu);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (m_auto_change_connection == true && terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS) {
 		terminal_config_set_connection_type(CONNECTION_TYPE_WIFI);
 		pal_net_set_route(PAL_NET_ROUTE_WIFI);
@@ -781,7 +784,7 @@ menu_result menu_customer_show_menu(void *obj, size_t obj_size) {
 	}
 	menu_destroy_menu(customerMenu);
     return menuFunctionResult;
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 cleanup:
 	net_post_disconnect();
 	if (customerMenu) {
@@ -789,16 +792,18 @@ cleanup:
 	}
 	return menuFunctionResult;
 }
-//==================================================================================================
-//==================================================================================================
+/*================================================================================================== */
+/*================================================================================================== */
 
-//===============================================================================================
-//added
+/*=============================================================================================== */
+/*added */
 menu_result menu_change_connection_type_modem_test_unit(void *obj, size_t obj_size) {
-    (void)obj; (void)obj_size;
-	//backup_connectionType
+	bool connection_should_change;
 	unsigned char connection_type;
-	bool connection_should_change = true;
+    (void)obj; (void)obj_size;
+	/*backup_connectionType */
+
+	connection_should_change = true;
 
 
 	connection_type = terminal_config_get_connection_type();
@@ -823,10 +828,12 @@ menu_result menu_change_connection_type_modem_test_unit(void *obj, size_t obj_si
 	return MENU_EXIT_ALL;
 }
 menu_result menu_change_connection_type_lan_test_unit(void *obj, size_t obj_size)  {
-    (void)obj; (void)obj_size;
-	//backup_connectionType
+	bool connection_should_change;
 	unsigned char connection_type;
-	bool connection_should_change = true;
+    (void)obj; (void)obj_size;
+	/*backup_connectionType */
+
+	connection_should_change = true;
 
 	connection_type = terminal_config_get_connection_type();
 
@@ -849,11 +856,14 @@ menu_result menu_change_connection_type_lan_test_unit(void *obj, size_t obj_size
 	return MENU_EXIT_ALL;
 }
 menu_result menu_change_connection_type_gprs_test_unit(void *obj, size_t obj_size) {
-    (void)obj; (void)obj_size;
-	//backup_connectionType
-	unsigned char connection_type;
+	bool connection_should_change;
 	int route_default;
-	bool connection_should_change = true;
+	unsigned char connection_type;
+    (void)obj; (void)obj_size;
+	/*backup_connectionType */
+
+
+	connection_should_change = true;
 
 	connection_type = terminal_config_get_connection_type();
 	route_default = pal_net_get_route();
@@ -893,12 +903,16 @@ menu_result menu_change_connection_type_gprs_test_unit(void *obj, size_t obj_siz
 	return MENU_EXIT_ALL;
 }
 menu_result menu_change_connection_type_wifi_test_unit(void *obj, size_t obj_size) {
-    (void)obj; (void)obj_size;
-	//backup_connectionType
-	unsigned char connection_type;
-	int route_default;
-	bool connection_should_change = true;
 	wifi_connection_config_t wifisetting;
+	bool connection_should_change;
+	int route_default;
+	unsigned char connection_type;
+    (void)obj; (void)obj_size;
+	/*backup_connectionType */
+
+
+	connection_should_change = true;
+
 
 	connection_type = terminal_config_get_connection_type();
 	route_default = pal_net_get_route();
@@ -930,8 +944,8 @@ menu_result menu_change_connection_type_wifi_test_unit(void *obj, size_t obj_siz
 }
 
 
-//===============================================================================================
-//=============================================================================================================
+/*=============================================================================================== */
+/*============================================================================================================= */
 menu_result menu_customer_purchase_with_id(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	customer_purchase(true);
@@ -995,7 +1009,7 @@ menu_result menu_customer_quick_purchase_normal() {
 		else {
 			;
 		}
-		//=======================================================================================
+		/*======================================================================================= */
 		{
 			if (g_terminal_menu_status[0] == MENU_STATUS_SALE_ACTIVE) {
 #ifdef _PARMISS
@@ -1005,12 +1019,12 @@ menu_result menu_customer_quick_purchase_normal() {
 #else
 				if (g_terminal_menu_status[0] == MENU_STATUS_SALE_ACTIVE || g_terminal_menu_status[0] == 3) {
 					{
-						//magneticCardReader_reset();
-						//ui_ShowSwipeMagnet();
-						//if (!magneticCardReader_read(customer_magneticCard_track2)) {
-						//	return MENU_STAY;
-						//}
-						//return menu_customer_purchaseNormal();
+						/*magneticCardReader_reset(); */
+						/*ui_ShowSwipeMagnet(); */
+						/*if (!magneticCardReader_read(customer_magneticCard_track2)) { */
+						/*	return MENU_STAY; */
+						/*} */
+						/*return menu_customer_purchaseNormal(); */
 						return menu_customer_purchase_normal(NULL, 0u);
 					}
 				}
@@ -1114,19 +1128,19 @@ char* get_dynamic_password(char *support_password) {
 
 	int spent_days_to_end_of_year;
 	int integer_of_two_last_digits_of_serial_number;
-	//==================================================================================================================
+	/*================================================================================================================== */
 	hps_memset(support_password, 0, sizeof(support_password));
 	hps_zero_obj(gregorianDateTime);
 	hps_memset(&solarDateTime, 0, sizeof(gregorianDateTime));
 
 	spent_days_to_end_of_year = 0;
 	integer_of_two_last_digits_of_serial_number = 0;
-	//==================================================================================================================
+	/*================================================================================================================== */
 	terminal_get_date_time(&gregorianDateTime);
 	date_time_convert_date_from_gregorian_to_persian(&solarDateTime, &gregorianDateTime);
 
 	spent_days_to_end_of_year = date_time_get_spent_days_from_start_of_solar_year(&solarDateTime);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	{
 		int remain_days_to_end_of_year_temporary = spent_days_to_end_of_year;
 		switch (remain_days_to_end_of_year_temporary % 3) {
@@ -1149,11 +1163,11 @@ char* get_dynamic_password(char *support_password) {
 
 		hps_zero_obj(two_last_digits_of_serial_number);
 		hps_zero_obj(serial_number);
-		//--------------------------------------------------------------------------------------------------------------		
+		/*--------------------------------------------------------------------------------------------------------------		 */
 		pal_system_read_sn((unsigned char *)serial_number);
-		//--------------------------------------------------------------------------------------------------------------
+		/*-------------------------------------------------------------------------------------------------------------- */
 		common_sub_string(two_last_digits_of_serial_number, serial_number, hps_cstr_length(serial_number) - 2, 2);
-		//--------------------------------------------------------------------------------------------------------------
+		/*-------------------------------------------------------------------------------------------------------------- */
 		integer_of_two_last_digits_of_serial_number = hps_cstr_to_int(two_last_digits_of_serial_number);
 
 		summation_of_integer_of_two_last_digits_of_serial_number = ((integer_of_two_last_digits_of_serial_number % 100) / 10) + ((integer_of_two_last_digits_of_serial_number % 10) / 1);
@@ -1302,11 +1316,11 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 
 
 
-	//Akharin bar ramz eshtebah zade nashode
+	/*Akharin bar ramz eshtebah zade nashode */
 	if (g_terminal_support_settings.dynamicPassword.has_been_entered_wrong_by_user == false) {
 		
 		if (ui_get_manager_pin_for_dynamic_password(enteredPasswordByUser, n_field)) {
-			//Password has been entered by User
+			/*Password has been entered by User */
 #ifndef RELEASE
 			if (hps_cstr_compare(enteredPasswordByUser, debugPassword) == 0) {
 				reset_support_dynamic_password();
@@ -1328,24 +1342,24 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 
 
 			else {
-				//------------------------------------------------------------------------------------------------------
+				/*------------------------------------------------------------------------------------------------------ */
 				g_terminal_support_settings.dynamicPassword.has_been_entered_wrong_by_user = true;
 				g_terminal_support_settings.dynamicPassword.wrong_times_by_user++;
 				terminal_config_save_file();
-				//------------------------------------------------------------------------------------------------------
-				//agar yek bar shtebah zade shode bashad
+				/*------------------------------------------------------------------------------------------------------ */
+				/*agar yek bar shtebah zade shode bashad */
 				if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 1) {
 					ui_show_invalid_pin();
 					return false;
 				}
-				//agar do bar shtebah zade shode bashad
+				/*agar do bar shtebah zade shode bashad */
 				else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 2) {
 					ui_show_invalid_pin();
 					return false;
 				}
-				//agar do bar shtebah zade shode bashad
+				/*agar do bar shtebah zade shode bashad */
 				else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 3) {
-					//shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid
+					/*shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid */
 
 					ui_show_try_after15_minutes();
 
@@ -1376,19 +1390,19 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 					}
 					return false;
 				}
-				//----------------------------------------------------------------------------------------------------------
+				/*---------------------------------------------------------------------------------------------------------- */
 			}
 		}
 		else {
-			//Password has not been entered by User and Cancelled by User
+			/*Password has not been entered by User and Cancelled by User */
 			return false;
 		}
 	}
-	//Akharin bar ramz eshtebah zade shode
+	/*Akharin bar ramz eshtebah zade shode */
 	else if (g_terminal_support_settings.dynamicPassword.has_been_entered_wrong_by_user == true) {
 
-		//agar barhaye eshtebah zadan barabar ba 3 hast,
-		//payame in ra namayesh bede ke shoma ramz ra 3 bar eshtebah zadid 15 daghigheye bad talash konid
+		/*agar barhaye eshtebah zadan barabar ba 3 hast, */
+		/*payame in ra namayesh bede ke shoma ramz ra 3 bar eshtebah zadid 15 daghigheye bad talash konid */
 		if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 3) {
 
 			hps_datetime_t currentGregorianDateTime;
@@ -1406,7 +1420,7 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 			hps_zero_obj(stringOfCurrentPersianDateTimeString);
 
 			hps_zero_obj(string_of_ending_lock_date_time);
-			//----------------------------------------------------------------------------------------------------------
+			/*---------------------------------------------------------------------------------------------------------- */
 			terminal_get_date_time(&currentGregorianDateTime);
 			date_time_convert_date_from_gregorian_to_persian(&currentPersianDateTime, &currentGregorianDateTime);
 			date_time_copy_time_from_gregorian_to_persian(&currentGregorianDateTime, &currentPersianDateTime);
@@ -1419,7 +1433,7 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 				currentPersianDateTime.hour,
 				currentPersianDateTime.minute,
 				currentPersianDateTime.second);
-			//----------------------------------------------------------------------------------------------------------
+			/*---------------------------------------------------------------------------------------------------------- */
 			hps_cstr_format(string_of_ending_lock_date_time,
 				sizeof(string_of_ending_lock_date_time), 
 				"%4.4d%2.2d%2.2d%2.2d%2.2d%2.2d",
@@ -1435,13 +1449,13 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 
 
 
-			////agarzamane konooni az 15 daghighe bad az sevomin bar eshtebah zadan bishtar bashad ejaze bede ta dobare ramz ra vared konad
+			/*//agarzamane konooni az 15 daghighe bad az sevomin bar eshtebah zadan bishtar bashad ejaze bede ta dobare ramz ra vared konad */
 			if (hps_cstr_compare(stringOfCurrentPersianDateTimeString, string_of_ending_lock_date_time) > 0) {
 				reset_support_dynamic_password();
 
 
 				if (ui_get_manager_pin_for_dynamic_password(enteredPasswordByUser, n_field)) {
-					//Password has been entered by User
+					/*Password has been entered by User */
 
 
 #ifndef RELEASE
@@ -1469,24 +1483,24 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 						return true;
 					}
 					else {
-						//------------------------------------------------------------------------------------------------------
+						/*------------------------------------------------------------------------------------------------------ */
 						g_terminal_support_settings.dynamicPassword.has_been_entered_wrong_by_user = true;
 						g_terminal_support_settings.dynamicPassword.wrong_times_by_user++;
 						terminal_config_save_file();
-						//------------------------------------------------------------------------------------------------------
-						//agar yek bar shtebah zade shode bashad
+						/*------------------------------------------------------------------------------------------------------ */
+						/*agar yek bar shtebah zade shode bashad */
 						if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 1) {
 							ui_show_invalid_pin();
 							return false;
 						}
-						//agar do bar shtebah zade shode bashad
+						/*agar do bar shtebah zade shode bashad */
 						else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 2) {
 							ui_show_invalid_pin();
 							return false;
 						}
-						//agar do bar shtebah zade shode bashad
+						/*agar do bar shtebah zade shode bashad */
 						else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 3) {
-							//shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid
+							/*shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid */
 
 							ui_show_try_after15_minutes();
 
@@ -1518,23 +1532,23 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 							}
 							return false;
 						}
-						//----------------------------------------------------------------------------------------------------------
+						/*---------------------------------------------------------------------------------------------------------- */
 					}
 				}
 				else {
-					//Password has not been entered by User and Cancelled by User
+					/*Password has not been entered by User and Cancelled by User */
 					return false;
 				}
 			}
-			//agarzamane konooni az 15 daghighe bad az sevomin bar eshtebah zadan kamtar bashad begu 15 daghighe bad talash konid
+			/*agarzamane konooni az 15 daghighe bad az sevomin bar eshtebah zadan kamtar bashad begu 15 daghighe bad talash konid */
 			else {
 				ui_show_try_after15_minutes();
 				return false;
 			}
-		}//agar barhaye eshtebah zadan kamtar az 3 hast ejaze bede dobare bezane
+		}/*agar barhaye eshtebah zadan kamtar az 3 hast ejaze bede dobare bezane */
 		else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user < 3) {
 			if (ui_get_manager_pin_for_dynamic_password(enteredPasswordByUser, n_field)) {
-				//Password has been entered by User
+				/*Password has been entered by User */
 
 
 #ifndef RELEASE
@@ -1560,24 +1574,24 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 					return true;
 				}
 				else {
-					//------------------------------------------------------------------------------------------------------
+					/*------------------------------------------------------------------------------------------------------ */
 					g_terminal_support_settings.dynamicPassword.has_been_entered_wrong_by_user = true;
 					g_terminal_support_settings.dynamicPassword.wrong_times_by_user++;
 					terminal_config_save_file();
-					//------------------------------------------------------------------------------------------------------
-					//agar yek bar shtebah zade shode bashad
+					/*------------------------------------------------------------------------------------------------------ */
+					/*agar yek bar shtebah zade shode bashad */
 					if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 1) {
 						ui_show_invalid_pin();
 						return false;
 					}
-					//agar do bar shtebah zade shode bashad
+					/*agar do bar shtebah zade shode bashad */
 					else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 2) {
 						ui_show_invalid_pin();
 						return false;
 					}
-					//agar do bar shtebah zade shode bashad
+					/*agar do bar shtebah zade shode bashad */
 					else if (g_terminal_support_settings.dynamicPassword.wrong_times_by_user == 3) {
-						//shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid
+						/*shoma ramz ra se bar eshtebah zadid lotfan 15 daghigheye bad dobare talash konid */
 
 						ui_show_try_after15_minutes();
 
@@ -1609,11 +1623,11 @@ bool menu_check_manager_dynamic_password_1(const char *n_field) {
 						}
 						return false;
 					}
-					//----------------------------------------------------------------------------------------------------------
+					/*---------------------------------------------------------------------------------------------------------- */
 				}
 			}
 			else {
-				//Password has not been entered by User and Cancelled by User
+				/*Password has not been entered by User and Cancelled by User */
 				return false;
 			}
 		}
@@ -1636,22 +1650,22 @@ typedef struct {
 } support_pin_set_t;
 
 static bool support_pin_matches(const char* entered, const support_pin_set_t* pins) {
-	//#ifndef RELEASE
-	//	hps_cstr_define_from(debug_pin, MENU_SERVICE_PIN_CAP, "54321");
-	//	if (hps_cstr_compare(entered, debug_pin) == 0) {
-	//		return true;
-	//	}
-	//#endif
+	/*#ifndef RELEASE */
+	/*	hps_cstr_define_from(debug_pin, MENU_SERVICE_PIN_CAP, "54321"); */
+	/*	if (hps_cstr_compare(entered, debug_pin) == 0) { */
+	/*		return true; */
+	/*	} */
+	/*#endif */
 
 
-//#ifndef RELEASE
+/*#ifndef RELEASE */
 	hps_cstr_define_from(debug_pin, MENU_SERVICE_PIN_CAP, "54321");
-	//#endif
+	/*#endif */
 	return hps_cstr_equals(entered, pins->development)
 		|| hps_cstr_equals(entered, pins->testing)
-		//#ifndef RELEASE
+		/*#ifndef RELEASE */
 		|| hps_cstr_equals(entered, debug_pin)
-		//#endif
+		/*#endif */
 		|| hps_cstr_equals(entered, pins->daily);
 
 }
@@ -1799,6 +1813,7 @@ bool get_manager_password(void *obj, size_t obj_size) {
 
 bool menu_check_manager_private_password(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
+	{
 	hps_cstr_define(sz_password, MENU_USER_PIN_CAP);
 	bool ok = false;
 
@@ -1812,9 +1827,11 @@ bool menu_check_manager_private_password(void *obj, size_t obj_size) {
 	}
 	hps_cstr_wipe(sz_password);
 	return ok;
+	}
 }
 bool menu_check_manager_secret_password(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
+	{
 	hps_cstr_define(secretPassword, MENU_USER_PIN_CAP);
 	bool ok = false;
 
@@ -1828,8 +1845,9 @@ bool menu_check_manager_secret_password(void *obj, size_t obj_size) {
 	}
 	hps_cstr_wipe(secretPassword);
 	return ok;
+	}
 }
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu2_inject_key() {
 	smrt_getd_pin_blk();
     return MENU_STAY;
@@ -1850,7 +1868,7 @@ menu_result menu2_reset_pass(void *obj, size_t obj_size) {
 	merchant_reset_pass(1);
 	return MENU_STAY;
 }
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu_customer_normal_charge(simcard_operator topupType, char* inputAmount) {
 	unsigned long amount;
 	common_convert_string2_amount(inputAmount, &amount);
@@ -1864,7 +1882,7 @@ menu_result menu_customer_normal_charge(simcard_operator topupType, char* inputA
 		return MENU_EXIT_ALL;
 	}
 }
-//---------------------------------------------------------------------------------------------------------------------------------
+/*--------------------------------------------------------------------------------------------------------------------------------- */
 menu_result menu_normal_charge_of_mci1000000_rials(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	return menu_customer_normal_charge(OPERATOR_MCI, "1000000");
@@ -1891,7 +1909,7 @@ menu_result menu_normal_charge_of_mci20000_rials(void) {
 menu_result menu_normal_charge_of_mci10000_rials(void) {
     return menu_customer_normal_charge(OPERATOR_MCI, "10000");
 }
-//---------------------------------------------------------------------------------------------------------------------------------
+/*--------------------------------------------------------------------------------------------------------------------------------- */
 menu_result menu_normal_charge_of_mtn1000000_rials(void) {
 	return menu_customer_normal_charge(OPERATOR_MTN, "1000000");
 }
@@ -1916,7 +1934,7 @@ menu_result menu_normal_charge_of_mtn20000_rials(void) {
 menu_result menu_normal_charge_of_mtn10000_rials(void) {
 	return menu_customer_normal_charge(OPERATOR_MTN, "10000");
 }
-//---------------------------------------------------------------------------------------------------------------------------------
+/*--------------------------------------------------------------------------------------------------------------------------------- */
 menu_result menu_normal_charge_of_rightel500000_rials(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	return menu_customer_normal_charge(OPERATOR_RTL, "500000");
@@ -1939,7 +1957,7 @@ menu_result menu_normal_charge_of_rightel20000_rials(void) {
 menu_result menu_normal_charge_of_rightel10000_rials(void) {
 	return menu_customer_normal_charge(OPERATOR_RTL, "10000");
 }
-//--------------------------------------------------------------------------------------------------
+/*-------------------------------------------------------------------------------------------------- */
 
 
 menu_result menu_show_customer_direct_charge_normal_mci(void *obj, size_t obj_size) {
@@ -1955,6 +1973,7 @@ menu_result menu_show_customer_direct_charge_normal_mci(void *obj, size_t obj_si
     oprator_Type = ui_get_mobile_no(mobile_no);
 	screen_clear();
 	if (oprator_Type != OPERATOR_INVALID) {
+		menu_result selection;
 		hps_memcpy(g_DirectChargeMobileNo, mobile_no, 11);
 		menu = menu_create_menu(TXT(MCI), NULL, NULL, 0u, NULL, NULL, 0u);
 		if (menu == NULL)
@@ -1964,7 +1983,7 @@ menu_result menu_show_customer_direct_charge_normal_mci(void *obj, size_t obj_si
 		menu_create_sub_menu(menu, TXT(MSG_200_000_RIAL), menu_direct_charge_of_mci200000_rials, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(menu, TXT(MSG_500_000_RIAL), menu_direct_charge_of_mci500000_rials, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(menu, TXT(MSG_1_000_000_RIAL), menu_direct_charge_of_mci1000000_rials, obj, obj_size, NULL, NULL, 0u);
-		menu_result selection = ui_show_menu(menu);
+		selection = ui_show_menu(menu);
         menu_destroy_menu(menu);
         hps_zero_obj(g_DirectChargeMobileNo);
         return selection;
@@ -1985,6 +2004,7 @@ menu_result menu_show_customer_direct_charge_normal_mtn(void *obj, size_t obj_si
     oprator_Type = ui_get_mobile_no(mobile_no);
 	screen_clear();
 	if (oprator_Type != OPERATOR_INVALID) {
+		menu_result selection;
 		hps_memcpy(g_DirectChargeMobileNo, mobile_no, 11);
 		menu = menu_create_menu(TXT(IRANCELL), NULL, NULL, 0u, NULL, NULL, 0u);
 		if (menu == NULL)
@@ -1996,7 +2016,7 @@ menu_result menu_show_customer_direct_charge_normal_mtn(void *obj, size_t obj_si
 		menu_create_sub_menu(menu, TXT(MSG_200_000_RIAL), menu_direct_charge_of_mtn200000_rials, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(menu, TXT(MSG_500_000_RIAL), menu_direct_charge_of_mtn500000_rials, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(menu, TXT(MSG_1_000_000_RIAL), menu_direct_charge_of_mtn1000000_rials, obj, obj_size, NULL, NULL, 0u);
-		menu_result selection = ui_show_menu(menu);
+		selection = ui_show_menu(menu);
         menu_destroy_menu(menu);
         hps_zero_obj(g_DirectChargeMobileNo);
         return selection;
@@ -2016,6 +2036,7 @@ menu_result menu_show_customer_direct_charge_normal_rtl(void *obj, size_t obj_si
     oprator_Type = ui_get_mobile_no(mobile_no);
 	screen_clear();
 	if (oprator_Type != OPERATOR_INVALID) {
+		menu_result selection;
 		hps_memcpy(g_DirectChargeMobileNo, mobile_no, 11);
 		menu = menu_create_menu(TXT(CUSTOMER_MOBILE_TOP_UP_RIGHTEL), NULL, NULL, 0u, NULL, NULL, 0u);
 		if (menu == NULL)
@@ -2028,7 +2049,7 @@ menu_result menu_show_customer_direct_charge_normal_rtl(void *obj, size_t obj_si
 		menu_create_sub_menu(menu, TXT(MSG_500_000_RIAL), menu_direct_charge_of_rightel500000_rials, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(menu, TXT(MSG_1_000_000_RIAL), menu_direct_charge_of_rightel1000000_rials, obj, obj_size, NULL, NULL, 0u);
 
-		menu_result selection = ui_show_menu(menu);
+		selection = ui_show_menu(menu);
         menu_destroy_menu(menu);
         hps_zero_obj(g_DirectChargeMobileNo);
         return selection;
@@ -2081,44 +2102,44 @@ menu_result menu_show_customer_direct_charge_type(char * i_amount) {
 		return MENU_EXIT_ALL;
 	}
 }
-//menu_result menu_ShowCustomer_DirectCharge_Type(char * i_Amount) {
-//	TopupType type = TOPUP_TYPE_NORMAL;
-//	menu_result res = MENU_STAY;
-//	Menu* directChargeMenu;
-//	char MobileNo[12 + 1] = { 0 };
-//	Operator oprator_Type = OPERATOR_INVALID;
-//
-//	memset(g_DirectChargeAmount, 0, sizeof(g_DirectChargeAmount));
-//	memset(g_DirectChargeMobileNo, 0, sizeof(g_DirectChargeMobileNo));
-//
-//	oprator_Type = ui_GetMobileNo(MobileNo);
-//	if (oprator_Type != OPERATOR_INVALID) {
-//		memcpy(g_DirectChargeAmount, i_Amount, strlen(i_Amount));
-//		memcpy(g_DirectChargeMobileNo, MobileNo, 11);
-//
-//		directChargeMenu = menu_createMenu("Direct Charge Type", NULL, NULL);
-//		{
-//			if (g_OperatorType == OPERATOR_MCI) {
-//				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL);
-//			}
-//			if (g_OperatorType == OPERATOR_MTN) {
-//				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL);
-//				menu_createSubMenu(directChargeMenu, "Charge Direct Wonderful", menu_ShowCustomer_DirectCharge_Wonderful, NULL);
-//			}
-//			if (g_OperatorType == OPERATOR_RTL) {
-//				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL);
-//				menu_createSubMenu(directChargeMenu, "Charge Direct Sensational", menu_ShowCustomer_DirectCharge_Sensational, NULL);
-//			}
-//		}
-//
-//		ui_ShowMenu(directChargeMenu);
-//		menu_destroyMenu(directChargeMenu);
-//	}
-//	else {
-//		keyboard_isPressedCancleKey();
-//	}
-//	return MENU_EXIT_ALL;
-//}
+/*menu_result menu_ShowCustomer_DirectCharge_Type(char * i_Amount) { */
+/*	TopupType type = TOPUP_TYPE_NORMAL; */
+/*	menu_result res = MENU_STAY; */
+/*	Menu* directChargeMenu; */
+/*	char MobileNo[12 + 1] = { 0 }; */
+/*	Operator oprator_Type = OPERATOR_INVALID; */
+/* */
+/*	memset(g_DirectChargeAmount, 0, sizeof(g_DirectChargeAmount)); */
+/*	memset(g_DirectChargeMobileNo, 0, sizeof(g_DirectChargeMobileNo)); */
+/* */
+/*	oprator_Type = ui_GetMobileNo(MobileNo); */
+/*	if (oprator_Type != OPERATOR_INVALID) { */
+/*		memcpy(g_DirectChargeAmount, i_Amount, strlen(i_Amount)); */
+/*		memcpy(g_DirectChargeMobileNo, MobileNo, 11); */
+/* */
+/*		directChargeMenu = menu_createMenu("Direct Charge Type", NULL, NULL); */
+/*		{ */
+/*			if (g_OperatorType == OPERATOR_MCI) { */
+/*				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL); */
+/*			} */
+/*			if (g_OperatorType == OPERATOR_MTN) { */
+/*				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL); */
+/*				menu_createSubMenu(directChargeMenu, "Charge Direct Wonderful", menu_ShowCustomer_DirectCharge_Wonderful, NULL); */
+/*			} */
+/*			if (g_OperatorType == OPERATOR_RTL) { */
+/*				menu_createSubMenu(directChargeMenu, "Charge Direct Normal", menu_ShowCustomer_DirectCharge_Normal, NULL); */
+/*				menu_createSubMenu(directChargeMenu, "Charge Direct Sensational", menu_ShowCustomer_DirectCharge_Sensational, NULL); */
+/*			} */
+/*		} */
+/* */
+/*		ui_ShowMenu(directChargeMenu); */
+/*		menu_destroyMenu(directChargeMenu); */
+/*	} */
+/*	else { */
+/*		keyboard_isPressedCancleKey(); */
+/*	} */
+/*	return MENU_EXIT_ALL; */
+/*} */
 
 menu_result menu_direct_charge_of_mci1000000_rials(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
@@ -2153,7 +2174,7 @@ menu_result menu_direct_charge_of_mci10000_rials(void) {
 	menu_show_customer_direct_charge_type("10000");
 	return MENU_EXIT_ALL;
 }
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu_direct_charge_of_mtn1000000_rials(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	menu_show_customer_direct_charge_type("1000000");
@@ -2189,7 +2210,7 @@ menu_result menu_direct_charge_of_mtn10000_rials(void *obj, size_t obj_size) {
 	menu_show_customer_direct_charge_type("10000");
 	return MENU_EXIT_ALL;
 }
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu_direct_charge_of_rightel1000000_rials(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	menu_show_customer_direct_charge_type("1000000");
@@ -2225,7 +2246,7 @@ menu_result menu_direct_charge_of_rightel10000_rials(void *obj, size_t obj_size)
 	menu_show_customer_direct_charge_type("10000");
 	return MENU_EXIT_ALL;
 }
-//==================================================================================================
+/*================================================================================================== */
 void merchant_change_reciept_sign(void) {
 	if (ui_change_receipt_sign()) {
 		terminal_config_save_file();
@@ -2239,11 +2260,11 @@ menu_result menu_terminal_secondary_receiptwithfactor(void) {
 	merchant_show_transaction_by_factor_number();
 	return MENU_STAY;
 }
-//==================================================================================================
-//menu_result menu_Merchant_ChangePassword(void) {
-//    merchant_ChangePassword();
-//    return MENU_STAY;
-//}
+/*================================================================================================== */
+/*menu_result menu_Merchant_ChangePassword(void) { */
+/*    merchant_ChangePassword(); */
+/*    return MENU_STAY; */
+/*} */
 menu_result menu_manager_change_password(void) {
     merchant_change_manager_password();
     return MENU_STAY;
@@ -2252,10 +2273,10 @@ menu_result menu_terminal_receiptwith_date(void) {
 	terminal_show_transactionby_date();
     return MENU_STAY;
 }
-//menu_result menu_TerminalRefound(void){
-//    merchant_Refound();
-//    return MENU_STAY;
-//}
+/*menu_result menu_TerminalRefound(void){ */
+/*    merchant_Refound(); */
+/*    return MENU_STAY; */
+/*} */
 static menu_result menu_not_implemented(void) {
 	ui_show_not_implemented();
 	return MENU_STAY;
@@ -2317,7 +2338,7 @@ menu_result menu2_manager_connection_apn(void *obj, size_t obj_size) {
 		return MENU_STAY;
 	}
 	menu_apn_set_apn();
-	//terminal_changeConnectionAPN();
+	/*terminal_changeConnectionAPN(); */
 	return MENU_STAY;
 }
 menu_result menu2_manager_connection_local_port(void *obj, size_t obj_size) {
@@ -2333,10 +2354,12 @@ menu_result menu_transaction_get_report_by_number(void *obj, size_t obj_size) {
 }
 
 menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size) {
-	LOG_MARK(LOG_MOD_TERMINAL);
-	//terminal_showTransactionbyDate();
-	menu_result res = MENU_STAY;
 	Menu* reportsByDateTimeMenu;
+	menu_result res;
+	LOG_MARK(LOG_MOD_TERMINAL);
+	/*terminal_showTransactionbyDate(); */
+	res = MENU_STAY;
+
 
 
 
@@ -2356,7 +2379,7 @@ menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size)
 
 	GettingDateTime:
 		LOG_MARK(LOG_MOD_TERMINAL);
-		//============================================================================================================
+		/*============================================================================================================ */
 		if (!ui_get_shamsi_date(&reportStartDate, TXT(NULL), TXT(REPORT_START_DATE))) {
 			return res;
 		}
@@ -2364,7 +2387,7 @@ menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size)
 			LOG_MARK(LOG_MOD_TERMINAL);
 			return res;
 		}
-		//============================================================================================================
+		/*============================================================================================================ */
 		if (!ui_get_shamsi_date(&reportEndDate, TXT(NULL), TXT(REPORT_END_DATE))) {
 			LOG_MARK(LOG_MOD_TERMINAL);
 			return res;
@@ -2373,14 +2396,14 @@ menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size)
 			LOG_MARK(LOG_MOD_TERMINAL);
 			return res;
 		}
-		//============================================================================================================
+		/*============================================================================================================ */
 
-		////Check Date Orders
+		/*//Check Date Orders */
 		{
 			date_time_convert_date_to_string(&reportStartDate, s_date);
 			date_time_convert_date_to_string(&reportEndDate, e_date);
 
-			if (hps_cstr_compare(s_date, e_date) > 0) {//check for date
+			if (hps_cstr_compare(s_date, e_date) > 0) {/*check for date */
 				LOG_MARK(LOG_MOD_TERMINAL);
 				ui_show_dialog(DIALOG_SHOW_ANY_KEY, 2, TXT(INVALID_TIME_RANGE), TXT(PPP_ERROR_HOST_UNREACHABLE));
 				goto GettingDateTime;
@@ -2388,7 +2411,7 @@ menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size)
 		}
 
 
-		////Check Time Orders
+		/*//Check Time Orders */
 		{
 			date_time_convert_time_to_string(&reportStartTime, s_time);
 			date_time_convert_time_to_string(&reportEndTime, e_time);
@@ -2415,7 +2438,7 @@ menu_result menu_transaction_get_report_by_date_time(void *obj, size_t obj_size)
 	menu_destroy_menu(reportsByDateTimeMenu);
 	return res;
 
-	//return MENU_STAY;
+	/*return MENU_STAY; */
 }
 menu_result menu2_manager_merchant_report_totally(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
@@ -2434,7 +2457,7 @@ menu_result menu_transaction_get_report_totally(void *obj, size_t obj_size) {
 	return MENU_STAY;
 }
 menu_result menu2_manager_merchant_show_date_time_report(void *obj, size_t obj_size) {
-    (void)obj; (void)obj_size; //menu2_Manager_Merchant_Report_ByDateTime 
+    (void)obj; (void)obj_size; /*menu2_Manager_Merchant_Report_ByDateTime  */
 	terminal_show_date_time_transaction();
     return MENU_STAY;
 }		
@@ -2708,7 +2731,7 @@ menu_result menu_change_wifi_dhcp(void *obj, size_t obj_size) {
 		menu_destroy_menu(pMenu);
 	}
 
-	//merchant_ChangeWifiDHCP();
+	/*merchant_ChangeWifiDHCP(); */
 	return MENU_STAY;
 }
 menu_result menu_change_lan_local_ip(void *obj, size_t obj_size) {
@@ -2743,15 +2766,15 @@ menu_result menu2_connect2_management(void *obj, size_t obj_size) {
 
 		if (!terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false)) return MENU_STAY;
 
-		terminal_config_save_file();//V2.3.61
+		terminal_config_save_file();/*V2.3.61 */
 	}
 	if (g_terminal_menu_status[8] == 1) {
 
 		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_SHARING, false);
 
-		terminal_config_save_file();//V2.3.61
+		terminal_config_save_file();/*V2.3.61 */
 
-		//terminalConfig.menuStatus[8] = 0;
+		/*terminalConfig.menuStatus[8] = 0; */
 	}
 	terminal_config_save_file();
 	return MENU_STAY;
@@ -2762,27 +2785,31 @@ menu_result menu2_get_multi_merchant(void *obj, size_t obj_size) {
 
 		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false);
 
-		terminal_config_save_file();//V2.3.61
+		terminal_config_save_file();/*V2.3.61 */
 
-		//terminalConfig_saveFile();
+		/*terminalConfig_saveFile(); */
 	}
 	return MENU_STAY;
 }
 menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) {
+	unsigned char new_connection_type;
+	unsigned char connection_type;
+	bool b_res;
     (void)obj; (void)obj_size;
 	LOG_INFO(LOG_MOD_TERM_CHG, "Terminal configuration requested from menu");
 	
-	bool b_res = true;
-	//bool res_ResetShift = false;
-	unsigned char connection_type = 0;
-	unsigned char new_connection_type = 0;
+	b_res = true;
+	/*bool res_ResetShift = false; */
+	connection_type = 0;
+	new_connection_type = 0;
 
-	//bool ret = false;
+	/*bool ret = false; */
+	{
 	int ret = false;
 	hps_cstr_define(merchant_id_text, BUSINESS_ID_MAXIMUM_MERCHANT_ID_LENGTH);
 	hps_cstr_define(terminal_id_text, BUSINESS_ID_MAXIMUM_TERMINAL_ID_LENGTH);
 	bool b_updated = false;
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	connection_type = terminal_config_get_connection_type();
 	if (terminal_has_pending_transactions()) {
 		int i;
@@ -2790,9 +2817,9 @@ menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) 
 		if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
 			net_post_disconnect_new();
 		}
-		//else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) {
-			//net_cleanup();
-		//}
+		/*else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) { */
+			/*net_cleanup(); */
+		/*} */
 		for (i = 0; i < 2; i++) {
 			if (terminal_send_the_remaining_transaction(true)) {
 				b_res = true;
@@ -2801,10 +2828,10 @@ menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) 
 		}
 	}
 
-	//================================================================================================
+	/*================================================================================================ */
 	hps_cstr_copy_unbounded(terminal_id_text, terminal_config_get_main_terminal_id());
 	hps_cstr_copy_unbounded(merchant_id_text, terminal_config_get_main_merchant_id());
-	//================================================================================================
+	/*================================================================================================ */
 	if (connection_type == CONNECTION_TYPE_HDLC) {
 		int counter = 1;
 		int ret = false;
@@ -2825,36 +2852,36 @@ menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) 
 	else {
 				ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true);
 		if (!ret) {
-			g_connect_to_management = 0;//danger
+			g_connect_to_management = 0;/*danger */
 			screen_clear();
 			return MENU_STAY;
 		}
-		//if (!(ret = terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true))) {
-		//	_netConnect2Management = 0;//danger
-		//	screen_clear();
-		//	return MENU_STAY;
-		//}
+		/*if (!(ret = terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true))) { */
+		/*	_netConnect2Management = 0;//danger */
+		/*	screen_clear(); */
+		/*	return MENU_STAY; */
+		/*} */
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (ret == 0x02) {
 		b_updated = true;
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	new_connection_type = terminal_config_get_connection_type();
 	terminal_config_set_connection_type(connection_type);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	 if (terminal_config_get_sub_length_business_id() > 0) {
 
 		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false);
 
-		terminal_config_save_file();//V2.3.61
+		terminal_config_save_file();/*V2.3.61 */
 	}
 	else {
 		terminal_config_reset_all_sub_business_id();
 	}
-	//================================================================================================
+	/*================================================================================================ */
 	printform_print_merchants_report(b_updated, merchant_id_text, terminal_id_text);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 
 	{
 		hps_memset(g_terminal_sharings, 0, sizeof(sharing) * ARRAY_LENGTH(g_terminal_sharings));
@@ -2866,30 +2893,31 @@ menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) 
 
 		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_SHARING, false);
 
-		terminal_config_save_file();//V2.3.61
-		//terminalConfig.menuStatus[8] = MENU_STATUS_SHARING_DEACTIVE;
+		terminal_config_save_file();/*V2.3.61 */
+		/*terminalConfig.menuStatus[8] = MENU_STATUS_SHARING_DEACTIVE; */
 	}
-	else {//TODO: this else expression has been added by Moslehi for Noor Institute
+	else {/*TODO: this else expression has been added by Moslehi for Noor Institute */
 	}
 	terminal_config_set_connection_type(new_connection_type);
 	terminal_config_save_file();
-	//}
+	/*} */
 
 	if (new_connection_type == CONNECTION_TYPE_HDLC) {
 		net_post_disconnect_new();
 	}
-	//else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) {
-		//net_cleanup();
-	//}
+	/*else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) { */
+		/*net_cleanup(); */
+	/*} */
 	
 	
 	
 	
 	
 
-	////TODO: Uncommnt or comment
-	//screen_clear();
+	/*//TODO: Uncommnt or comment */
+	/*screen_clear(); */
 	return MENU_STAY;
+	}
 }
 
 menu_result menu2_connect2_management_code(void *obj, size_t obj_size) {
@@ -2904,7 +2932,7 @@ menu_result menu2_set_baudrate(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
 	if (ui_net_setting_hdlc_change_baudrate())
 		terminal_config_save_file();
-		//terminal_saveManagement();
+		/*terminal_saveManagement(); */
 	return MENU_STAY;
 }
 
@@ -3045,7 +3073,7 @@ menu_result menu_connection_settings(void *obj, size_t obj_size) {
 	break;
 	case DEVICE_MODEL_S910_COLOR:
 	case DEVICE_MODEL_S910_MONO:
-		// pConnectionSettingsGprs = menu_CreateSubMenu(pConnectionSettings, "Connection Type GPRS", NULL, NULL);
+		/* pConnectionSettingsGprs = menu_CreateSubMenu(pConnectionSettings, "Connection Type GPRS", NULL, NULL); */
 	{
 		menu_create_sub_menu(pConnectionSettings, TXT(MANAGER_CONNECTION_HOST_IP), menu_terminal_setting_host_ip, obj, obj_size, NULL, NULL, 0u);
 		menu_create_sub_menu(pConnectionSettings, TXT(MANAGER_CONNECTION_HOST_PORT), menu_terminal_setting_host_port, obj, obj_size, NULL, NULL, 0u);
@@ -3184,9 +3212,9 @@ menu_result menu_merchant(void *obj, size_t obj_size) {
 	menu_destroy_menu(merchantMenu);
 	return res;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 menu_result menu_supporter(void *obj, size_t obj_size) {
     return menu_support(obj, obj_size);
 }
@@ -3454,7 +3482,7 @@ menu_result menu_transaction_show_reports_menu(void *obj, size_t obj_size) {
 menu_result menu2_manager_connection_type_short_key(void) {
 	menu_result res = MENU_EXIT_ALL;
 	Menu* connectionTypeMenu = NULL;
-	//===============================================================================================
+	/*=============================================================================================== */
 	switch (g_device_model) {
 	case DEVICE_MODEL_D210_COLOR:
 	{
@@ -3524,7 +3552,7 @@ menu_result menu2_manager_connection_type_short_key(void) {
 	}
 		break;
 	}
-	//===============================================================================================
+	/*=============================================================================================== */
 
 	res = ui_show_menu(connectionTypeMenu);
 	menu_destroy_menu(connectionTypeMenu);
@@ -3591,7 +3619,7 @@ menu_result menu2_manager_connection_type(void *obj, size_t obj_size) {
 				pManagerConnectionType->selected_index = 1;
 			}
 			else {
-				pManagerConnectionType->selected_index = 1;//danger
+				pManagerConnectionType->selected_index = 1;/*danger */
 			}
 			menu_create_sub_menu(pManagerConnectionType, TXT(CONNECTION_TYPE_MODEM), menu_change_connection_type_modem, obj, obj_size, NULL, NULL, 0u);
 			menu_create_sub_menu(pManagerConnectionType, TXT(CONNECTION_TYPE_LAN), menu_change_connection_type_lan, obj, obj_size, NULL, NULL, 0u);
@@ -3609,7 +3637,7 @@ menu_result menu2_manager_connection_type(void *obj, size_t obj_size) {
 				pManagerConnectionType->selected_index = 1;
 			}
 			else {
-				pManagerConnectionType->selected_index = 1;//danger
+				pManagerConnectionType->selected_index = 1;/*danger */
 			}
 			menu_create_sub_menu(pManagerConnectionType, TXT(CONNECTION_TYPE_MODEM), menu_change_connection_type_modem, obj, obj_size, NULL, NULL, 0u);
 			menu_create_sub_menu(pManagerConnectionType, TXT(CONNECTION_TYPE_GPRS), menu_change_connection_type_gprs, obj, obj_size, NULL, NULL, 0u);
@@ -3643,7 +3671,7 @@ menu_result menu_shift_get_reports(void *obj, size_t obj_size) {
 	menu_destroy_menu(shiftsReportsMenu);
 	return res;
 }
-//==================================================================================================
+/*================================================================================================== */
 static bool apn_confirmed;
 
 static menu_result menu_apn_pick(const char *apn) {
@@ -3710,16 +3738,16 @@ void menu_apn_set_apn(void) {
 		(void)terminal_prepare_mobile_data();
 	}
 }
-//market=============================================================================================
+/*market============================================================================================= */
 menu_result menu_customer_market0(void) {
 	hps_memset(fixedAmount, 0, sizeof(fixedAmount));
 	fixedOtherAmount = true;
 
 	return MENU_EXIT_ALL;
 }
-//Gas==================================================
-//============================================================================================================
-//============================================================================================================
+/*Gas================================================== */
+/*============================================================================================================ */
+/*============================================================================================================ */
 menu_result menu_customer_business_turning_turn_to_customer() {
 	switch (g_terminal_business_settings.turningRatingsSetting.status) {
 	case true:
@@ -3775,9 +3803,9 @@ menu_result menu_turning_business_reset_turning(void *obj, size_t obj_size) {
 }
 menu_result menu_change_system_date_time(void *obj, size_t obj_size) {
     (void)obj; (void)obj_size;
-	//if (ui_setSystemDateTime()) {
-	//	terminalConfig_saveFile();
-	//}
+	/*if (ui_setSystemDateTime()) { */
+	/*	terminalConfig_saveFile(); */
+	/*} */
 	LOG_DBG(LOG_MOD_EVENT, "test");
 	event_management_check_configuration(NULL, "{firstTimeStatus: true}");
 	return MENU_STAY;

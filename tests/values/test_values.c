@@ -1,6 +1,6 @@
 #include <assert.h>
 #include <string.h>
-#include "hps/base/hps_types.h"
+#include "app/base/types.h"
 #include "hps/container/span.h"
 #include "hps/container/map.h"
 #include "hps/container/vector.h"
@@ -20,6 +20,7 @@ HPS_RANGE_IMPLEMENT(test_int, int)
 
 #include "hps/geometry/coordinate.h"
 #include "hps/geometry/size.h"
+#include "hps/geometry/rectangle.h"
 #include "hps/time/hps_datetime_type.h"
 #include "hps/time/hps_interval_datetime.h"
 #include "hps/time/hps_timeout.h"
@@ -102,11 +103,19 @@ static void check_object_api(void)
     hps_coordinate_t *literal = &hps_coordinate_make(9u, 2u);
     assert(literal->x == 9u && literal->y == 2u);
 #endif
+    {
+        hps_rectangle_t rect = hps_rectangle_make(0, 1, 320, 10);
+        hps_rectangle_t other = HPS_RECTANGLE_INIT(0, 1, 320, 10);
+        CHECK_OBJECT(hps_rectangle_t, hps_rectangle, rect);
+        assert(hps_rectangle_is_valid(&rect) && hps_rectangle_equals(&rect, &other));
+        hps_rectangle_set_bottom(&rect, 0);
+        assert(!hps_rectangle_is_valid(&rect));
+    }
     assert(sizeof(u8) == 1 && sizeof(u16) == 2 && sizeof(u32) == 4 && sizeof(u64) == 8);
     assert(sizeof(i8) == 1 && sizeof(i16) == 2 && sizeof(i32) == 4 && sizeof(i64) == 8);
     assert(sizeof(isize) == sizeof(void *) && sizeof(usize) == sizeof(size_t));
     assert(sizeof(f32) == 4 && sizeof(f64) == 8);
-#if HPS_HAS_INT128
+#if APP_HAS_INT128
     assert(sizeof(i128) == 16 && sizeof(u128) == 16);
 #endif
     assert(w == 13u && h == 9u && model.color);

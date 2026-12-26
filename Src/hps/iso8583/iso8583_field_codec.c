@@ -405,7 +405,7 @@ iso8583_pad_t iso8583_field_codec_get_padding(const iso8583_field_codec_t *const
 
 iso8583_field_codec_t *(iso8583_field_codec_default)(iso8583_field_codec_t *self)
 {
-    static const iso8583_field_codec_t empty = { 0 };
+    static const iso8583_field_codec_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -473,7 +473,7 @@ bool (iso8583_field_codec_equals)(const iso8583_field_codec_t *a, const iso8583_
 
 bool (iso8583_field_codec_is_default)(const iso8583_field_codec_t *self)
 {
-    static const iso8583_field_codec_t empty = { 0 };
+    static const iso8583_field_codec_t empty;
     return iso8583_field_codec_equals(self, &empty);
 }
 

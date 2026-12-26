@@ -78,8 +78,8 @@ int net_recv_framed(int fd, net_transport_proto proto, unsigned char *p, int n)
 static void *worker(void *arg)
 {
     transaction_t tx = {0};
-    tx.c_iso_msg_type = isoSale;
     int i;
+    tx.c_iso_msg_type = isoSale;
     tx.reference.stan = *(int *)arg;
     for (i = 0; i < 1000; ++i) assert(net_send_in_background(&tx));
     return NULL;
@@ -91,8 +91,8 @@ int main(void)
     pthread_t threads[4];
     int ids[] = {7, 12, 81, 93};
     transaction_t tx = {0};
-    tx.c_iso_msg_type = isoSale;
     int i;
+    tx.c_iso_msg_type = isoSale;
     assert(!net_send_in_background(&tx));
     assert(count == 0);
     assert(pal_posix_lock_bind(&gate, &mutex) == HPS_OK);

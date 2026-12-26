@@ -64,8 +64,9 @@ const char *terminal_get_management_telephone(void)
 }
 
 bool terminal_connect_to_tms(void) {	
-	LOG_DBG(LOG_MOD_TMS, "Go to Tms");
 	int n_ret;
+	LOG_DBG(LOG_MOD_TMS, "Go to Tms");
+
 	while (true) {
 		if ((n_ret = tms_remote_download()) == 0) {
 			g_tms_update_pending = false;
@@ -80,12 +81,14 @@ bool terminal_connect_to_tms(void) {
 	return (0 == n_ret);
 }
 bool terminal_connect_to_tms_and_downloading_and_installing(void) {
+	uint8_t try_number;
+	int32_t result;
 	LOG_DBG(LOG_MOD_TMS, "TMS update pending: %s", string_boolalpha(g_tms_update_pending));
-	int32_t result = false;
-	//uint8_t tryNumber = 3;
-	uint8_t try_number = (terminal_config_configuration_server_get_today_try_count() > 0) ? terminal_config_configuration_server_get_today_try_count() : 0;
+	result = false;
+	/*uint8_t tryNumber = 3; */
+	try_number = (terminal_config_configuration_server_get_today_try_count() > 0) ? terminal_config_configuration_server_get_today_try_count() : 0;
 	LOG_DBG(LOG_MOD_TMS, "tryNumber: %hhu", try_number);
-	//while (tryNumber--/*true*/) {
+	/*while (tryNumber--/ *true* /) { */
 	while (try_number--/*true*/) {
 		result = tms_download();
 		LOG_DBG(LOG_MOD_TMS, "tms_download() result: %d", result);
@@ -201,6 +204,8 @@ bool terminal_management_auto_ready(void)
 }
 
 static int terminal_run_management(unsigned char updating_mode, bool b_do_print) {
+    transaction_t terminal_information;
+	transaction_t terminal_key;
 	const bool keys_only = updating_mode == TERMINAL_CONFIG_GET_KEYS_ONLY;
     if (keys_only && !terminal_has_business_id()) return false;
 	(void)b_do_print;
@@ -241,7 +246,7 @@ static int terminal_run_management(unsigned char updating_mode, bool b_do_print)
 	}
 
 
-    transaction_t terminal_information;
+
     if (!keys_only) {
     	terminal_information = transaction_make(isoManagement, payment_switch.info_code);
     	ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_INFORMATION));
@@ -261,7 +266,7 @@ static int terminal_run_management(unsigned char updating_mode, bool b_do_print)
     	}
 
     }
-	transaction_t terminal_key = transaction_make(isoManagement, payment_switch.keys_code);
+	terminal_key = transaction_make(isoManagement, payment_switch.keys_code);
 	hps_cstr_copy_padded(terminal_key.terminal_id, keys_only ? terminal_config_get_main_terminal_id() : terminal_information.terminal_id, sizeof(terminal_key.terminal_id) - 1);
 
 	ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_KEYS));
@@ -371,7 +376,7 @@ void merchant_print_cnn_settings(void) {
 		if (bDHCP) {
 			pal_net_ethernet_get(sz_local_ip, sz_subnet, sz_gateway, 0, 0);
 		}
-		//=========================================================================================
+		/*========================================================================================= */
 		if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
 			hps_cstr_copy(tmp, sizeof(tmp), "Dial");
 		}
@@ -400,36 +405,36 @@ void merchant_print_cnn_settings(void) {
 			break;
 
 		}
-		//sprintf(szBuffer,
-		//	"Dial Settings\n			\
-		//	Tel Number 1: %s\n			\
-		//	Tel Number 2: %s\n			\
-		//	Centre Code: %s\n			\
-		//	Baudrate: %s\n				\
-		//								\
-		//	GPRS Settings\n				\
-		//	Host IP: %s\n				\
-		//	Host Port: %d\n				\
-		//	SSL: %s\n					\
-		//	APN: %s\n					\
-		//								\
-		//	Active Connection: %s \n\n\n",
-		//	//======================================================================================================
-		//	terminalConfig.hdlc.telephoneNumber1,
-		//	terminalConfig.hdlc.telephoneNumber2,
-		//	tmp_baudrate,
-		//	//======================================================================================================
-		//	terminalConfig.gprs.hostIP,
-		//	terminalConfig.gprs.hostPort,
-		//	terminalConfig.sslStatus ? "Yes" : "No",
-		//	terminalConfig.gprs.apn,
-		//	//======================================================================================================
-		//	tmp/*terminalConfig.connectionType == CONNECTION_TYPE_HDLC ? "Dial" : "GPRS"*/);
+		/*sprintf(szBuffer, */
+		/*	"Dial Settings\n			\ */
+		/*	Tel Number 1: %s\n			\ */
+		/*	Tel Number 2: %s\n			\ */
+		/*	Centre Code: %s\n			\ */
+		/*	Baudrate: %s\n				\ */
+		/*								\ */
+		/*	GPRS Settings\n				\ */
+		/*	Host IP: %s\n				\ */
+		/*	Host Port: %d\n				\ */
+		/*	SSL: %s\n					\ */
+		/*	APN: %s\n					\ */
+		/*								\ */
+		/*	Active Connection: %s \n\n\n", */
+		/*	//====================================================================================================== */
+		/*	terminalConfig.hdlc.telephoneNumber1, */
+		/*	terminalConfig.hdlc.telephoneNumber2, */
+		/*	tmp_baudrate, */
+		/*	//====================================================================================================== */
+		/*	terminalConfig.gprs.hostIP, */
+		/*	terminalConfig.gprs.hostPort, */
+		/*	terminalConfig.sslStatus ? "Yes" : "No", */
+		/*	terminalConfig.gprs.apn, */
+		/*	//====================================================================================================== */
+		/*	tmp/ *terminalConfig.connectionType == CONNECTION_TYPE_HDLC ? "Dial" : "GPRS"* /); */
 
 
 
 
-		//Lan Settings\nHost IP : %s\nHost Port : %d\nSSL : %s\nDHCP : %s\nLocal IP : %s\nLocal Port : %d\nGateway : %s\nSubnet : %s\n
+		/*Lan Settings\nHost IP : %s\nHost Port : %d\nSSL : %s\nDHCP : %s\nLocal IP : %s\nLocal Port : %d\nGateway : %s\nSubnet : %s\n */
 
 		hps_cstr_format(sz_buffer, sizeof(sz_buffer),
 			"Dial Settings\n			\
@@ -455,12 +460,12 @@ void merchant_print_cnn_settings(void) {
 			APN: %s\n					\
 										\
 			Active Connection: %s \n\n\n",
-			//======================================================================================================
+			/*====================================================================================================== */
 			g_terminal_network_settings.hdlc.telephone_number1,
 			g_terminal_network_settings.hdlc.telephone_number2,
 			g_management_dial_prefix,
 			tmp_baudrate,
-			//======================================================================================================
+			/*====================================================================================================== */
 			g_terminal_network_settings.lan.host_ip,
 			g_terminal_network_settings.lan.host_port,
 			terminal_config_get_ssl_status() ? "Yes" : "No",
@@ -469,12 +474,12 @@ void merchant_print_cnn_settings(void) {
 			g_terminal_network_settings.lan.local_port,
 			bDHCP ? sz_gateway : g_terminal_network_settings.lan.broadcast_ip_address,
 			bDHCP ? sz_subnet : g_terminal_network_settings.lan.sub_network_mask,
-			//=====================================================================================
+			/*===================================================================================== */
 			g_terminal_network_settings.gprs.host_ip,
 			g_terminal_network_settings.gprs.host_port,
 			terminal_config_get_ssl_status() ? "Yes" : "No",
 			g_terminal_network_settings.gprs.apn,
-			//======================================================================================================
+			/*====================================================================================================== */
 			tmp/*terminalConfig.connectionType == CONNECTION_TYPE_HDLC ? "Dial" : "GPRS"*/);
 	}
 	break;

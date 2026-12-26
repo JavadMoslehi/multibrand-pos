@@ -1,16 +1,16 @@
 #ifndef _LCD_H_
 #define _LCD_H_
-//=============================================================================================================
-//=============================================================================================================
+/*============================================================================================================= */
+/*============================================================================================================= */
 #include "hps/geometry/coordinate.h"
-//=============================================================================================================
+/*============================================================================================================= */
 #define SCREEN_BACK_LIGHT_TURN_OFF					0
 #define SCREEN_BACK_LIGHT_TURN_ON_FOR_1_MINUTE		1
 #define SCREEN_BACK_LIGHT_TURN_ON_FOR_ALWAYS		2
-//=================================================================================================================================
+/*================================================================================================================================= */
 #define SCREEN_ICON_ENABLE							(unsigned char)1
 #define SCREEN_ICON_DISABLE							(unsigned char)0
-//=================================================================================================================================
+/*================================================================================================================================= */
 #define SCREEN_ICON_PHONE							(unsigned char)1
 #define SCREEN_SIGNAL_EMPTY 1u /* HAL icon modes: disabled 0, visible 1..6. */
 #define SCREEN_ICON_SIGNAL							(unsigned char)2
@@ -24,9 +24,9 @@
 #define SCREEN_ICON_BLUETOOTH						(unsigned char)11
 #define SCREEN_ICON_WIFI							(unsigned char)12
 #define SCREEN_ICON_LAN								(unsigned char)13
-//=================================================================================================================================
+/*================================================================================================================================= */
 #include "hal/device/lcd_information.h"
-//=============================================================================================================
+/*============================================================================================================= */
 /* Text output and width measurement accept UTF-8. */
 unsigned char screen_arabic_font_display_string_at_coordinate(unsigned char *input_string, unsigned short x_coordinate, unsigned short y_coordinate);
 unsigned char screen_arabic_font_display_string_at_current_coordinate(unsigned char *input_string);
@@ -41,7 +41,7 @@ void screen_arabic_font_optimize_line_from_top_and_bottom(unsigned char flag, un
 void screen_arabic_font_set_reverse_mode(unsigned char flag, unsigned char  fillLine);
 void screen_arabic_font_set_align(unsigned char align);
 int screen_arabic_font_get_string_width(unsigned char *input_string);
-//=============================================================================================================
+/*============================================================================================================= */
 int screen_get_maximum_menu_items_which_can_be_showed(void);
 void screen_get_size(int *width, int *height);
 int screen_get_maximum_column(void);
@@ -51,24 +51,24 @@ int screen_get_row_height(void);
 void screen_clear_line(int line_number);
 void screen_clear(void);
 void screen_set_back_light(unsigned char mode);
-//=============================================================================================================
+/*============================================================================================================= */
 void screen_arabic_font_initialize();
-//=============================================================================================================
+/*============================================================================================================= */
 int screen_color_get_lcd_information(lcd_information *lcdInformation);
 int screen_color_set_fore_ground_color(unsigned int rgbColor);
 int screen_color_set_back_ground_color(unsigned int rgbColor);
 
-//=============================================================================================================
+/*============================================================================================================= */
 unsigned char lcd_is_color();
-//=============================================================================================================
+/*============================================================================================================= */
 
-//int screen_color_setBackGroundImage(const char* imageFileName, hps_coordinate_t coordinate);
+/*int screen_color_setBackGroundImage(const char* imageFileName, hps_coordinate_t coordinate); */
 int screen_color_clear_line(unsigned int startline, unsigned int endline);
 int screen_color_gif_start(const char* gifFileName, int x_coordinate, int y_coordinate);
 int screen_color_gif_stop(unsigned int gif_number);
 
 unsigned char screen_is_color();
-//=============================================================================================================
+/*============================================================================================================= */
 void screen_icon_set(unsigned char icon, unsigned char mode);
 
 #endif

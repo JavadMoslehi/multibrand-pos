@@ -10,6 +10,7 @@ for source in \
     Src/hps/base/hps_object_text.c \
     Src/hps/net/hps_net.c \
     Src/hps/geometry/coordinate.c \
+    Src/hps/geometry/rectangle.c \
     Src/hps/geometry/size.c \
     Src/hps/time/hps_datetime.c \
     Src/hps/time/hps_interval_datetime.c \
@@ -49,9 +50,9 @@ for source in \
 do
     case "$source" in
       Src/hps/*) dialect=c89 ;;
-      *) dialect=gnu99 ;;
+      *) dialect=c89 ;;
     esac
-    "$cc" -std="$dialect" $flags -c "$source" -o "$d/$(basename "$source").o"
+    "$cc" -std="$dialect" -pedantic-errors $flags -c "$source" -o "$d/$(basename "$source").o"
 done
 for std in c89 iso9899:199409 c99 c11 c17 c23 c++98 c++11 c++17; do
     case "$std" in
@@ -96,12 +97,39 @@ for spec in c89:hps_size_make c89:hps_size_value c99:hps_size_value; do
         exit 1
     fi
 done
-cat > "$d/types.c" <<'END'
+
+# HPS and PAL must not import application aliases into an SDK translation unit.
+cat > "$d/sdk.c" <<'END'
 typedef struct sdk_type_s { int field; } u32;
-#define HPS_ENABLE_SHORT_TYPES 0
 #include "hps/base/hps_base.h"
+#include "hps/base/hps_common.h"
 #include "hps/geometry/coordinate.h"
-hps_u32 sdk_probe(u32 value) { return (hps_u32)value.field; }
+#include "pal/device/pal_terminal_capabilities.h"
+uint32_t sdk_probe(u32 value) { return (uint32_t)value.field; }
 END
-"$cc" -IInc -std=c89 -pedantic-errors -fsyntax-only "$d/types.c"
-echo 'PASS value vs compound literal and SDK alias opt-out'
+"$cc" -IInc -std=c89 -pedantic-errors -fsyntax-only "$d/sdk.c"
+
+# Simulate a reduced vendor stddef.h with size_t but no ptrdiff_t.
+mkdir -p "$d/vendor"
+cat > "$d/vendor/stddef.h" <<'END'
+#ifndef TEST_MINIMAL_STDDEF
+#define TEST_MINIMAL_STDDEF
+typedef __SIZE_TYPE__ size_t;
+#define NULL ((void *)0)
+#define offsetof(type, member) __builtin_offsetof(type, member)
+#endif
+END
+cat > "$d/types.c" <<'END'
+#include "app/base/types.h"
+#include "app/base/types.h"
+i32 signed_value(i8 a, i16 b, i64 c) { return (i32)(a + b + c); }
+u32 unsigned_value(u8 a, u16 b, u64 c) { return (u32)(a + b + c); }
+isize difference(usize n) { return (isize)n; }
+f64 floating(f32 x) { return (f64)x; }
+END
+for std in c89 c90; do
+    "$cc" -IInc -I"$d/vendor" -std="$std" -ffreestanding -pedantic-errors \
+        -DHPS_STDINT_USE_FALLBACK=1 -D_S80_POS -fsyntax-only "$d/types.c" \
+        Src/pal/monitor/pal_terminal_capabilities.c
+done
+echo 'PASS value vs compound literal, SDK name isolation and reduced stddef.h'

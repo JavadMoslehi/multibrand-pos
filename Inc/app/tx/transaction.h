@@ -2,7 +2,7 @@
 #define _TRANSACTION_H
 #include "hps/base/hps_common.h"
 #include "hps/string/hps_fixed_str.h"
-//==================================================================================================
+/*================================================================================================== */
 #include "hal/net/hal_net.h"
 #include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
@@ -37,7 +37,7 @@
 #include "app/tx/transaction_types.h"
 #include "app/tx/transaction_record.h"
 #include "app/tx/transaction_debug.h"
-//==================================================================================================
+/*================================================================================================== */
 
 
 typedef struct {
@@ -48,7 +48,7 @@ typedef struct {
 } transaction_unique_data;
 
 
-//==================================================================================================
+/*================================================================================================== */
 int transaction_get_action_code(transaction_t* current_transaction);
 void transaction_set_action_code(transaction_t* current_transaction, int actionCode);
 unsigned char transaction_get_iso_message_type(transaction_t* current_transaction);
@@ -79,13 +79,13 @@ void transaction_debug_build_confirmation(const transaction_t *original);
 #endif
 bool transaction_is_financial_type(const transaction_t* transaction);
 char* transaction_get_card_number(transaction_t* current_transaction, char* outputCardNumber);
-//==================================================================================================
+/*================================================================================================== */
 transaction_t* transaction_fill_data_time(transaction_t* self);
 transaction_t* transaction_get_date_time(transaction_t* current_transaction);
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 int transaction_read_from_the_end_of_file(transaction_t* outputTransaction, char* inputFileName);
 int transaction_write_at_the_end_of_file(transaction_t* input_transaction,const char* inputFileName);
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void transaction_send_confirmation_before_reciept(transaction_t* transaction);
 void transaction_send_confirmation_after_reciept(transaction_t* transaction);
 

@@ -52,6 +52,7 @@ COMMON_OBJ = $(LOCOBJ)\Src\app\config\business_setting.o \
     $(LOCOBJ)\Src\hps\container\hps_bytes_view.o \
     $(LOCOBJ)\Src\hps\container\hps_str_view.o \
     $(LOCOBJ)\Src\hps\geometry\size.o \
+    $(LOCOBJ)\Src\hps\geometry\rectangle.o \
     $(LOCOBJ)\Src\hps\i18n\hps_i18n_language.o \
     $(LOCOBJ)\Src\hps\iso8583\iso8583_field_def.o \
     $(LOCOBJ)\Src\hps\iso8583\iso8583_length.o \
@@ -638,13 +639,16 @@ $(LOCOBJ)\Src\hps\ui\hps_rgb_color_traits.o: ".\Src\hps\ui\hps_rgb_color_traits.
 	$(GCC_HPS) ".\Src\hps\ui\hps_rgb_color_traits.c" -o "$(LOCOBJ)\Src\hps\ui\hps_rgb_color_traits.o"
 
 clean:
-	@if exist "$(LOCOBJ)" del /s /q "$(LOCOBJ)\*.o"
+	@if exist "$(LOCOBJ)\sdk89\posapi_s80.h" del /q "$(LOCOBJ)\sdk89\posapi_s80.h"
+	@if exist "$(LOCOBJ)\sdk89\posapi.h" del /q "$(LOCOBJ)\sdk89\posapi.h"
+	@if exist "$(LOCOBJ)\CppInit.c" del /q "$(LOCOBJ)\CppInit.c"
+	@if exist "$(LOCOBJ)" for /R "$(LOCOBJ)" %F in (*.o) do @del /q "%F"
 	@if exist "$(LOCOBJ)\directories.stamp" del /q "$(LOCOBJ)\directories.stamp"
-	del /q $(LOCOBJ)\$(NAME).elf
-	del /q $(LOCOBJ)\$(NAME).dasm
-	del /q $(LOCOBJ)\$(NAME).map
-	del /q $(LOCOBJ)\$(NAME).sys
-	del /q "$(LOCOBJ)\$(NAME)($(VERSION)).bin"
+	@if exist "$(LOCOBJ)\$(NAME).elf" del /q "$(LOCOBJ)\$(NAME).elf"
+	@if exist "$(LOCOBJ)\$(NAME).dasm" del /q "$(LOCOBJ)\$(NAME).dasm"
+	@if exist "$(LOCOBJ)\$(NAME).map" del /q "$(LOCOBJ)\$(NAME).map"
+	@if exist "$(LOCOBJ)\$(NAME).sys" del /q "$(LOCOBJ)\$(NAME).sys"
+	@if exist "$(LOCOBJ)\$(NAME)($(VERSION)).bin" del /q "$(LOCOBJ)\$(NAME)($(VERSION)).bin"
 
 $(LOCOBJ)\Src\app\config\business_setting.o: ".\Src\app\config\business_setting.c" ".\Inc\app\config\business_setting.h"
 	$(GCC) ".\Src\app\config\business_setting.c" -o "$(LOCOBJ)\Src\app\config\business_setting.o"
@@ -682,6 +686,9 @@ $(LOCOBJ)\Src\hps\container\hps_str_view.o: ".\Src\hps\container\hps_str_view.c"
 	$(GCC_HPS) ".\Src\hps\container\hps_str_view.c" -o "$(LOCOBJ)\Src\hps\container\hps_str_view.o"
 $(LOCOBJ)\Src\hps\geometry\size.o: ".\Src\hps\geometry\size.c" ".\Inc\hps\geometry\size.h"
 	$(GCC_HPS) ".\Src\hps\geometry\size.c" -o "$(LOCOBJ)\Src\hps\geometry\size.o"
+
+$(LOCOBJ)\Src\hps\geometry\rectangle.o: ".\Src\hps\geometry\rectangle.c" ".\Inc\hps\geometry\rectangle.h"
+	$(GCC_HPS) ".\Src\hps\geometry\rectangle.c" -o "$(LOCOBJ)\Src\hps\geometry\rectangle.o"
 $(LOCOBJ)\Src\hps\i18n\hps_i18n_language.o: ".\Src\hps\i18n\hps_i18n_language.c" ".\Inc\hps\i18n\hps_i18n.h"
 	$(GCC_HPS) ".\Src\hps\i18n\hps_i18n_language.c" -o "$(LOCOBJ)\Src\hps\i18n\hps_i18n_language.o"
 $(LOCOBJ)\Src\hps\iso8583\iso8583_field_def.o: ".\Src\hps\iso8583\iso8583_field_def.c" ".\Inc\hps\iso8583\iso8583_field_def.h"

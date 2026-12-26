@@ -3,7 +3,7 @@
 
 #include "hal/card/hal_command_apdu.h"
 #include "hal/card/hal_response_apdu.h"
-// ICC Send command 
+/* ICC Send command  */
 #define ICC_COMMAND_RET_OK 0u
 #define ICC_COMMAND_ERR										-1
 #define ICC_COMMAND_REQ_ERR								    -2
@@ -12,14 +12,14 @@
 #define ICC_COMMAND_CARD_MUTE								-5
 #define ICC_COMMAND_CARD_PB									-6
 
-// ICC status in the reader
+/* ICC status in the reader */
 
 #define ET_SMC_STATUS_ICC_START								0x00
-#define ET_SMC_STATUS_ICC_UNKNOWN							ET_SMC_STATUS_ICC_START + 0x00 // For 2 - 5 SAM slots (because "IccDetect" function reset slot).
-#define ET_SMC_STATUS_ICC_PRESENT							ET_SMC_STATUS_ICC_START + 0x01 // ICC present in reader
-#define ET_SMC_STATUS_ICC_ABSENT							ET_SMC_STATUS_ICC_START + 0x02 // ICC not present in reader
+#define ET_SMC_STATUS_ICC_UNKNOWN							ET_SMC_STATUS_ICC_START + 0x00 /* For 2 - 5 SAM slots (because "IccDetect" function reset slot). */
+#define ET_SMC_STATUS_ICC_PRESENT							ET_SMC_STATUS_ICC_START + 0x01 /* ICC present in reader */
+#define ET_SMC_STATUS_ICC_ABSENT							ET_SMC_STATUS_ICC_START + 0x02 /* ICC not present in reader */
 
-// ICC power on  error codes
+/* ICC power on  error codes */
 
 #define ET_SMC_ERROR_START				0
 #define ET_SMC_SUCCESSFUL				ET_SMC_ERROR_START + 0x00

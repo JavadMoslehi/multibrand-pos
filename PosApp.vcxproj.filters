@@ -588,6 +588,9 @@
     <ClCompile Include="Src\hps\geometry\size.c">
       <Filter>hps\geometry</Filter>
     </ClCompile>
+    <ClCompile Include="Src\hps\geometry\rectangle.c">
+      <Filter>hps\geometry</Filter>
+    </ClCompile>
     <ClCompile Include="Src\hps\geometry\coordinate.c">
       <Filter>hps\geometry</Filter>
     </ClCompile>
@@ -873,6 +876,10 @@
   </ItemGroup>
   <ItemGroup>
     <ClInclude Include="Inc\app\base\primitive_types.h">
+      <Filter>app\base</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\base\types.h" />
+    <ClInclude Include="Inc\app\base\types.h">
       <Filter>app\base</Filter>
     </ClInclude>
     <ClInclude Include="Inc\app\base\version.h">
@@ -1622,9 +1629,6 @@
     <ClInclude Include="Inc\hps\base\hps_stdint.h">
       <Filter>hps\base</Filter>
     </ClInclude>
-    <ClInclude Include="Inc\hps\base\hps_types.h">
-      <Filter>hps\base</Filter>
-    </ClInclude>
     <ClInclude Include="Inc\hps\base\hps_object_text.h">
       <Filter>hps\base</Filter>
     </ClInclude>
@@ -1713,6 +1717,9 @@
       <Filter>hps\geometry</Filter>
     </ClInclude>
     <ClInclude Include="Inc\hps\geometry\size.h">
+      <Filter>hps\geometry</Filter>
+    </ClInclude>
+    <ClInclude Include="Inc\hps\geometry\rectangle.h">
       <Filter>hps\geometry</Filter>
     </ClInclude>
     <ClInclude Include="Inc\hps\i18n\hps_i18n.h">

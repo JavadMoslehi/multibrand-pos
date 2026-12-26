@@ -1,6 +1,6 @@
 #ifndef __MENU_H__
 #define __MENU_H__
-//====================================================================================================
+/*==================================================================================================== */
 #include "app/base/primitive_types.h"
 #include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
@@ -48,7 +48,7 @@
 #include "hal/device/hal_lcd.h"
 
 
-//====================================================================================================
+/*==================================================================================================== */
 #define MENU_PRIVILEGE_OF_SALE_INDEX					0
 #define MENU_PRIVILEGE_OF_BALANCE_INDEX					1
 #define MENU_PRIVILEGE_OF_BILL_INDEX					2
@@ -59,8 +59,8 @@
 
 
 
-//All menu will be active with 0 and will be deactive with 1
-//Unless tashim menu which will be active with 1 and will be deactive with 0
+/*All menu will be active with 0 and will be deactive with 1 */
+/*Unless tashim menu which will be active with 1 and will be deactive with 0 */
 #define MENU_STATUS_SALE_ACTIVE						0
 #define MENU_STATUS_SALE_DEACTIVE					1
 #define MENU_STATUS_BALANCE_ACTIVE					0
@@ -69,20 +69,20 @@
 #define MENU_STATUS_BILL_PAYMENT_DEACTIVE			1
 #define MENU_STATUS_CHARGE_ACTIVE					0
 #define MENU_STATUS_CHARGE_DEACTIVE					1
-//#define MENU_STATUS_SALE_WITH_ID_ACTIVE				0
+/*#define MENU_STATUS_SALE_WITH_ID_ACTIVE				0 */
 #define MENU_STATUS_PURCHASE_WITH_ID_ACTIVE				0
 #define MENU_STATUS_SALE_WITH_ID_DEACTIVE			1
 #define MENU_STATUS_SPECIAL_SERVICES_ACTIVE			0
 #define MENU_STATUS_SPECIAL_SERVICES_DEACTIVE		1
 #define MENU_STATUS_NOOR_INSTITUTE_ACTIVE			0
 #define MENU_STATUS_NOOR_INSTITUTE_DEACTIVE			1
-//Tshim is vice versa
-#define MENU_STATUS_SHARING_ACTIVE					1//Tshim is vice versa
-#define MENU_STATUS_SHARING_DEACTIVE				0//Tshim is vice versa
-//====================================================================================================
-#define MINIMUM_AMOUNT_TO_PRINT  50000//250000
+/*Tshim is vice versa */
+#define MENU_STATUS_SHARING_ACTIVE					1/*Tshim is vice versa */
+#define MENU_STATUS_SHARING_DEACTIVE				0/*Tshim is vice versa */
+/*==================================================================================================== */
+#define MINIMUM_AMOUNT_TO_PRINT  50000/*250000 */
 #define SHOULD_PRINT_ABOVE 2000000
-//================================================================================================
+/*================================================================================================ */
 void menu_display_main_menu_for_color_devices(void);
 void menu_display_main_menu_for_mono_devices(void);
 void menu_main_menu();
@@ -146,7 +146,7 @@ menu_result menu_terminal_setting_wifi_mask(void *obj, size_t obj_size);
 menu_result menu_customer_business_turning_reset_turning();
 
 menu_result menu_merchant_set_confirmation_transaction_status(void *obj, size_t obj_size);
-//=================================================================================================================================
+/*================================================================================================================================= */
 menu_result menu_direct_charge_of_mci1000000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mci500000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mci200000_rials(void *obj, size_t obj_size);
@@ -154,7 +154,7 @@ menu_result menu_direct_charge_of_mci100000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mci50000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mci20000_rials(void);
 menu_result menu_direct_charge_of_mci10000_rials(void);
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu_direct_charge_of_mtn1000000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mtn500000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mtn200000_rials(void *obj, size_t obj_size);
@@ -162,7 +162,7 @@ menu_result menu_direct_charge_of_mtn100000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mtn50000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mtn20000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_mtn10000_rials(void *obj, size_t obj_size);
-//==================================================================================================
+/*================================================================================================== */
 menu_result menu_direct_charge_of_rightel1000000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_rightel500000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_rightel200000_rials(void *obj, size_t obj_size);
@@ -170,7 +170,7 @@ menu_result menu_direct_charge_of_rightel100000_rials(void *obj, size_t obj_size
 menu_result menu_direct_charge_of_rightel50000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_rightel20000_rials(void *obj, size_t obj_size);
 menu_result menu_direct_charge_of_rightel10000_rials(void *obj, size_t obj_size);
-//=================================================================================================================================
+/*================================================================================================================================= */
 menu_result menu_normal_charge_of_mci1000000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mci500000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mci200000_rials(void *obj, size_t obj_size);
@@ -178,7 +178,7 @@ menu_result menu_normal_charge_of_mci100000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mci50000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mci20000_rials(void);
 menu_result menu_normal_charge_of_mci10000_rials(void);
-//=================================================================================================================================
+/*================================================================================================================================= */
 menu_result menu_normal_charge_of_mtn1000000_rials(void);
 menu_result menu_normal_charge_of_mtn500000_rials(void);
 menu_result menu_normal_charge_of_mtn200000_rials(void *obj, size_t obj_size);
@@ -186,18 +186,18 @@ menu_result menu_normal_charge_of_mtn100000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mtn50000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_mtn20000_rials(void);
 menu_result menu_normal_charge_of_mtn10000_rials(void);
-//=================================================================================================================================
+/*================================================================================================================================= */
 menu_result menu_normal_charge_of_rightel500000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_rightel200000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_rightel100000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_rightel50000_rials(void *obj, size_t obj_size);
 menu_result menu_normal_charge_of_rightel20000_rials(void);
 menu_result menu_normal_charge_of_rightel10000_rials(void);
-//=================================================================================================================================
+/*================================================================================================================================= */
 
 menu_result menu_customer_purchase_with_id(void *obj, size_t obj_size);
 menu_result menu_customer_normal_charge(simcard_operator topUpType, char* sz_amount);
-//static menu_result menu_NotImplemented(void);
+/*static menu_result menu_NotImplemented(void); */
 menu_result menu_customer_purchaseForNoorInstitue(void);
 
 menu_result menu_customer_purchaseTermeCard(void);
@@ -212,7 +212,7 @@ menu_result menu_support(void *obj, size_t obj_size);
 menu_result menu2_manager_terminal_merchant_no(void);
 menu_result menu2_manager_terminal_voucher_no(void);
 menu_result menu2_manager_terminal_terminal_no(void);
-//menu_result menu2_Manager_Merchant_Report_ByDate(void);
+/*menu_result menu2_Manager_Merchant_Report_ByDate(void); */
 menu_result menu_transaction_get_report_by_trace_number(void *obj, size_t obj_size);
 menu_result menu_transaction_get_report_by_reference_number(void *obj, size_t obj_size);
 menu_result menu_transaction_get_report_last_transaction(void *obj, size_t obj_size);
@@ -237,7 +237,7 @@ menu_result menu2_manager_connection_type_short_key(void);
 menu_result menu_shift_get_report_current_shift(void *obj, size_t obj_size);
 menu_result menu_shift_get_reports(void *obj, size_t obj_size);
 
-//menu_result menu_terminalConfig_changeBusinessId(void);
+/*menu_result menu_terminalConfig_changeBusinessId(void); */
 menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size);
 
 void report_trans_scroll(void) ;

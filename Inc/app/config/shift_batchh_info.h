@@ -12,7 +12,7 @@ typedef  struct  tagShiftBatchhInfo
 	hps_cstr_field(m_sz_date2, 8);
 	hps_cstr_field(m_sz_time2, 6);
 	hps_cstr_field(m_sz_user_id, 10);
-	int	    m_by_shift_type;//normal : m_byShiftType = 0 ,normal : user = 1, Automatic : m_byShiftType = 2
+	int	    m_by_shift_type;/*normal : m_byShiftType = 0 ,normal : user = 1, Automatic : m_byShiftType = 2 */
 
 }shift_batchh_info;
 

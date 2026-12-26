@@ -40,10 +40,11 @@ void txndto_clear_keys(transaction_dto_t *dto) {
 }
 
 bool txndto_extract_pan_from_track2(const char *HPS_RESTRICT track2, char *HPS_RESTRICT out_pan, size_t out_cap) {
+    size_t i;
     if (!track2 || !out_pan || out_cap < 20u) return false;
     if (track2[0] == ';') track2++;
 
-    size_t i = 0u;
+    i = 0u;
     while (track2[i] != '\0' && track2[i] != '=' && track2[i] != 'D' && track2[i] != 'd') {
         if (!hps_char_digit(track2[i])) return false;
         if (i + 1u >= out_cap) return false;

@@ -403,7 +403,7 @@ void wl_disconnect(void) {
 
 
     if (terminal_config_get_ssl_status()) {
-        //set timeout for ssl connect speed
+        /*set timeout for ssl connect speed */
         if (m_force_disconnect) {
             ssl_disconnect();
             m_force_disconnect = false;
@@ -491,14 +491,15 @@ int wl_connect(void) {
         break;
     }
     }
-    //==================================================================================================
+    /*================================================================================================== */
     {
+        net_transport_proto proto;
         const char* dst_ip = g_terminal_network_settings.gprs.host_ip;
         unsigned short dst_port = g_terminal_network_settings.gprs.host_port;
         if (g_connect_to_management) {
             terminal_get_management_endpoint(terminal_config_get_connection_type(), &dst_ip, &dst_port);
         }
-        net_transport_proto proto = terminal_config_get_ssl_status() ? NET_PROTO_SSL : NET_PROTO_TCP;
+        proto = terminal_config_get_ssl_status() ? NET_PROTO_SSL : NET_PROTO_TCP;
         if (net_connect_endpoint(dst_ip, dst_port, proto, false, false) != 0) {
             goto error;
         }

@@ -166,7 +166,7 @@ bool ui_get_factor_no(char* buffer);
 bool ui_get_user_id(char* buffer);
 bool ui_get_customer_id(char* buffer);
 
-//bool ui_confirmResetingBakeryTurning(int titleId);
+/*bool ui_confirmResetingBakeryTurning(int titleId); */
 bool ui_confirm_reseting_bakery_turning();
 void ui_show_transaction_un_successfull();
 

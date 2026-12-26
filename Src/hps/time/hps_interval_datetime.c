@@ -43,7 +43,7 @@ void hps_interval_datetime_set_start(hps_interval_datetime_t *const self, hps_da
 
 hps_datetime_t hps_interval_datetime_get_start(const hps_interval_datetime_t *const self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return self ? self->start : empty;
 }
 
@@ -54,13 +54,13 @@ void hps_interval_datetime_set_end(hps_interval_datetime_t *const self, hps_date
 
 hps_datetime_t hps_interval_datetime_get_end(const hps_interval_datetime_t *const self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return self ? self->end : empty;
 }
 
 hps_interval_datetime_t *(hps_interval_datetime_default)(hps_interval_datetime_t *self)
 {
-    static const hps_interval_datetime_t empty = { 0 };
+    static const hps_interval_datetime_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -116,7 +116,7 @@ bool (hps_interval_datetime_equals)(const hps_interval_datetime_t *a, const hps_
 
 bool (hps_interval_datetime_is_default)(const hps_interval_datetime_t *self)
 {
-    static const hps_interval_datetime_t empty = { 0 };
+    static const hps_interval_datetime_t empty;
     return hps_interval_datetime_equals(self, &empty);
 }
 

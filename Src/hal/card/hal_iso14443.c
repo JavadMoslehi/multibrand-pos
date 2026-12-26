@@ -1,8 +1,8 @@
 #include "hal/card/hal_iso14443.h"
-//============================================================================================================
+/*============================================================================================================ */
 
 
-//============================================================================================================
+/*============================================================================================================ */
 command_apdu* iso14443_create_command_apdu_case1(command_apdu* commandApdu, unsigned char input_class, unsigned char input_instruction, unsigned char input_parameter1, unsigned char input_parameter2) {
 	return command_apdu_create_case1(commandApdu, input_class, input_instruction, input_parameter1, input_parameter2);
 }
@@ -39,8 +39,9 @@ unsigned char iso14443_detect_picc(unsigned char detect_mode, unsigned char *out
 	return picc_reader_detect_picc(detect_mode, output_card_type, output_card_serial_number, card_logical_channel, output_card_response_information);
 }
 unsigned char iso14443_transmit(command_apdu* commandApdu, response_apdu* responseApdu) {
+	unsigned char result;
 	iso14443_reset_response_apdu(responseApdu);
-	unsigned char result = picc_reader_transmit(commandApdu, responseApdu);
+	result = picc_reader_transmit(commandApdu, responseApdu);
 	iso14443_debug_apdu(commandApdu, responseApdu);
 	return result;
 }
@@ -52,5 +53,5 @@ void iso14443_close_picc_reader() {
 }
 
 
-//============================================================================================================
+/*============================================================================================================ */
 

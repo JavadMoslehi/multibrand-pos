@@ -60,7 +60,7 @@ int turning_ratings_setting_get_printing_turn_status(const turning_ratings_setti
 
 turning_ratings_setting *(turning_ratings_setting_default)(turning_ratings_setting *self)
 {
-    static const turning_ratings_setting empty = { 0 };
+    static const turning_ratings_setting empty;
     if (self) *self = empty;
     return self;
 }
@@ -116,7 +116,7 @@ bool (turning_ratings_setting_equals)(const turning_ratings_setting *a, const tu
 
 bool (turning_ratings_setting_is_default)(const turning_ratings_setting *self)
 {
-    static const turning_ratings_setting empty = { 0 };
+    static const turning_ratings_setting empty;
     return turning_ratings_setting_equals(self, &empty);
 }
 

@@ -34,7 +34,7 @@
 #include "app/i18n/language.h"
 #include "hal/device/hal_hw_spec.h"
 #include "app/base/version.h"
-//==================================================================================================
+/*================================================================================================== */
 
 unsigned char s_rev1[] = {
 0x03,
@@ -142,7 +142,7 @@ void show_messaege_caption(const char *title) {
 }
 
 int	dmg_show_image(unsigned char* i_pbyImageData, unsigned long i_dw_image_width, unsigned long i_dw_image_height, unsigned long i_dw_x_offset, unsigned long i_dw_y_offset) {
-	pal_screen_cursor((unsigned char)i_dw_x_offset, (unsigned char)i_dw_y_offset);
+	pal_screen_cursor(hps_coordinate_make((unsigned char)i_dw_x_offset, (unsigned char)i_dw_y_offset));
 	pal_screen_draw_logo(i_pbyImageData);
 	return SUCCESSFULL;
 }
@@ -150,10 +150,10 @@ int	dmg_show_image(unsigned char* i_pbyImageData, unsigned long i_dw_image_width
 int show_message_box_main(const char* szTitle, const char* szMessage, unsigned char i_by_message_type, icon_position_t icon_position, int n_dlg_type) {
 
 	int gif_no = 0;
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 
 	screen_clear();
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (icon_position == TOP) {
 		switch (screen_is_color()) {
 		case true:
@@ -163,10 +163,10 @@ int show_message_box_main(const char* szTitle, const char* szMessage, unsigned c
 			}
 			break;
 		case false:
-			////TODO: This below line added by Moslehi======================================
-			//screen_showStringOnCenter(2, (char*)pTitleCp);
+			/*//TODO: This below line added by Moslehi====================================== */
+			/*screen_showStringOnCenter(2, (char*)pTitleCp); */
 			screen_show_string_on_center(1, szTitle);
-			////============================================================================
+			/*//============================================================================ */
 			if (szMessage && szMessage[0] != '\0') {
 				screen_show_string_on_center(2, szMessage);
 			}
@@ -192,7 +192,7 @@ int show_message_box_main(const char* szTitle, const char* szMessage, unsigned c
 			}
 		}
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	{
 		int n_width = 0;
 		int n_height = 0;
@@ -261,12 +261,12 @@ int show_message_box_main(const char* szTitle, const char* szMessage, unsigned c
 
 
 
-			//dmgShowImage(Cancle_Image, (nWidth / 2 ) - 8 ,  nHeight , 0 , 0);
+			/*dmgShowImage(Cancle_Image, (nWidth / 2 ) - 8 ,  nHeight , 0 , 0); */
 		}
 		else if (i_by_message_type & MB_WAITING) {
 			switch (screen_is_color()) {
 			case true:
-				gif_no = pal_screen_start_animation((n_width / 2) - 14, n_height, "connecting.gif");
+				gif_no = pal_screen_start_animation(hps_coordinate_make((n_width / 2) - 14, n_height), "connecting.gif");
 				break;
 			case false:
 				break;
@@ -276,14 +276,14 @@ int show_message_box_main(const char* szTitle, const char* szMessage, unsigned c
 		}
 		else if (i_by_message_type & MB_LOADING) {
 			if (icon_position == BOTTOM) {
-				gif_no = pal_screen_start_animation(n_width - 20, n_height, "loading.gif");
+				gif_no = pal_screen_start_animation(hps_coordinate_make(n_width - 20, n_height), "loading.gif");
 			}
 		}
 		else if (i_by_message_type & MB_REVERSAL_SUCCESSFULL) {
 			bmp_draw_icon_image("ok.jpg", 0);
 		}
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (n_dlg_type == DIALOG_SHOW_NO_SLEEP) {
 		return (gif_no);
 	}
@@ -302,10 +302,10 @@ int show_message_box_main(const char* szTitle, const char* szMessage, unsigned c
 int show_message_box(const char* szTitle, const char* szMessage, unsigned char i_by_message_type, icon_position_t icon_position, int n_dlg_type) {
 
 	int gif_no = 0;
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 
 	screen_clear();
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (icon_position == TOP) {
 		switch (screen_is_color()) {
 		case true:
@@ -315,10 +315,10 @@ int show_message_box(const char* szTitle, const char* szMessage, unsigned char i
 			}
 			break;
 		case false:
-			////TODO: This below line added by Moslehi======================================
-			//screen_showStringOnCenter(2, (char*)pTitleCp);
+			/*//TODO: This below line added by Moslehi====================================== */
+			/*screen_showStringOnCenter(2, (char*)pTitleCp); */
 			screen_show_string_on_center(1, szTitle);
-			////============================================================================
+			/*//============================================================================ */
 			if (szMessage && szMessage[0] != '\0') {
 				screen_show_string_on_center(2, szMessage);
 			}
@@ -344,7 +344,7 @@ int show_message_box(const char* szTitle, const char* szMessage, unsigned char i
 			}
 		}
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	{
 		int n_width = 0;
 		int n_height = 0;
@@ -413,12 +413,12 @@ int show_message_box(const char* szTitle, const char* szMessage, unsigned char i
 
 
 
-			//dmgShowImage(Cancle_Image, (nWidth / 2 ) - 8 ,  nHeight , 0 , 0);
+			/*dmgShowImage(Cancle_Image, (nWidth / 2 ) - 8 ,  nHeight , 0 , 0); */
 		}
 		else if (i_by_message_type & MB_WAITING) {
 			switch (screen_is_color()) {
 			case true:
-				gif_no = pal_screen_start_animation((n_width / 2) - 14, n_height, "connecting.gif");
+				gif_no = pal_screen_start_animation(hps_coordinate_make((n_width / 2) - 14, n_height), "connecting.gif");
 				break;
 			case false:
 				break;
@@ -428,14 +428,14 @@ int show_message_box(const char* szTitle, const char* szMessage, unsigned char i
 		}
 		else if (i_by_message_type & MB_LOADING) {
 			if (icon_position == BOTTOM) {
-				gif_no = pal_screen_start_animation(n_width - 20, n_height, "loading.gif");
+				gif_no = pal_screen_start_animation(hps_coordinate_make(n_width - 20, n_height), "loading.gif");
 			}
 		}
 		else if (i_by_message_type & MB_REVERSAL_SUCCESSFULL) {
 			bmp_draw_icon_image("ok.jpg", 0);
 		}
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	switch (n_dlg_type) {
 	case DIALOG_SHOW_SLEEP:
 		timer_create_delay(1500);

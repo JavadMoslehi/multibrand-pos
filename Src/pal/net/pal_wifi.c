@@ -146,13 +146,13 @@ static void wifi_build_connect_param(const ST_WIFI_AP *apInfo,
     if (apInfo && password && password[0] != '\0') {
         if (apInfo->SecMode == WLAN_SEC_WEP) {
             outParam->Wep.Idx = 0;
-            hps_cstr_copy_padded(outParam->Wep.Key[0], password, sizeof(outParam->Wep.Key[0]));
+            hps_cstr_copy_padded((char *)outParam->Wep.Key[0], password, sizeof(outParam->Wep.Key[0]));
             outParam->Wep.KeyLen = (int)hps_cstr_length(password);
             if (outParam->Wep.KeyLen > (int)sizeof(outParam->Wep.Key[0])) {
                 outParam->Wep.KeyLen = (int)sizeof(outParam->Wep.Key[0]);
             }
         } else if (apInfo->SecMode != WLAN_SEC_UNSEC) {
-            hps_cstr_copy_padded(outParam->Wpa, password, sizeof(outParam->Wpa));
+            hps_cstr_copy_padded((char *)outParam->Wpa, password, sizeof(outParam->Wpa));
         }
     }
 }
@@ -352,7 +352,7 @@ int wifi_search_network(wifi_connection_config_t *thisWifiConnectionConfig,
             gif_no = wifi_ui.notify(WIFI_UI_CONNECTING, 0);
         }
     } else if (thisWifiConnectionConfig) {
-        hps_cstr_copy_padded(apList[0].Ssid, thisWifiConnectionConfig->ssid, sizeof(apList[0].Ssid));
+        hps_cstr_copy_padded((char *)apList[0].Ssid, thisWifiConnectionConfig->ssid, sizeof(apList[0].Ssid));
         apList[0].SecMode = thisWifiConnectionConfig->secure_mode_status;
         hps_cstr_copy_padded(wifi_password, thisWifiConnectionConfig->password, sizeof(wifi_password) - 1u);
     }

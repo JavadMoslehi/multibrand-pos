@@ -27,7 +27,7 @@ echo "Testing $config"
 "$cc" -I"$tmp" -IInc "$config" -E -P Src/app/menu/app_menu.c > "$tmp/menu.i"
 grep -Eq 'TXT_ID_VENON[ )]*, *menu_venon,' "$tmp/menu.i"
 grep -q 'menu_customer_purchase_with_id, obj, obj_size' "$tmp/menu.i"
-"$cc" -std=gnu99 -I"$tmp" -IInc "$config" \
+"$cc" -std=c89 -pedantic-errors -I"$tmp" -IInc "$config" \
   -fcommon -ffunction-sections -fdata-sections -Wl,--gc-sections -O1 -g \
   -Werror=implicit-function-declaration ${CFLAGS:-} tests/venon_test.c "$tmp/menu.c" \
   Src/hps/ui/hps_menu.c Src/app/tx/venon.c Src/app/tx/transaction_storage.c Src/service/transaction_flow.c \

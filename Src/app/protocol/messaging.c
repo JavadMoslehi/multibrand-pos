@@ -17,7 +17,7 @@ const char* msg_get_error_message2(int n_error_code) {
 	case 34:
 	case 43:
 	case 63:
-		//return "Tran Error Unsucessfull Operation";
+		/*return "Tran Error Unsucessfull Operation"; */
 		return TXT(UNKNOWN_TRANSACTION_ERROR);
 	case 3:
 		return TXT(INVALID_MERCHANT);
@@ -373,8 +373,8 @@ void com_get_error_message(int n_error_code, const char** pMsg1, const char** pM
 		nMessage2 = TXT(NO_DIAL_TONE);
 		break;
 	case COMM_ERR_NOSERVER:
-		//nMessage2 = "Comm Error Noserver";
-		//nMessage3 = "Comm Error Noserver";
+		/*nMessage2 = "Comm Error Noserver"; */
+		/*nMessage3 = "Comm Error Noserver"; */
 		nMessage2 = TXT(COULD_NOT_CONNECT_TO_HOST);
 		break;
 	case COMM_ERR_NOSETTING:
@@ -385,14 +385,14 @@ void com_get_error_message(int n_error_code, const char** pMsg1, const char** pM
 		break;
 		
 		
-	//// BUGGY
-	//case COMM_ERR_RECEIVETIMEOUT:
-	//	nMessage2 = "Comm Error Receivetimeout";
-	//	break;
-	//case COMM_ERR_RECEIVEERROR:
-	//	nMessage2 = "Comm Error Receiveerror";
-	//	nMessage3 = "Comm Error Receiveerror";
-	//	break;
+	/*// BUGGY */
+	/*case COMM_ERR_RECEIVETIMEOUT: */
+	/*	nMessage2 = "Comm Error Receivetimeout"; */
+	/*	break; */
+	/*case COMM_ERR_RECEIVEERROR: */
+	/*	nMessage2 = "Comm Error Receiveerror"; */
+	/*	nMessage3 = "Comm Error Receiveerror"; */
+	/*	break; */
 
 
 

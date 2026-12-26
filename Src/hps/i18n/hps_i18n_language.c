@@ -61,7 +61,7 @@ hps_i18n_direction_t hps_i18n_language_get_direction(const hps_i18n_language_t *
 
 hps_i18n_language_t *(hps_i18n_language_default)(hps_i18n_language_t *self)
 {
-    static const hps_i18n_language_t empty = { 0 };
+    static const hps_i18n_language_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -117,7 +117,7 @@ bool (hps_i18n_language_equals)(const hps_i18n_language_t *a, const hps_i18n_lan
 
 bool (hps_i18n_language_is_default)(const hps_i18n_language_t *self)
 {
-    static const hps_i18n_language_t empty = { 0 };
+    static const hps_i18n_language_t empty;
     return hps_i18n_language_equals(self, &empty);
 }
 

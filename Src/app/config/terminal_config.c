@@ -7,7 +7,7 @@
 #include "pal/device/pal_system.h"
 #include "pal/net/pal_wifi.h"
 #include "hps/memory/hps_memory.h"
-//=========================================================================================================================
+/*========================================================================================================================= */
 #include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
 #include "app/time/date_time.h"
@@ -85,7 +85,7 @@ static int g_terminal_stan;
 
 terminal_shift_t mainShift;
 terminal_shift_t subShift[BUSINESS_ID_MAXIMUM_SUB_COUNT];
-//=========================================================================================================================
+/*========================================================================================================================= */
 #define TERMINAL_CONFIG_BUSINESS_ID_MAIN_FILE_NAME_OF_ALL_TRANSACTIONS		"AllTranOfMain"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_0_FILE_NAME_OF_ALL_TRANSACTIONS		"AllTranOfSub0"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_1_FILE_NAME_OF_ALL_TRANSACTIONS		"AllTranOfSub1"
@@ -107,7 +107,7 @@ terminal_shift_t subShift[BUSINESS_ID_MAXIMUM_SUB_COUNT];
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_17_FILE_NAME_OF_ALL_TRANSACTIONS	"AllTranOfSub17"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_18_FILE_NAME_OF_ALL_TRANSACTIONS	"AllTranOfSub18"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_19_FILE_NAME_OF_ALL_TRANSACTIONS	"AllTranOfSub19"
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 #define TERMINAL_CONFIG_BUSINESS_ID_MAIN_FILE_NAME_OF_SHIFT					"ShiftOfMain"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_0_FILE_NAME_OF_SHIFT				"ShiftOfSub0"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_1_FILE_NAME_OF_SHIFT				"ShiftOfSub1"
@@ -129,11 +129,11 @@ terminal_shift_t subShift[BUSINESS_ID_MAXIMUM_SUB_COUNT];
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_17_FILE_NAME_OF_SHIFT				"ShiftOfSub17"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_18_FILE_NAME_OF_SHIFT				"ShiftOfSub18"
 #define TERMINAL_CONFIG_BUSINESS_ID_SUB_19_FILE_NAME_OF_SHIFT				"ShiftOfSub19"
-//===============================================================================================================================================
-char* terminal_config_get_main_all_transactions_file_name() {//const char* terminalConfig_getAllTransactionsFileNameOfMainBusinessId() {
+/*=============================================================================================================================================== */
+char* terminal_config_get_main_all_transactions_file_name() {/*const char* terminalConfig_getAllTransactionsFileNameOfMainBusinessId() { */
 	return TERMINAL_CONFIG_BUSINESS_ID_MAIN_FILE_NAME_OF_ALL_TRANSACTIONS;
 }
-char* terminal_config_get_sub_all_transactions_file_name(int index) {//const char* terminalConfig_getAllTransactionsFileNameOfSubBusinessId(int index) {
+char* terminal_config_get_sub_all_transactions_file_name(int index) {/*const char* terminalConfig_getAllTransactionsFileNameOfSubBusinessId(int index) { */
 	if (index < 0) {
 		return NULL;
 	}
@@ -163,7 +163,7 @@ char* terminal_config_get_sub_all_transactions_file_name(int index) {//const cha
 	}
 	return NULL;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 char* terminal_config_get_main_shift_file_name() {
 	return TERMINAL_CONFIG_BUSINESS_ID_MAIN_FILE_NAME_OF_SHIFT;
 }
@@ -196,11 +196,12 @@ char* terminal_config_get_sub_shift_file_name(int index) {
 	}
 	return NULL;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 const char* terminal_config_get_merchant_adderss(const char* terminal_id_text) {
+	int i;
 	if (hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id_text) == 0 || hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id_text) == 0)
 		return terminal_config_get_main_merchant_address();
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
 			return terminal_config_get_sub_merchant_address(i);
@@ -209,9 +210,10 @@ const char* terminal_config_get_merchant_adderss(const char* terminal_id_text) {
 	return (char*) NULL;	
 }
 const char* terminal_config_get_merchant_postal_code(const char* terminal_id_text) {
+	int i;
 	if (hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id_text) == 0 || hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id_text) == 0)
 		return terminal_config_get_main_merchant_postal_code();
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
 			return terminal_config_get_sub_merchant_postal_code(i);
@@ -220,10 +222,11 @@ const char* terminal_config_get_merchant_postal_code(const char* terminal_id_tex
 	return (char*)NULL;
 }
 const char* terminal_config_get_merchant_phone_number(const char* terminal_id_text) {
+	int i;
 	if (hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id_text) == 0 || hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id_text) == 0) {
 		return terminal_config_get_main_merchant_phone_number(); 
 	}
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
 			return terminal_config_get_sub_merchant_phone_number(i);
@@ -232,12 +235,13 @@ const char* terminal_config_get_merchant_phone_number(const char* terminal_id_te
 	return (char*)NULL;
 }
 const char* terminal_config_get_merchant_name(const char* terminal_id_text) {
+	int i;
 	if ((hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id_text) == 0)
 		||
 		(hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id_text) == 0)) {
 		return terminal_config_get_main_merchant_name();
 	}
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
 			return terminal_config_get_sub_merchant_name(i);
@@ -246,11 +250,12 @@ const char* terminal_config_get_merchant_name(const char* terminal_id_text) {
 	return (char*)NULL;
 }
 const char* terminal_config_get_merchant_id(const char* terminal_id) {
+	int i;
 	if (hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id) == 0)
 		return terminal_config_get_main_merchant_id();
 	if (hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id) == 0)
 		return terminal_config_get_charge_merchant_id();
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id) == 0) {
 			return terminal_config_get_sub_merchant_id(i);
@@ -259,6 +264,7 @@ const char* terminal_config_get_merchant_id(const char* terminal_id) {
 	return (char*)NULL;
 }
 const char* terminal_config_get_all_transactions_file_name(const char* terminal_id) {
+	int i;
 	LOG_DBG(LOG_MOD_FILE, "terminalId: %s", terminal_id);
 	if (
 		(hps_cstr_compare(terminal_id, terminal_config_get_main_terminal_id()) == 0)
@@ -268,7 +274,7 @@ const char* terminal_config_get_all_transactions_file_name(const char* terminal_
 		LOG_DBG(LOG_MOD_FILE, "%s", terminal_config_get_main_all_transactions_file_name());
 		return terminal_config_get_main_all_transactions_file_name();
 	}
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id) == 0) {
@@ -280,6 +286,7 @@ const char* terminal_config_get_all_transactions_file_name(const char* terminal_
 	return (char*)NULL;
 }
 const char* terminal_config_get_merchant_shifts_file_name(const char* terminal_id_text) {
+	int i;
 	if (hps_cstr_compare(terminal_config_get_main_terminal_id(), terminal_id_text) == 0
 		||
 		hps_cstr_compare(terminal_config_get_charge_terminal_id(), terminal_id_text) == 0) {
@@ -287,7 +294,7 @@ const char* terminal_config_get_merchant_shifts_file_name(const char* terminal_i
 		return terminal_config_get_main_shift_file_name();
 	}
 
-	int i;
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
 			LOG_DBG(LOG_MOD_FILE, "%s", terminal_config_get_sub_shift_file_name(i));
@@ -296,7 +303,7 @@ const char* terminal_config_get_merchant_shifts_file_name(const char* terminal_i
 	}
 	return (char*)NULL;
 }
-terminal_shift_t* terminal_config_get_merchant_current_shift(const char* terminal_id_text) {//terminalConfig_getShift
+terminal_shift_t* terminal_config_get_merchant_current_shift(const char* terminal_id_text) {/*terminalConfig_getShift */
 	if (*terminal_id_text == '\0') {
 		return (terminal_shift_t*)NULL;
 	}
@@ -305,6 +312,7 @@ terminal_shift_t* terminal_config_get_merchant_current_shift(const char* termina
 		return &mainShift;
 	}
 
+	{
 	int i;
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (hps_cstr_compare(terminal_config_get_sub_terminal_id(i), terminal_id_text) == 0) {
@@ -312,8 +320,9 @@ terminal_shift_t* terminal_config_get_merchant_current_shift(const char* termina
 		}
 	}
 	return (terminal_shift_t*)NULL;
+	}
 }
-//-----------------------------------------------------------------------------------------------------------------------------------------------
+/*----------------------------------------------------------------------------------------------------------------------------------------------- */
 /* Raw records contain dates. Compare with the deployed declaration using
  * the active ABI, including its rules for struct size and alignment. */
 struct terminal_legacy_datetime_layout {
@@ -713,19 +722,19 @@ bool terminal_config_save_main_terminal_id(void)
     return terminal_config_save_field(&terminal_disk_record.businessId.main.terminal_id,
                                       &g_terminal_main_tid, sizeof(g_terminal_main_tid));
 }
-//=================================================================================================================================
+/*================================================================================================================================= */
 bool terminal_config_initialize() {
 	hal_hw_spec_detect_device();
 	(void)font_init();
 	screen_arabic_font_initialize();
 	printer_arabic_font_initialize();
-	//=========================================================================================================================
+	/*========================================================================================================================= */
 	if (g_device_model == DEVICE_MODEL_UNKNOWN ) {
 		ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(UNKNOWN_TERMINAL));
 		return 0;
 	}
 	return 1;
-	//=========================================================================================================================
+	/*========================================================================================================================= */
 }
 static void terminal_config_clear_settings(void)
 {
@@ -1153,8 +1162,8 @@ unsigned int terminal_config_get_default_back_ground_color() {
 unsigned int terminal_config_get_default_fore_ground_color() {
 	return g_terminal_default_fore_ground_color;
 }
-//===============================================================================================================================================
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
+/*=============================================================================================================================================== */
 void terminal_config_reset_main_terminal_id() {
 	hps_zero_obj(g_terminal_main_tid);
 }
@@ -1181,7 +1190,7 @@ void terminal_config_reset_main_business_id() {
 	terminal_config_reset_main_merchant_phone_number();
 	terminal_config_reset_main_merchant_postal_code();
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_reset_charge_terminal_id() {
 	business_id_reset_terminal_id(&g_terminal_charge_business_id);
 }
@@ -1208,7 +1217,7 @@ void terminal_config_reset_charge_business_id() {
 	terminal_config_reset_charge_merchant_phone_number();
 	terminal_config_reset_charge_merchant_postal_code();
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_reset_sub_terminal_id(int index) {
 	business_id_reset_terminal_id(&g_terminal_sub_business_ids[index]);
 }
@@ -1241,7 +1250,7 @@ void terminal_config_reset_all_sub_business_id() {
 		terminal_config_reset_sub_business_id(i);
 	}
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 char* terminal_config_get_main_terminal_id() {
 	return g_terminal_main_tid;
 }
@@ -1260,7 +1269,7 @@ char* terminal_config_get_main_merchant_phone_number() {
 char* terminal_config_get_main_merchant_postal_code() {
 	return merchant_model_get_postal_code(&g_terminal_main_merchant);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_main_terminal_id(char* terminal_id) {
 	if (terminal_id) {
 		hps_cstr_copy_padded(g_terminal_main_tid, terminal_id, sizeof(g_terminal_main_tid) - 1u);
@@ -1282,7 +1291,7 @@ void terminal_config_set_main_merchant_phone_number(char* merchant_phone_number)
 void terminal_config_set_main_merchant_postal_code(char* merchant_postal_code) {
 	merchant_model_set_postal_code(&g_terminal_main_merchant, merchant_postal_code);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 char* terminal_config_get_charge_terminal_id() {
 	return business_id_get_terminal_id(&g_terminal_charge_business_id);
 }
@@ -1301,7 +1310,7 @@ char* terminal_config_get_charge_merchant_phone_number() {
 char* terminal_config_get_charge_merchant_postal_code() {
 	return business_id_get_merchant_postal_code(&g_terminal_charge_business_id);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_charge_terminal_id(char* terminal_id) {
 	business_id_set_terminal_id(&g_terminal_charge_business_id, terminal_id);
 }
@@ -1320,11 +1329,11 @@ void terminal_config_set_charge_merchant_phone_number(char* merchant_phone_numbe
 void terminal_config_set_charge_merchant_postal_code(char* merchant_postal_code) {
 	 business_id_set_merchant_postal_code(&g_terminal_charge_business_id, merchant_postal_code);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 int terminal_config_get_total_sub_length_business_id() {
 	return (int)ARRAY_LENGTH(g_terminal_sub_business_ids);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 int terminal_config_get_sub_length_business_id() {
 	return g_terminal_sub_business_count;
 }
@@ -1382,7 +1391,7 @@ char* terminal_config_get_sub_merchant_postal_code(int index) {
 		return (char*)NULL;
 	return business_id_get_merchant_postal_code(&g_terminal_sub_business_ids[index]);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_sub_length_business_id(int sub_length) {
 	g_terminal_sub_business_count = sub_length;
 }
@@ -1440,7 +1449,7 @@ void terminal_config_set_sub_merchant_postal_code(char* merchant_postal_code, in
 		return;
 	 business_id_set_merchant_postal_code(&g_terminal_sub_business_ids[index], merchant_postal_code);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 char* terminal_config_to_string_main_business_id(char* output_string) {
 	business_id_t id = { 0 };
 	hps_copy_obj(id.terminal_id, g_terminal_main_tid);
@@ -1453,7 +1462,7 @@ char* terminal_config_to_string_charge_business_id(char* output_string) {
 char* terminal_config_to_string_sub_business_id(char* output_string, int index) {
 	return business_id_to_string(&g_terminal_sub_business_ids[index], output_string);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 int terminal_config_get_current_main_and_sub_business_id(business_id_t outputBusinessId[], int *output_business_id_length) {
 	bool finished_business_id_status = false;
 	int i = 0;
@@ -1508,14 +1517,14 @@ int terminal_config_get_current_main_and_sub_business_id(business_id_t outputBus
 	*output_business_id_length = i;
 	return i;
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_model(unsigned char model) {
 	harware_specification_set_model(&g_terminal_hardware_specification, model);
 }
 unsigned char terminal_config_get_model() {
 	return harware_specification_get_model(&g_terminal_hardware_specification);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_printer_module(unsigned char printer_module) {
 	harware_specification_set_printer_module(&g_terminal_hardware_specification, printer_module);
 }
@@ -1525,7 +1534,7 @@ unsigned char terminal_config_get_printer_module() {
 unsigned char terminal_config_has_printer_module() {
 	return (harware_specification_get_printer_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_modem_module(unsigned char modem_module) {
 	harware_specification_set_modem_module(&g_terminal_hardware_specification, modem_module);
 }
@@ -1547,7 +1556,7 @@ void terminal_config_set_modem_highest_asynchronization_baudrate(unsigned char m
 unsigned char terminal_config_get_modem_highest_asynchronization_baudrate() {
 	return harware_specification_get_modem_highest_asynchronization_baudrate(&g_terminal_hardware_specification);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_pci_module(unsigned char pci_module) {
 	harware_specification_set_pci_module(&g_terminal_hardware_specification, pci_module);
 }
@@ -1557,7 +1566,7 @@ unsigned char terminal_config_get_pci_module() {
 unsigned char terminal_config_has_pci_module() {
 	return (harware_specification_get_pci_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_usb_host_interface(unsigned char usb_host_interface) {
 	harware_specification_set_usb_host_interface(&g_terminal_hardware_specification, usb_host_interface);
 }
@@ -1567,14 +1576,14 @@ unsigned char terminal_config_get_usb_host_interface() {
 unsigned char terminal_config_has_usb_host_interface() {
 	return (harware_specification_get_usb_host_interface(&g_terminal_hardware_specification)!=0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_usb_device_interface(unsigned char usb_device_interface) {
 	harware_specification_set_usb_device_interface(&g_terminal_hardware_specification, usb_device_interface);
 }
 unsigned char terminal_config_get_usb_device_interface() {
 	return harware_specification_get_usb_device_interface(&g_terminal_hardware_specification);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_lan_module(unsigned char lan_module) {
 	harware_specification_set_lan_module(&g_terminal_hardware_specification, lan_module);
 }
@@ -1584,7 +1593,7 @@ unsigned char terminal_config_get_lan_module() {
 unsigned char terminal_config_has_lan_module() {
 	return (harware_specification_get_lan_module(&g_terminal_hardware_specification)!=0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_gprs_module(unsigned char gprs_module) {
 	harware_specification_set_gprs_module(&g_terminal_hardware_specification, gprs_module);
 }
@@ -1594,7 +1603,7 @@ unsigned char terminal_config_get_gprs_module() {
 unsigned char terminal_config_has_gprs_module() {
 	return (harware_specification_get_gprs_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_cdma_module(unsigned char cdma_module) {
 	harware_specification_set_cdma_module(&g_terminal_hardware_specification, cdma_module);
 }
@@ -1604,7 +1613,7 @@ unsigned char terminal_config_get_cdma_module() {
 unsigned char terminal_config_has_cdma_module() {
 	return (harware_specification_get_cdma_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_wifi_module(unsigned char wifi_module) {
 	harware_specification_set_wifi_module(&g_terminal_hardware_specification, wifi_module);
 }
@@ -1614,7 +1623,7 @@ unsigned char terminal_config_get_wifi_module() {
 unsigned char terminal_config_has_wifi_module() {
 	return (harware_specification_get_wifi_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_picc_reader_module(unsigned char picc_reader_module) {
 	harware_specification_set_picc_reader_module(&g_terminal_hardware_specification, picc_reader_module);
 }
@@ -1624,7 +1633,7 @@ unsigned char terminal_config_get_picc_reader_module() {
 unsigned char terminal_config_has_picc_reader_module() {
 	return (harware_specification_get_picc_reader_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_chinese_font_library(unsigned char chinese_font_library) {
 	harware_specification_set_chinese_font_library(&g_terminal_hardware_specification, chinese_font_library);
 }
@@ -1634,7 +1643,7 @@ unsigned char terminal_config_get_chinese_font_library() {
 unsigned char terminal_config_has_chinese_font_library() {
 	return (harware_specification_get_chinese_font_library(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_version_information_of_font_library(unsigned char version_information_of_font_library) {
 	harware_specification_set_version_information_of_font_library(&g_terminal_hardware_specification, version_information_of_font_library);
 }
@@ -1644,7 +1653,7 @@ unsigned char terminal_config_get_version_information_of_font_library() {
 unsigned char terminal_config_has_version_information_of_font_library() {
 	return (harware_specification_get_version_information_of_font_library(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_icc_reader_module(unsigned char icc_reader_module) {
 	harware_specification_set_icc_reader_module(&g_terminal_hardware_specification, icc_reader_module);
 }
@@ -1654,7 +1663,7 @@ unsigned char terminal_config_get_icc_reader_module() {
 unsigned char terminal_config_has_icc_reader_module() {
 	return (harware_specification_get_icc_reader_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_magnetic_reader_module(unsigned char magnetic_reader_module) {
 	harware_specification_set_magnetic_reader_module(&g_terminal_hardware_specification, magnetic_reader_module);
 }
@@ -1664,7 +1673,7 @@ unsigned char terminal_config_get_magnetic_reader_module() {
 unsigned char terminal_config_has_magnetic_reader_module() {
 	return (harware_specification_get_magnetic_reader_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_tilt_sensor_module(unsigned char tilt_sensor_module) {
 	harware_specification_set_tilt_sensor_module(&g_terminal_hardware_specification, tilt_sensor_module);
 }
@@ -1674,7 +1683,7 @@ unsigned char terminal_config_get_tilt_sensor_module() {
 unsigned char terminal_config_has_tilt_sensor_module() {
 	return (harware_specification_get_tilt_sensor_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_wcdma_module(unsigned char wcdma_module) {
 	harware_specification_set_wcdma_module(&g_terminal_hardware_specification, wcdma_module);
 }
@@ -1684,7 +1693,7 @@ unsigned char terminal_config_get_wcdma_module() {
 unsigned char terminal_config_has_wcdma_module() {
 	return (harware_specification_get_wcdma_module(&g_terminal_hardware_specification) != 0);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_touch_screen_module(unsigned char touch_screen_module) {
 	harware_specification_set_touch_screen_module(&g_terminal_hardware_specification, touch_screen_module);
 }
@@ -1697,26 +1706,26 @@ unsigned char terminal_config_has_touch_screen_module() {
 unsigned char terminal_config_has_monitor_plus_screen_module() {
 	return (harware_specification_get_touch_screen_module(&g_terminal_hardware_specification) & /*0b00000010*/0x02);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_set_serial_number(char* serial_number) {
 	harware_specification_set_serial_number(&g_terminal_hardware_specification, serial_number);
 }
  char* terminal_config_get_serial_number() {
 	return harware_specification_get_serial_number(&g_terminal_hardware_specification);
 }
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
 
 
 
 
 
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void terminal_config_initialize_hardware_specification() {
 
 }
 
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
 void terminal_config_set_minimum_amount_for_print(char* minimum_amount_for_print) {
 	if (minimum_amount_for_print == NULL) {
@@ -1733,7 +1742,7 @@ void terminal_config_get_minimum_amount_for_print(char* minimum_amount) {
 
 
 bool terminal_config_print_has_condition(transaction_t* transaction) {
-	//chech wheater the transaction has condition to print or not
+	/*chech wheater the transaction has condition to print or not */
 	bool result = false;
 	switch (transaction->c_iso_msg_type) {
 	case isoSale:
@@ -1757,7 +1766,7 @@ bool terminal_config_print_has_condition(transaction_t* transaction) {
 }
 
 
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
 void terminal_config_set_shift_status(bool shift_status) {
 	g_terminal_shift_status = shift_status;
@@ -1803,7 +1812,7 @@ void terminal_config_set_try_count(bool attempt_limit) {
 }
 
 
-//==========================================================================================================================
+/*========================================================================================================================== */
 void terminal_config_configuration_server_set_last_connection_date_time(const hps_datetime_t* const lastConnectionDateTime) {
 	lastConnectionDateTime ?
 		hps_copy_obj(g_terminal_configuration_server.lastConnectionDateTime, *lastConnectionDateTime)
@@ -1826,36 +1835,44 @@ uint8_t terminal_config_configuration_server_get_today_try_count() {
 	return g_terminal_configuration_server.today_try_count;
 }
 bool terminal_config_configuration_server_is_the_first_time() {
+	bool result;
 	hps_datetime_t dateTime1 = (*terminal_config_configuration_server_get_last_connection_date_time());
 	hps_datetime_t dateTime2 = {0};
 	hps_memset(&dateTime2, 0, sizeof(hps_datetime_t));
-	bool result =(hps_cmp_obj(dateTime1, dateTime2) == 0);
-	//LOG_DBG(LOG_MOD_TMS, "result: %s", string_boolalpha(result));
+	result = (hps_cmp_obj(dateTime1, dateTime2) == 0);
+	/*LOG_DBG(LOG_MOD_TMS, "result: %s", string_boolalpha(result)); */
 	return result;
 }
 hps_datetime_t* terminal_config_set_update_time_from_serial(hps_datetime_t* const scheduled_time, char* serial_number) {
+	uint8_t hour;
+	uint8_t minute;
+	uint8_t second;
 	if (!scheduled_time || !hps_cstr_has_content(serial_number) ||
 		hps_cstr_length(serial_number) < 6 ||
 		!hps_cstr_is_decimal(serial_number + hps_cstr_length(serial_number) - 6)) {
 		return !scheduled_time ? NULL : scheduled_time;
 	}
-	//===============================================================================================================================
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
+	/*=============================================================================================================================== */
+	{
 	hps_cstr_define(serial_suffix, 6);
 	hps_cstr_copy_padded(serial_suffix, serial_number + hps_cstr_length(serial_number) - 6,		6);
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
+	{
 	hps_cstr_define(hour_string, 2);
 	hps_cstr_copy_padded(hour_string, serial_suffix, sizeof(hour_string) - 1);
-	uint8_t hour = hps_cstr_to_int(hour_string);
-	//===============================================================================================================================
+	hour = hps_cstr_to_int(hour_string);
+	/*=============================================================================================================================== */
+	{
 	hps_cstr_define(minute_string, 2);
 	hps_cstr_copy_padded(minute_string, serial_suffix + 2,		sizeof(minute_string) - 1);
-	uint8_t minute = hps_cstr_to_int(minute_string);
-	//===============================================================================================================================
+	minute = hps_cstr_to_int(minute_string);
+	/*=============================================================================================================================== */
+	{
 	hps_cstr_define(second_string, 2);
 	hps_cstr_copy_padded(second_string, serial_suffix + 2 + 2,		sizeof(second_string) - 1);
-	uint8_t second = hps_cstr_to_int(second_string);
-	//===============================================================================================================================
+	second = hps_cstr_to_int(second_string);
+	/*=============================================================================================================================== */
 	if (0 <= second && second < 60) {
 		second = (second % 60) + 0;
 		minute += 0;
@@ -1866,7 +1883,7 @@ hps_datetime_t* terminal_config_set_update_time_from_serial(hps_datetime_t* cons
 		minute += 1;
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 	if (0 <= minute && minute < 60) {
 		minute = (minute % 60);
 		hour += 0;
@@ -1877,7 +1894,7 @@ hps_datetime_t* terminal_config_set_update_time_from_serial(hps_datetime_t* cons
 		hour += 1;
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 	if (0 <= hour && hour <= 23) {
 		hour = (hour % 24);
 		LOG_MARK(LOG_MOD_CONFIG);
@@ -1898,42 +1915,50 @@ hps_datetime_t* terminal_config_set_update_time_from_serial(hps_datetime_t* cons
 		hour = (hour % 24);
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 	if (0 <= hour && hour < 8) {
 		hour += 8;
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
 	else if (8 <= hour && hour < 16) {
-		// do nothing
+		/* do nothing */
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
 	else if (16 <= hour && hour < 24) {
 		hour -= 8;
 		LOG_MARK(LOG_MOD_CONFIG);
 	}
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 	date_time_set_hours(scheduled_time, hour);
 	date_time_set_minutes(scheduled_time, minute);
 	date_time_set_second(scheduled_time, second);
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 
-	//===============================================================================================================================
+	/*=============================================================================================================================== */
 
 	return scheduled_time;
+	}
+	}
+	}
+	}
 }
 bool terminal_config_configuration_server_if_it_is_need_it_should_be_set_date_time_1() {
 	bool result = false;
 	if (terminal_config_configuration_server_is_the_first_time()) {
 		result = true;
+		{
 		hps_datetime_t dt = { 0 };
 		terminal_get_date_time(&dt);
+		{
 		hps_cstr_bytes_field(serial_number, uint8_t, 32) = { 0 };
 		pal_system_read_sn(serial_number);
-		terminal_config_set_update_time_from_serial(&dt, serial_number);
+		terminal_config_set_update_time_from_serial(&dt, (char *)serial_number);
 		terminal_config_configuration_server_set_last_connection_date_time(&dt);
-		//terminalConfig_setTodayDownloadingStatus(true);
-		//terminalConfig_setTryCount(3);
+		/*terminalConfig_setTodayDownloadingStatus(true); */
+		/*terminalConfig_setTryCount(3); */
 		terminal_config_save_file();
+		}
+		}
 	}
 	return result;
 }
@@ -1941,15 +1966,19 @@ bool terminal_config_configuration_server_if_it_is_need_it_should_be_set_date_ti
 	bool result = false;
 	if (terminal_config_configuration_server_is_the_first_time() || (!terminal_has_business_id())) {
 		result = true;
+		{
 		hps_datetime_t current_date_time = { 0 };
 		terminal_get_date_time(&current_date_time);
+		{
 		hps_cstr_bytes_field(serial_number, uint8_t, 32) = { 0 };
 		pal_system_read_sn(serial_number);
-		terminal_config_set_update_time_from_serial(&current_date_time, serial_number);
+		terminal_config_set_update_time_from_serial(&current_date_time, (char *)serial_number);
 		terminal_config_configuration_server_set_last_connection_date_time(&current_date_time);
-		//terminalConfig_setTodayDownloadingStatus(true);
-		//terminalConfig_setTryCount(3);
+		/*terminalConfig_setTodayDownloadingStatus(true); */
+		/*terminalConfig_setTryCount(3); */
 		terminal_config_save_file();
+		}
+		}
 	}
 	return result;
 }
@@ -1957,55 +1986,61 @@ bool terminal_config_configuration_server_if_it_is_need_it_should_be_set_date_ti
 bool terminal_config_configuration_server_set_next_date_time_to_schedule() {
 	hps_datetime_t nextDateTime = { 0 };
 	terminal_get_date_time(&nextDateTime);
+	{
 	hps_cstr_bytes_field(serial_number, uint8_t, 32) = { 0 };
 	pal_system_read_sn(serial_number);
-	terminal_config_set_update_time_from_serial(&nextDateTime, serial_number);
+	terminal_config_set_update_time_from_serial(&nextDateTime, (char *)serial_number);
 	terminal_config_configuration_server_set_last_connection_date_time(&nextDateTime);
-	//terminalConfig_setTodayDownloadingStatus(true);
-	//terminalConfig_setTryCount(3);
+	/*terminalConfig_setTodayDownloadingStatus(true); */
+	/*terminalConfig_setTryCount(3); */
 	terminal_config_configuration_server_set_need_to_connect_today(false);
     return terminal_config_save_file();
+	}
 }
 bool terminal_config_configuration_server_is_it_time_to_connect(hps_datetime_t* current_date_time, bool first_time_status) {
-	//bool result = (
-	//	//terminal_hasBusinessId()
-	//	//&&
-	//	(firstTimeStatus
-	//		?
-	//		true
-	//		:
-	//		(memcmp(currentDateTime, terminalConfig_configurationServer_getLastConnectionDateTime(), sizeof(hps_datetime_t)) > 0))
-	//	);
-	//return result;
+	/*bool result = ( */
+	/*	//terminal_hasBusinessId() */
+	/*	//&& */
+	/*	(firstTimeStatus */
+	/*		? */
+	/*		true */
+	/*		: */
+	/*		(memcmp(currentDateTime, terminalConfig_configurationServer_getLastConnectionDateTime(), sizeof(hps_datetime_t)) > 0)) */
+	/*	); */
+	/*return result; */
 
 	bool result = false;
-	//LOG_DBG(LOG_MOD_EVENT, "firstTimeStatus: %s", string_boolalpha(first_time_status));
+	/*LOG_DBG(LOG_MOD_EVENT, "firstTimeStatus: %s", string_boolalpha(first_time_status)); */
 	if (first_time_status) {
 		result = true;
-		//LOG_DBG(LOG_MOD_EVENT, "result: %s", string_boolalpha(result));
+		/*LOG_DBG(LOG_MOD_EVENT, "result: %s", string_boolalpha(result)); */
 	}
 	else {
 		hps_cstr_define(current_date_time_string, 14);
 		date_time_to_string_in_format_yyyy_mm_dd_hh_mm_ss(current_date_time, current_date_time_string, ARRAY_LENGTH(current_date_time_string));
-		//LOG_DBG(LOG_MOD_EVENT, "currentDateTimeString: %s", current_date_time_string);
+		/*LOG_DBG(LOG_MOD_EVENT, "currentDateTimeString: %s", current_date_time_string); */
+		{
 		hps_cstr_define(last_date_time_string, 14);
 		date_time_to_string_in_format_yyyy_mm_dd_hh_mm_ss(terminal_config_configuration_server_get_last_connection_date_time(), last_date_time_string, ARRAY_LENGTH(last_date_time_string));
-		//LOG_DBG(LOG_MOD_EVENT, "lastDateTimeString: %s", last_date_time_string);
+		/*LOG_DBG(LOG_MOD_EVENT, "lastDateTimeString: %s", last_date_time_string); */
 
 		/* The stored day is the last successful refresh day. The time
          * component is the daily slot assigned to this terminal. */
+        {
         const int day_order = hps_cstr_compare_n(current_date_time_string, last_date_time_string, 8u);
         result = day_order > 0 &&
             hps_cstr_compare(current_date_time_string + 8, last_date_time_string + 8) >= 0;
-		//LOG_DBG(LOG_MOD_EVENT, "timeResult: %s", string_boolalpha(time_result));
-			//LOG_MARK(LOG_MOD_EVENT);
-		//LOG_DBG(LOG_MOD_EVENT, "needToConnectTodayResult: %s", string_boolalpha(need_to_connect_today_result));
-		//LOG_DBG(LOG_MOD_EVENT, "result: %s", string_boolalpha(result));
+		/*LOG_DBG(LOG_MOD_EVENT, "timeResult: %s", string_boolalpha(time_result)); */
+			/*LOG_MARK(LOG_MOD_EVENT); */
+		/*LOG_DBG(LOG_MOD_EVENT, "needToConnectTodayResult: %s", string_boolalpha(need_to_connect_today_result)); */
+		/*LOG_DBG(LOG_MOD_EVENT, "result: %s", string_boolalpha(result)); */
+        }
+		}
 	}
 	return result;
 }
 
-//==========================================================================================================================
+/*========================================================================================================================== */
 
 void terminal_config_tms_server_set_last_connecting_date_time(hps_datetime_t* dateTime) {
 	(dateTime != NULL) ? hps_copy_obj(g_terminal_tms_server.lastConnectingDateTime, *dateTime) : NULL;

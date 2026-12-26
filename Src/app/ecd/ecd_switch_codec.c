@@ -149,33 +149,34 @@ typedef struct {
 HPS_STATIC_ASSERT(venon_inquiry_code_width, sizeof(VENON_INQUIRY_CODE) == 7u);
 
 static const ecd_op_meta_t ECD_OP_TABLE[] = {
-    { .op = TXN_OP_GET_TERMINAL_INFO, .mti = "0800", .proc = "990000", .func = "995" },
-    { .op = TXN_OP_GET_TERMINAL_KEYS, .mti = "0800", .proc = "990000", .func = "996" },
-    { .op = TXN_OP_VENON_REGISTER,   .mti = "0100", .proc = "100110", .func = "108" },
-    { .op = TXN_OP_VENON_INQUIRY,    .mti = "0100", .proc = VENON_INQUIRY_CODE, .func = "108" },
-    { .op = TXN_OP_VENON_PURCHASE,   .mti = "0200", .proc = "100112", .func = "282" },
-    { .op = TXN_OP_VENON_CONFIRM,    .mti = "0220", .proc = "100112", .func = "215" },
-    { .op = TXN_OP_VENON_REVERSAL,   .mti = "0420", .proc = "100112", .func = "400" },
-    { .op = TXN_OP_BALANCE_INQUIRY,   .mti = "0100", .proc = "310000", .func = "108" },
-    { .op = TXN_OP_PURCHASE,          .mti = "0200", .proc = "000000", .func = "200" },
-    { .op = TXN_OP_PURCHASE_CONFIRM,  .mti = "0220", .proc = "000000", .func = "215" },
-    { .op = TXN_OP_PURCHASE_REVERSAL, .mti = "0420", .proc = "000000", .func = "400" },
-    { .op = TXN_OP_TOPUP,             .mti = "0200", .proc = "500000", .func = "284" },
-    { .op = TXN_OP_TOPUP_CONFIRM,     .mti = "0220", .proc = "500000", .func = "215" },
-    { .op = TXN_OP_TOPUP_REVERSAL,    .mti = "0420", .proc = "500000", .func = "400" },
-    { .op = TXN_OP_VOUCHER,           .mti = "0200", .proc = "500000", .func = "282" },
-    { .op = TXN_OP_VOUCHER_CONFIRM,   .mti = "0220", .proc = "500000", .func = "215" },
-    { .op = TXN_OP_VOUCHER_REVERSAL,  .mti = "0420", .proc = "500000", .func = "400" },
-    { .op = TXN_OP_BILL,              .mti = "0200", .proc = "500000", .func = "280" },
-    { .op = TXN_OP_BILL_CONFIRM,      .mti = "0220", .proc = "500000", .func = "215" },
-    { .op = TXN_OP_BILL_REVERSAL,     .mti = "0420", .proc = "500000", .func = "400" }
+    { TXN_OP_GET_TERMINAL_INFO, "0800", "990000", "995" },
+    { TXN_OP_GET_TERMINAL_KEYS, "0800", "990000", "996" },
+    { TXN_OP_VENON_REGISTER,   "0100", "100110", "108" },
+    { TXN_OP_VENON_INQUIRY,    "0100", VENON_INQUIRY_CODE, "108" },
+    { TXN_OP_VENON_PURCHASE,   "0200", "100112", "282" },
+    { TXN_OP_VENON_CONFIRM,    "0220", "100112", "215" },
+    { TXN_OP_VENON_REVERSAL,   "0420", "100112", "400" },
+    { TXN_OP_BALANCE_INQUIRY,   "0100", "310000", "108" },
+    { TXN_OP_PURCHASE,          "0200", "000000", "200" },
+    { TXN_OP_PURCHASE_CONFIRM,  "0220", "000000", "215" },
+    { TXN_OP_PURCHASE_REVERSAL, "0420", "000000", "400" },
+    { TXN_OP_TOPUP,             "0200", "500000", "284" },
+    { TXN_OP_TOPUP_CONFIRM,     "0220", "500000", "215" },
+    { TXN_OP_TOPUP_REVERSAL,    "0420", "500000", "400" },
+    { TXN_OP_VOUCHER,           "0200", "500000", "282" },
+    { TXN_OP_VOUCHER_CONFIRM,   "0220", "500000", "215" },
+    { TXN_OP_VOUCHER_REVERSAL,  "0420", "500000", "400" },
+    { TXN_OP_BILL,              "0200", "500000", "280" },
+    { TXN_OP_BILL_CONFIRM,      "0220", "500000", "215" },
+    { TXN_OP_BILL_REVERSAL,     "0420", "500000", "400" }
 };
 
 bool ecd_switch_get_op_codes(txn_op_type_t op,
                              char out_req_mti[5],
                              char out_proc_code[7],
                              char out_func_code[4]) {
-    for (size_t i = 0u; i < HPS_ARR_LEN(ECD_OP_TABLE); ++i) {
+    size_t i;
+    for (i = 0u; i < HPS_ARR_LEN(ECD_OP_TABLE); ++i) {
         if (ECD_OP_TABLE[i].op == op) {
             if (out_req_mti)   hps_memcpy(out_req_mti,   ECD_OP_TABLE[i].mti,  5u);
             if (out_proc_code) hps_memcpy(out_proc_code, ECD_OP_TABLE[i].proc, 7u);
@@ -188,6 +189,7 @@ bool ecd_switch_get_op_codes(txn_op_type_t op,
 
 static void left_pad_str(const char *src, char pad_ch, size_t width, char *dst, size_t dst_cap) {
     if (dst_cap <= width) return;
+    {
     const size_t slen = src ? hps_cstr_length(src) : 0u;
     if (slen >= width) {
         hps_memcpy(dst, src + (slen - width), width);
@@ -197,6 +199,7 @@ static void left_pad_str(const char *src, char pad_ch, size_t width, char *dst, 
         if (slen > 0u) hps_memcpy(dst + pad, src, slen);
     }
     dst[width] = '\0';
+    }
 }
 
 static void build_tpdu(const char *nii_str, uint8_t out_tpdu[5]) {
@@ -275,21 +278,33 @@ static bool put_venon_field(iso8583_dto_t *msg, const transaction_dto_t *dto)
     return iso8583_put_str(msg, 48, field);
 }
 
+/* Scan the complete ASCII-hex TLV stream without a large stack list.
+ * Reject ambiguous offers and malformed trailing items before committing. */
 static bool read_venon_offer(venon_t *offer, const char *field, size_t length)
 {
-    size_t i;
+    size_t pos = 0u, size = 0u, i;
+    const char *value = NULL;
     hps_zero_obj(*offer);
-    if (length < 2u || length > 2u + MAXIMUM_NUMBER_OF_AMOUNT ||
-        field[1] != '|' || (field[0] != '1' && field[0] != '2')) return false;
-    for (i = 2u; i < length; ++i) {
-        if (field[i] < '0' || field[i] > '9') return false;
+    while (pos < length) {
+        uint8_t header[2];
+        if (length - pos < 4u ||
+            iso_hex_to_bin(field + pos, 4u, header, sizeof(header)) != 2u) return false;
+        pos += 4u;
+        if (header[1] > length - pos) return false;
+        if (header[0] == 0x90u) {
+            if (value) return false;
+            value = field + pos;
+            size = header[1];
+        }
+        pos += header[1];
     }
-    if (field[0] == '2') {
-        if (length == 2u) return false;
-        hps_memcpy(offer->credit, field + 2, length - 2u);
+    if (!value || size < 3u || size > 2u + MAXIMUM_NUMBER_OF_AMOUNT ||
+        value[1] != '|' || (value[0] != '1' && value[0] != '2')) return false;
+    for (i = 2u; i < size; ++i) {
+        if (value[i] < '0' || value[i] > '9') return false;
     }
-    /* Market 1 always sends "1|" and charges the total. */
-    offer->market = field[0];
+    offer->market = value[0];
+    hps_memcpy(offer->credit, value + 2, size - 2u);
     return true;
 }
 
@@ -297,6 +312,7 @@ static bool build_de48_tlv(const transaction_dto_t *HPS_RESTRICT dto, char *HPS_
     ecd_tlv_list_t list;
     ecd_tlv_init(&list);
 
+    {
     const char *conn = !ecd_conn_type_is_empty(&dto->conn_type) ? ecd_conn_type_cstr(&dto->conn_type) : "02";
     const char *lang = !ecd_lang_code_is_empty(&dto->lang_code) ? ecd_lang_code_cstr(&dto->lang_code) : "00";
 
@@ -366,11 +382,15 @@ static bool build_de48_tlv(const transaction_dto_t *HPS_RESTRICT dto, char *HPS_
     }
 
     return (ecd_tlv_serialize(&list, out_de48, out_cap) > 0u);
+    }
 }
 
 bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
                           iso_mac_fn_t mac_fn, void *mac_ctx,
                           uint8_t *HPS_RESTRICT out_wire, size_t out_cap, size_t *HPS_RESTRICT out_len) {
+    hps_byte_buffer_t body;
+    iso8583_dto_t msg;
+    bool ok;
     const size_t header_size = ECD_LENGTH_BYTES + ECD_TPDU_BYTES;
     if (!dto || !out_wire || !out_len || out_cap < header_size) {
         LOG_ERR(LOG_MOD_ECD, "Pack rejected: invalid buffer or capacity=%lu", (unsigned long)out_cap);
@@ -386,8 +406,12 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
             (initial && (!dto->has_pin_block || ecd_track2_is_empty(&dto->track2))) ||
             (dto->op == TXN_OP_VENON_CONFIRM && ecd_rrn_is_empty(&dto->rrn))) return false;
     }
-    hps_byte_buffer_t body = { out_wire + header_size, out_cap - header_size, 0u };
 
+    body.data = out_wire + header_size;
+    body.capacity = out_cap - header_size;
+    body.length = 0u;
+
+    {
     hps_cstr_field(mti, 4);
     hps_cstr_field(proc, 6);
     hps_cstr_field(func, 3);
@@ -396,11 +420,12 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         return false;
     }
 
-    iso8583_dto_t msg;
+
     iso8583_init(&msg);
     if (!iso8583_message_set_mti(&msg, mti)) return false;
 
-    bool ok = true;
+    ok = true;
+    {
     hps_cstr_define(pan_local, 19);
     if (!ecd_pan_is_empty(&dto->pan)) {
         hps_cstr_copy_padded(pan_local, ecd_pan_cstr(&dto->pan), sizeof(pan_local) - 1u);
@@ -422,6 +447,7 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         ok = ok && iso8583_put_str(&msg, 4, amt);
     }
 
+    {
     hps_cstr_field(stan_str, 6);
     ok = ok && hps_uint32_format_decimal(dto->stan % 1000000u, stan_str,
                                           sizeof(stan_str), 6u) == HPS_OK
@@ -429,6 +455,7 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
     ok = ok && iso8583_put_str(&msg, 12, !ecd_local_time_is_empty(&dto->local_time) ? ecd_local_time_cstr(&dto->local_time) : "000000");
     ok = ok && iso8583_put_str(&msg, 13, !ecd_local_date_is_empty(&dto->local_date) ? ecd_local_date_cstr(&dto->local_date) : "0101");
 
+    {
     const char *nii_str = !ecd_nii_is_empty(&dto->nii) ? ecd_nii_cstr(&dto->nii) : "129";
     ok = ok && iso8583_put_str(&msg, 22, !ecd_entry_mode_is_empty(&dto->entry_mode) ? ecd_entry_mode_cstr(&dto->entry_mode) : "021");
     ok = ok && iso8583_put_str(&msg, 24, nii_str);
@@ -474,6 +501,7 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         }
     }
 
+    {
     hps_cstr_field(sn12, 12);
     const char *serial = ecd_serial_number_cstr(&dto->serial_number);
     size_t serial_len = ecd_serial_number_len(&dto->serial_number);
@@ -485,6 +513,7 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         LOG_ERR(LOG_MOD_ECD, "ROJEH DE62 requires a terminal serial number");
         return false;
     }
+    {
     const char *pcode = !ecd_pos_code_is_empty(&dto->pos_code) ? ecd_pos_code_cstr(&dto->pos_code) : "14";
     hps_cstr_field(de62_buf, 31);
     de62_buf[0] = pcode[0];
@@ -511,6 +540,7 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
     if (mac_fn) {
         hps_vec_storage(mac, uint8_t, ECD_MAC_BYTES) = { 0 };
         if (body.length < ECD_MAC_BYTES) return false;
+        {
         const size_t mac_offset = body.length - ECD_MAC_BYTES;
         if (!mac_fn(body.data, mac_offset, mac, mac_ctx)) {
             LOG_ERR(LOG_MOD_ECD, "MAC generation failed: operation=%d", (int)dto->op);
@@ -519,13 +549,22 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         hps_memcpy(body.data + mac_offset, mac, sizeof(mac));
         LOG_DBG(LOG_MOD_ECD, "Request MAC packed: function=%s nii=%s signed_bytes=%lu de64_bytes=%u",
                 func, nii_str, (unsigned long)mac_offset, (unsigned int)sizeof(mac));
+        }
     }
     build_tpdu(nii_str, out_wire + ECD_LENGTH_BYTES);
+    {
     const size_t payload_size = ECD_TPDU_BYTES + body.length;
     out_wire[0] = (uint8_t)(payload_size >> 8);
     out_wire[1] = (uint8_t)payload_size;
     *out_len = ECD_LENGTH_BYTES + payload_size;
     return true;
+    }
+    }
+    }
+    }
+    }
+    }
+    }
 }
 
 static void ecd_read_key_tag(const ecd_tlv_list_t *list, uint8_t tag,
@@ -576,6 +615,7 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
 
     if (has_2byte_len) {
         if (in_len < ECD_LENGTH_BYTES) return false;
+        {
         const size_t declared = ((size_t)in_wire[0] << 8) | in_wire[1];
         if (declared != in_len - ECD_LENGTH_BYTES) {
             LOG_WARN(LOG_MOD_ECD, "Frame length mismatch: declared=%lu received=%lu",
@@ -584,9 +624,11 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
         }
         in_wire += ECD_LENGTH_BYTES;
         in_len -= ECD_LENGTH_BYTES;
+        }
     }
     if (in_len < ECD_TPDU_BYTES) return false;
 
+    {
     const hps_bytes_view body = hps_bytes_view_make(in_wire + ECD_TPDU_BYTES, in_len - ECD_TPDU_BYTES);
     iso8583_dto_t msg;
     hps_status_t status = iso8583_message_unpack(&msg, body, &ecd_iso8583_response_profile);
@@ -605,6 +647,7 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
         return false;
     }
 
+    {
     hps_cstr_field(tmp_str, 63);
     if (is_config_op(io_dto->op)) {
         hps_cstr_field(mti, 4);
@@ -654,6 +697,7 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
     if (iso8583_get_str(&msg, 41, tmp_str, sizeof(tmp_str)) > 0) ecd_terminal_id_set(&io_dto->terminal_id, tmp_str);
     if (iso8583_get_str(&msg, 42, tmp_str, sizeof(tmp_str)) > 0) ecd_merchant_id_set(&io_dto->merchant_id, tmp_str);
 
+    {
     hps_cstr_field(de54_str, 127);
     const uint16_t n54 = iso8583_get_str(&msg, 54, de54_str, sizeof(de54_str));
     if (io_dto->op == TXN_OP_BALANCE_INQUIRY) {
@@ -673,6 +717,7 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
             ecd_balance_set_n(&io_dto->ledger_balance, &de54_str[28], 12u);
     }
 
+    {
     hps_cstr_field(de48_str, 1023);
     const uint16_t n48 = iso8583_get_str(&msg, 48, de48_str, sizeof(de48_str));
     if (venon_op(io_dto->op)) {
@@ -691,6 +736,7 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
         hps_secure_zero(&msg, sizeof(msg));
         return valid;
     }
+    {
     const bool trace_keys = io_dto->op == TXN_OP_GET_TERMINAL_KEYS;
     if (trace_keys) {
         LOG_DBG(LOG_MOD_ECD, "996 DE48 bytes=%u", (unsigned int)n48);
@@ -699,10 +745,12 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
         }
     }
     if (n48 > 0) {
+        ecd_tlv_list_t tlv;
         const size_t store_n = (n48 <= ecd_raw_de48_capacity()) ? (size_t)n48 : ecd_raw_de48_capacity();
         ecd_raw_de48_set(&io_dto->raw_de48, de48_str, store_n);
 
-        ecd_tlv_list_t tlv;
+
+        {
         const bool parsed = ecd_tlv_parse(de48_str, n48, &tlv);
         if (trace_keys) {
             LOG_DBG(LOG_MOD_ECD, "996 DE48 TLV parsed=%d items=%u", (int)parsed, (unsigned int)tlv.length);
@@ -721,8 +769,14 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
             if ((it = ecd_tlv_find(&tlv, 0x70)) != NULL) ecd_voucher_code_set(&io_dto->out_voucher_serial, it->value);
             if ((it = ecd_tlv_find(&tlv, 0x71)) != NULL) ecd_voucher_code_set(&io_dto->out_voucher_pin, it->value);
         }
+        }
     }
 
     hps_secure_zero(&msg, sizeof(msg));
     return true;
+    }
+    }
+    }
+    }
+    }
 }

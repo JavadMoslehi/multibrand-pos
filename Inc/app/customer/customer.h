@@ -15,21 +15,21 @@
 bool has_contactless_reader(void);
 
 
-////-------------------------------------------------------------------------------------------------------------
-//typedef struct {
-//	struct {
-//		char track2[38];
-//		char plainTextPin1[4 + 1];
-//		char cipherTextPin1[16 + 1];
-//	} magneticCard;
-//	
-//
-//} Customer;
-//Customer customer;
-////-------------------------------------------------------------------------------------------------------------
+/*//------------------------------------------------------------------------------------------------------------- */
+/*typedef struct { */
+/*	struct { */
+/*		char track2[38]; */
+/*		char plainTextPin1[4 + 1]; */
+/*		char cipherTextPin1[16 + 1]; */
+/*	} magneticCard; */
+/*	 */
+/* */
+/*} Customer; */
+/*Customer customer; */
+/*//------------------------------------------------------------------------------------------------------------- */
 hps_cstr_field(customer_magnetic_card_track2, 37);
 hps_cstr_field(customer_magnetic_card_plained_text_pin1, 4);
-//-------------------------------------------------------------------------------------------------------------
+/*------------------------------------------------------------------------------------------------------------- */
 customer_result_t customer_venon_register(void);
 customer_result_t customer_venon_purchase(void);
 customer_result_t customer_purchase(bool with_purchase_id);
@@ -77,14 +77,14 @@ bool cust_check_shift_limit(const char* terminal_id_text);
 customer_result_t customer_terme_card_get_balance(void);
 customer_result_t customer_contact_less_transaction();
 
-//----------------------------------------------------------------------------------------------
+/*---------------------------------------------------------------------------------------------- */
 
 
 void set_sale_and_balance_tpdu(char* tpdu);
 char* get_sale_and_balance_tpdu();
 
 
-//===============================================================================================
+/*=============================================================================================== */
 
 #endif
 

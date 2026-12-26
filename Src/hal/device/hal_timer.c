@@ -1,9 +1,9 @@
 #include "hps/base/hps_object_text.h"
 #include "hal/device/hal_timer.h"
 #include "hps/memory/hps_memory.h"
-//=============================================================================================================
+/*============================================================================================================= */
 #include "pal/device/pal_timer.h"
-//=============================================================================================================
+/*============================================================================================================= */
 Timer g_backlight_timer;
 Timer transactionReverseTimer;
 Timer g_sleep_timer;
@@ -44,7 +44,7 @@ void timer_create_delay(unsigned short howlong_on_milli_seconds) {
 unsigned int timer_get_this_time() {
 	return (unsigned int)pal_timer_get_count();
 }
-//=============================================================================================================
+/*============================================================================================================= */
 void timer_initialize_timers() {
 	timer_timer(&g_sleep_timer, 1, 11 MINUTES);
 	timer_timer(&transactionReverseTimer, 2, 3 MINUTES);
@@ -78,7 +78,7 @@ Timer (timer_make)(unsigned short timeout_, unsigned char timer_number_)
 
 Timer *(timer_default)(Timer *self)
 {
-    static const Timer empty = { 0 };
+    static const Timer empty;
     if (self) *self = empty;
     return self;
 }
@@ -129,7 +129,7 @@ bool (timer_equals)(const Timer *a, const Timer *b)
 
 bool (timer_is_default)(const Timer *self)
 {
-    static const Timer empty = { 0 };
+    static const Timer empty;
     return timer_equals(self, &empty);
 }
 

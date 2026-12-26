@@ -47,7 +47,7 @@ uint8_t terminal_display_options_get_language(const terminal_display_options_t *
 
 terminal_display_options_t *(terminal_display_options_default)(terminal_display_options_t *self)
 {
-    static const terminal_display_options_t empty = { 0 };
+    static const terminal_display_options_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -104,7 +104,7 @@ bool (terminal_display_options_equals)(
 
 bool (terminal_display_options_is_default)(const terminal_display_options_t *self)
 {
-    static const terminal_display_options_t empty = { 0 };
+    static const terminal_display_options_t empty;
     return terminal_display_options_equals(self, &empty);
 }
 

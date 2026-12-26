@@ -21,14 +21,14 @@
 
 
 #include "pal/net/wifi_connection_config.h"
-//===================================================================================================
-//int wifi_openWifiModule();
-//int wifi_closeWifiModule();
-//int wifi_scan(WifiInformation *outputWifiInformation, int numberOfWifiInformation);
-//int wifi_connectToWifiInformation(WifiInformation* wifiInformation, WifiParameter* wifiParameter);
-//int wifi_getCurrentStatusOfWifiInformation(WifiInformation* outputWifiInformation);
-//int wifi_disConnectFromCurrentWifiInformation();
-//===================================================================================================
+/*=================================================================================================== */
+/*int wifi_openWifiModule(); */
+/*int wifi_closeWifiModule(); */
+/*int wifi_scan(WifiInformation *outputWifiInformation, int numberOfWifiInformation); */
+/*int wifi_connectToWifiInformation(WifiInformation* wifiInformation, WifiParameter* wifiParameter); */
+/*int wifi_getCurrentStatusOfWifiInformation(WifiInformation* outputWifiInformation); */
+/*int wifi_disConnectFromCurrentWifiInformation(); */
+/*=================================================================================================== */
 int wifi_is_connected_wifi_information();
 int wifi_search_network(wifi_connection_config_t *ioConnectionConfig, unsigned char by_is_dhcp, unsigned char *Level,  unsigned char by_first , unsigned char flag_hidden, unsigned char flag_idel);
 void wifi_get_wifi_connection_config(wifi_connection_config_t *o_sWIFI_CONN_PARAM);

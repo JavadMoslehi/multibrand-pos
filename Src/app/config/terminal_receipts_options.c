@@ -61,7 +61,7 @@ uint8_t terminal_receipts_options_get_bill_mode(const terminal_receipts_options_
 
 terminal_receipts_options_t *(terminal_receipts_options_default)(terminal_receipts_options_t *self)
 {
-    static const terminal_receipts_options_t empty = { 0 };
+    static const terminal_receipts_options_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -119,7 +119,7 @@ bool (terminal_receipts_options_equals)(
 
 bool (terminal_receipts_options_is_default)(const terminal_receipts_options_t *self)
 {
-    static const terminal_receipts_options_t empty = { 0 };
+    static const terminal_receipts_options_t empty;
     return terminal_receipts_options_equals(self, &empty);
 }
 

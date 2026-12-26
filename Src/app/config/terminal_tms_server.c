@@ -37,7 +37,7 @@ void terminal_tms_server_set_last_connecting_date_time(
 hps_datetime_t terminal_tms_server_get_last_connecting_date_time(
     const terminal_tms_server_t *const self)
 {
-    static const hps_datetime_t empty = { 0 };
+    static const hps_datetime_t empty;
     return self ? self->lastConnectingDateTime : empty;
 }
 
@@ -53,7 +53,7 @@ uint8_t terminal_tms_server_get_today_try_count(const terminal_tms_server_t *con
 
 terminal_tms_server_t *(terminal_tms_server_default)(terminal_tms_server_t *self)
 {
-    static const terminal_tms_server_t empty = { 0 };
+    static const terminal_tms_server_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -108,7 +108,7 @@ bool (terminal_tms_server_equals)(const terminal_tms_server_t *a, const terminal
 
 bool (terminal_tms_server_is_default)(const terminal_tms_server_t *self)
 {
-    static const terminal_tms_server_t empty = { 0 };
+    static const terminal_tms_server_t empty;
     return terminal_tms_server_equals(self, &empty);
 }
 

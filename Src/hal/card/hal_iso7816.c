@@ -1,8 +1,8 @@
 #include "hal/card/hal_iso7816.h"
-//============================================================================================================
+/*============================================================================================================ */
 
 
-//============================================================================================================
+/*============================================================================================================ */
 command_apdu* iso7816_create_command_apdu_case1(command_apdu* commandApdu, unsigned char input_class, unsigned char input_instruction, unsigned char input_parameter1, unsigned char input_parameter2) {
 	return command_apdu_create_case1(commandApdu, input_class, input_instruction, input_parameter1, input_parameter2);
 }
@@ -46,6 +46,6 @@ unsigned char iso7816_transmit_icc(unsigned char slot, command_apdu* commandApdu
 	return status;
 }
 
-//============================================================================================================
+/*============================================================================================================ */
 
 

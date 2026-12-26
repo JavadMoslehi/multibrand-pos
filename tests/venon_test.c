@@ -51,11 +51,18 @@ FORBID_SETTER(merchant_phone_number)
 FORBID_SETTER(merchant_postal_code)
 
 static payment_exchange_t exchange;
+static hps_byte_buffer_t test_buffer(uint8_t *bytes, size_t capacity)
+{
+    hps_byte_buffer_t out;
+    assert(hps_byte_buffer_init(&out, bytes, capacity) == HPS_OK);
+    return out;
+}
+
 static void check_request(transaction_t *t, const char *mti, const char *proc,
                           const char *func, const char *de48)
 {
     uint8_t bytes[1024];
-    hps_byte_buffer_t b = { bytes,sizeof(bytes),0 };
+    hps_byte_buffer_t b = test_buffer(bytes, sizeof(bytes));
     iso8583_dto_t msg;
     char field[64];
     bool initial = !strcmp(mti,"0100") || !strcmp(mti,"0200");
@@ -86,7 +93,7 @@ static bool reply(transaction_t *t, const char *mti, const char *proc, const cha
                   const char *tid, const char *rc, const char *offer, const char *rrn)
 {
     uint8_t bytes[1024] = {0x60,1,0x29,1,0x29};
-    hps_byte_buffer_t out = {bytes+5,sizeof(bytes)-5,0};
+    hps_byte_buffer_t out = test_buffer(bytes+5, sizeof(bytes)-5);
     iso8583_dto_t m;
     iso8583_init(&m);
     assert(iso8583_message_set_mti(&m,mti));
@@ -190,10 +197,16 @@ static void scenario(const char *offer, bool use, const char *de48, const char *
 enum fault { NORMAL, DECLINED, TIMEOUT, SHORT_WRITE, DISK_FULL, SAVE_FAILED, BAD_OFFER, PENDING, DUPLICATE, BAD_PHONE, BAD_CODE, CANCEL_PHONE, CANCEL_CODE, CANCEL_PIN, NO_STAN,
     SKIP_ID, CLEAR_ID, SHORT_ID, REPEATED_ID, FIX_ID, ID_TIMEOUT, RETRY_SKIP };
 static int id_errors, pin_prompts;
+static const char *quote = "90072|30000";
+static int balance_shown;
 static enum fault fault;
 static int registrations, receipts, print_prompt, duplicate_prompt, input_count;
 static bool registering;
 #ifndef RELEASE
+#include "diagnostics/debug_log_fn.h"
+void debug_log_noop(unsigned int mod, const char *fmt, ...) {}
+debug_log_fn_t debug_log_at(unsigned char level, const char *file, const char *func, long line, int scope, int enabled)
+{ return debug_log_noop; }
 unsigned int log_mod_to_id(unsigned int m) { return m; }
 bool hps_log_should_emit(unsigned int m,unsigned char l,int s,int f) { return false; }
 void debug_log_emit(unsigned char l,unsigned int m,const char *s,const char *f,long n,const char *fmt,...) { assert(0); }
@@ -268,9 +281,23 @@ bool ui_show_dialog(int type,int count,...) {
         va_end(args);
         ++id_errors;
     }
-    if(type==DIALOG_CANCEL_OK) {
-        if(registering) { assert(count==2); ++print_prompt; return confirm; }
+    if (!registering && count == 4 && (type == DIALOG_CANCEL_OK || type == DIALOG_SHOW_NO_SLEEP)) {
         va_list args;
+        va_start(args, count);
+        (void)va_arg(args, const char *);
+        assert(!strcmp(va_arg(args, char *), "30,000"));
+        ++balance_shown;
+        if (type == DIALOG_CANCEL_OK) {
+            (void)va_arg(args, const char *);
+            assert(!strcmp(va_arg(args, char *), "100,000"));
+            va_end(args);
+            return confirm;
+        }
+        va_end(args);
+    }
+    if(type==DIALOG_CANCEL_OK) {
+        va_list args;
+        if(registering) { assert(count==2); ++print_prompt; return confirm; }
         assert(count==2);
         va_start(args,count);
         (void)va_arg(args,const char *);
@@ -429,7 +456,7 @@ int net_send_raw(int sock,net_transport_proto proto,const unsigned char *data,in
 }
 int net_recv_framed(int sock,net_transport_proto proto,unsigned char *bytes,int cap) {
     iso8583_dto_t m;
-    hps_byte_buffer_t b={bytes+7,(size_t)cap-7,0};
+    hps_byte_buffer_t b = test_buffer(bytes+7, (size_t)cap-7);
     (void)sock;(void)proto;
     if((debits || registering) && fault==TIMEOUT) return -13;
     iso8583_init(&m);
@@ -439,7 +466,7 @@ int net_recv_framed(int sock,net_transport_proto proto,unsigned char *bytes,int 
     assert(iso8583_put_str(&m,37,debits?"100000000002":"100000000001"));
     assert(iso8583_put_str(&m,39,fault==DUPLICATE?"02":fault==DECLINED?"51":"00"));
     assert(iso8583_put_str(&m,41,"12345678"));
-    if(!debits && !registering) assert(iso8583_put_str(&m,48,fault==BAD_OFFER?"2|bad":"2|30000"));
+    if(!debits && !registering) assert(iso8583_put_str(&m,48,fault==BAD_OFFER?"90052|bad":quote));
     assert(iso8583_message_pack(&b,&m,&ecd_iso8583_response_profile)==HPS_OK);
     bytes[0]=(unsigned char)((b.length+5)>>8);
     bytes[1]=(unsigned char)(b.length+5);
@@ -457,7 +484,7 @@ static void checkout(enum fault f,int k,int consent,int expected)
     result=customer_venon_purchase();
     assert(inquiries==(f==PENDING?0:1) && encryptions==inquiries);
     assert(debits==expected && has_file==expected);
-    if (expected) assert(!strcmp(selected,k==KBD_KEY1?"2|30000":"2|0"));
+    if (expected) assert(!strcmp(selected,quote[4]=='1'?"1|":k==KBD_KEY1?"2|30000":"2|0"));
     assert((result==CUSTOMER_OK)==(expected && f==NORMAL));
 }
 
@@ -510,7 +537,7 @@ static void registration_protocol(void)
 {
     transaction_t r=sample();
     uint8_t bytes[1024];
-    hps_byte_buffer_t b={bytes,sizeof(bytes),0};
+    hps_byte_buffer_t b = test_buffer(bytes, sizeof(bytes));
     r.c_iso_msg_type=isoVenonRegister;
     r.amount[0]=0;
     assert(!transaction_profile(isoVenonRegister)->confirmation);
@@ -580,7 +607,9 @@ int main(void)
     venon_t max={'2',"999999999999"};
     char paid[13];
     unsigned i;
-    const char *bad[]={NULL,"2|","3|5","2|1x","2|100001","2|1234567890123","2|-1","1|xx","2|1|0"};
+    const char *bad[]={NULL,"1|0","2|30000","90022|","90033|5","90042|1x","90082|100001",
+        "900F2|1234567890123","90042|-1","90041|xx","90052|1|0","91031|0",
+        "90031|090031|0","90041|0","90031|0F","90GG1|0","90031;0"};
     assert(venon_paid_amount(&max,"999999999999",paid) && !strcmp(paid,"000000000000"));
     assert(!venon_total_valid("") && !venon_total_valid("0") && !venon_total_valid("1000000000000"));
     {
@@ -611,21 +640,21 @@ int main(void)
     check_menu();
     registration_protocol();
     check_storage_layout();
-    scenario("1|",false,"1|","000000100000");
-    scenario("1|0",false,"1|","000000100000");
-    scenario("2|000000030000",true,"2|000000030000","000000070000");
-    scenario("2|30000",false,"2|0","000000100000");
-    scenario("2|0",false,"2|0","000000100000");
-    scenario("2|100000",true,"2|100000","000000000000");
+    scenario("0101A90071|300004001B",false,"1|","000000100000");
+    scenario("90031|0",false,"1|","000000100000");
+    scenario("900E2|000000030000",true,"2|000000030000","000000070000");
+    scenario("90072|30000",false,"2|0","000000100000");
+    scenario("90032|0",false,"2|0","000000100000");
+    scenario("90082|100000",true,"2|100000","000000000000");
     check_request(&t,"0100","100111","108",NULL);
     for(i=0;i<sizeof(bad)/sizeof(bad[0]);++i) {
         assert(!reply(&t,"0110","100111","000123","12345678","00",bad[i],NULL));
         assert(!transaction_should_it_be_reversed(&t));
     }
-    assert(!reply(&t,"0210","100111","000123","12345678","00","1|",NULL));
-    assert(!reply(&t,"0110","100112","000123","12345678","00","1|",NULL));
-    assert(!reply(&t,"0110","100111","000122","12345678","00","1|",NULL));
-    assert(!reply(&t,"0110","100111","000123","12345679","00","1|",NULL));
+    assert(!reply(&t,"0210","100111","000123","12345678","00","90031|0",NULL));
+    assert(!reply(&t,"0110","100112","000123","12345678","00","90031|0",NULL));
+    assert(!reply(&t,"0110","100111","000122","12345678","00","90031|0",NULL));
+    assert(!reply(&t,"0110","100111","000123","12345679","00","90031|0",NULL));
     assert(reply(&t,"0110","100111","000123","12345678","51",NULL,NULL));
     assert(t.result.action_code==51 && !t.service.venon.market);
     t.c_iso_msg_type=isoVenonPurchase;
@@ -640,7 +669,18 @@ int main(void)
     t.c_iso_msg_type=isoSale;
     assert(transaction_followup_kind(&t,true)==isoPurchaseConfirm);
     assert(transaction_followup_kind(&t,false)==isoPurchaseReversal);
+    quote = "90031|0";
+    balance_shown = 0;
+    checkout(NORMAL,KBD_KEY2,1,1);
+    assert(!balance_shown);
+    quote = "90071|30000";
+    checkout(NORMAL,KBD_KEY2,1,1);
+    checkout(NORMAL,KBD_KEY2,0,0);
+    assert(balance_shown == 2);
+    quote = "90072|30000";
     checkout(NORMAL,KBD_KEY1,1,1);
+    assert(balance_shown == 3);
+    puts("PASS inquiry tag 90: zero, both markets, display, cancel and malformed TLVs");
     checkout(NORMAL,KBD_KEY2,1,1);
     checkout(NORMAL,KBD_CANCEL,1,0);
     checkout(NORMAL,0,1,0);

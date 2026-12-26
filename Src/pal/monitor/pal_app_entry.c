@@ -5,7 +5,7 @@
 const APPINFO AppInfo = {
 	"PosApp Application",
 	"APP-TEST",
-	VERSION_APN,//"2.4",
+	VERSION_APN,/*"2.4", */
 	"KICCC - IT Section",
 	"User Friendly Application for Monitor POS Devices",
 	"",

@@ -115,7 +115,7 @@ bool pal_model_features_get_reconnect_on_low_power(const pal_model_features_t *c
 
 pal_model_features_t *(pal_model_features_default)(pal_model_features_t *self)
 {
-    static const pal_model_features_t empty = { 0 };
+    static const pal_model_features_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -170,7 +170,7 @@ bool (pal_model_features_equals)(const pal_model_features_t *a, const pal_model_
 
 bool (pal_model_features_is_default)(const pal_model_features_t *self)
 {
-    static const pal_model_features_t empty = { 0 };
+    static const pal_model_features_t empty;
     return pal_model_features_equals(self, &empty);
 }
 

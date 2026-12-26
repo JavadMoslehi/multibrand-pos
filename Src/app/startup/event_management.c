@@ -8,7 +8,7 @@ unsigned long m_h_main_handle = 0;
 #include "hps/memory/hps_memory.h"
 #include "pal/device/pal_system.h"
 #include "pal/device/pal_timer.h"
-//=============================================================================================================================================
+/*============================================================================================================================================= */
 
 #include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
@@ -52,10 +52,10 @@ unsigned long m_h_main_handle = 0;
 #include "pal/net/pal_wireless.h"
 #include "hal/card/hal_smart.h"
 #include "app/terminal/terminal.h"
-//=================================================================================================================================
+/*================================================================================================================================= */
 
-//=================================================================================================================================
-//===============================================================================================================================
+/*================================================================================================================================= */
+/*=============================================================================================================================== */
 bool b_is_menu_second;
 
 static bool event_management_initialize(void) {
@@ -80,7 +80,7 @@ static bool event_management_initialize(void) {
 	printer_arabic_font_initialize();
 	if (g_device_model == DEVICE_MODEL_UNKNOWN) {
 		LOG_ERR(LOG_MOD_APP, "Terminal model is unsupported");
-		ui_show_dialog_text(DIALOG_SHOW_ANY_KEY, TXT(TERMINAL_MODEL_NOT_RECOGNIZED), UI_DIALOG_END); //ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(TERMINAL_MODEL_NOT_RECOGNIZED));
+		ui_show_dialog_text(DIALOG_SHOW_ANY_KEY, TXT(TERMINAL_MODEL_NOT_RECOGNIZED), UI_DIALOG_END); /*ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(TERMINAL_MODEL_NOT_RECOGNIZED)); */
 		return false;
 	}
 
@@ -190,9 +190,9 @@ static void event_management_start_runtime(void) {
 	timer_start(&g_ssl_disconnect_timer);
 
 	if (!terminal_is_provisioned()) {
-		//LOG_INFO(LOG_MOD_EVENT, "before");
+		/*LOG_INFO(LOG_MOD_EVENT, "before"); */
 		event_management_check_configuration(NULL, NULL);
-		//LOG_INFO(LOG_MOD_EVENT, "after");
+		/*LOG_INFO(LOG_MOD_EVENT, "after"); */
 	}
 }
 static bool update_connection_status(const uint8_t connection) {
@@ -280,24 +280,24 @@ void beh_reset_status_bar(void) {
 
 void beh_reset_idle(void) {
 	terminal_config_save_file();
-	//==================================================================================================================
+	/*================================================================================================================== */
 	keyboard_clear_buffer();
-	//==================================================================================================================
+	/*================================================================================================================== */
 	cust_customer_reset();
-	//==================================================================================================================
+	/*================================================================================================================== */
 	screen_clear();
-	//==================================================================================================================
+	/*================================================================================================================== */
 	ui_show_idle_screen();
 	if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
 		pal_net_modem_hangup();
 	}
 	beh_reset_status_bar();
 	magnetic_card_reader_reset();
-	//==================================================================================================================
+	/*================================================================================================================== */
 	timer_start(&g_menu_timer);
-	//==================================================================================================================
+	/*================================================================================================================== */
 	ui_advance_idle_frame();
-	//==================================================================================================================
+	/*================================================================================================================== */
 }
 
 void beh_uninitialize_device(void) {
@@ -313,10 +313,10 @@ void beh_initialize_classes() {
 int _n_alpha_sec = -1;
 int event_management_check_timers(char* output_string, char* input_string) {
 	i18n_t f;
-	(timer_is_timed_out(&g_menu_timer)) ? (beh_reset_idle()) : (NULL);
-	//=======================================================================================================================================
-	(g_terminal_sleep_status && timer_is_timed_out(&g_sleep_timer)) ? (beh_reset_idle()) : (NULL);
-	//=======================================================================================================================================
+	if ((timer_is_timed_out(&g_menu_timer))) (beh_reset_idle());
+	/*======================================================================================================================================= */
+	if ((g_terminal_sleep_status && timer_is_timed_out(&g_sleep_timer))) (beh_reset_idle());
+	/*======================================================================================================================================= */
 	switch (timer_is_timed_out(&g_backlight_timer)) {
 	case true:
 		switch (g_device_model) {
@@ -335,10 +335,10 @@ int event_management_check_timers(char* output_string, char* input_string) {
 	case false:
 		break;
 	}
-	//=======================================================================================================================================
+	/*======================================================================================================================================= */
 	switch (g_terminal_sleep_status && timer_is_timed_out(&g_sleep_timer)) {
 	case true:
-		//=========================================================================================================================================
+		/*========================================================================================================================================= */
 		magnetic_card_reader_close();
 		switch (g_device_model) {
 		case DEVICE_MODEL_S80_COLOR:case DEVICE_MODEL_S80_MONO:
@@ -351,29 +351,29 @@ int event_management_check_timers(char* output_string, char* input_string) {
 			ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 3, TXT(SLEEP_MODE_2), TXT(SAVING_POWER), TXT(PRESS_ANY_KEY_TO_WAKE));
 			break;
 		}
-		//============================================================================================================================================
+		/*============================================================================================================================================ */
 		if (pal_system_sleep(NULL) > 0) {
 			LOG_DBG(LOG_MOD_BATTERY, "System was in sleep mode and successfully waked up");
 		} else {
 			LOG_DBG(LOG_MOD_BATTERY, "System can't go to in sleep mode");
 		}
-		//============================================================================================================================================
+		/*============================================================================================================================================ */
 		magnetic_card_reader_open();
 		m_force_disconnect = true;
 		wl_disconnect();
 		timer_start(&g_sleep_timer);
 		timer_start(&g_backlight_timer);
-		//beh_ResetIdle();
+		/*beh_ResetIdle(); */
 		if (terminal_config_get_connection_type() == CONNECTION_TYPE_WIFI) {
 			pal_wifi_poll_saved_link();
 		}
 		beh_reset_idle();
-		//============================================================================================================================================
+		/*============================================================================================================================================ */
 		break;
 	case false:
 		break;
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	return 0;
 }
 
@@ -393,37 +393,38 @@ int event_management_check_pending_reversal(char* output_string, char* input_str
                 : (ticks >= (15 SECONDS) ? (30 SECONDS) : (unsigned short)(ticks * 2u));
             timer_set_time_out(&transactionReverseTimer, retry);
             timer_start(&transactionReverseTimer);
-			//uiShowDialog(DIALOG_SHOW_ANY_KEY, 1, terminalConfig.connectionType == CONNECTION_TYPE_HDLC ? "Error No Line Found" : "Error No Network Found");
+			/*uiShowDialog(DIALOG_SHOW_ANY_KEY, 1, terminalConfig.connectionType == CONNECTION_TYPE_HDLC ? "Error No Line Found" : "Error No Network Found"); */
 		}
 		beh_reset_idle();
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	return 0;
 }
-//int eventManagement_detectContactlessDevice(char* outputString, char* inputString) {
-//	int result = -1;
-//	if (thisDevice.hasContactlessReader && ((result = iso14443_openPiccReader()) == 0)) {
-//		unsigned char mode = 0;
-//		unsigned char* cardType = NULL;
-//		unsigned char* serialNumber = NULL;
-//		unsigned char* cardLogicalChannel = NULL;
-//		unsigned char* detailedError = NULL;
-//		if ((result = iso14443_detectPicc(mode, cardType, serialNumber, cardLogicalChannel, detailedError)) == 0) {
-//			//screen_setBackLight(SCREEN_BACK_LIGHT_TURN_ON_FOR_ALWAYS);
-//			customer_contactLessTransaction();
-//		}
-//		iso14443_closePiccReader();
-//	}
-//	//===========================================================================================================================================
-//	return (int)result;
-//}
+/*int eventManagement_detectContactlessDevice(char* outputString, char* inputString) { */
+/*	int result = -1; */
+/*	if (thisDevice.hasContactlessReader && ((result = iso14443_openPiccReader()) == 0)) { */
+/*		unsigned char mode = 0; */
+/*		unsigned char* cardType = NULL; */
+/*		unsigned char* serialNumber = NULL; */
+/*		unsigned char* cardLogicalChannel = NULL; */
+/*		unsigned char* detailedError = NULL; */
+/*		if ((result = iso14443_detectPicc(mode, cardType, serialNumber, cardLogicalChannel, detailedError)) == 0) { */
+/*			//screen_setBackLight(SCREEN_BACK_LIGHT_TURN_ON_FOR_ALWAYS); */
+/*			customer_contactLessTransaction(); */
+/*		} */
+/*		iso14443_closePiccReader(); */
+/*	} */
+/*	//=========================================================================================================================================== */
+/*	return (int)result; */
+/*} */
 
 int event_management_poll_magstripe(char* output_string, char* input_string) {
 	hps_cstr_define(customer_card_track2, 49);
 	if (magnetic_card_reader_try_read(customer_card_track2)) {
+		int send_reversal_status;
 		screen_set_back_light(SCREEN_BACK_LIGHT_TURN_ON_FOR_ALWAYS);
-		//--------------------------------------------------
-		int send_reversal_status = true;
+		/*-------------------------------------------------- */
+		send_reversal_status = true;
 		if (terminal_has_pending_transactions()) {
 			int i;
 			send_reversal_status = false;
@@ -436,7 +437,7 @@ int event_management_poll_magstripe(char* output_string, char* input_string) {
 				}
 			}
 		}
-		//--------------------------------------------------
+		/*-------------------------------------------------- */
 		if (send_reversal_status) {
 			menu_show_customer_menu_after_getting_card_track2(customer_card_track2);
 		}
@@ -444,7 +445,7 @@ int event_management_poll_magstripe(char* output_string, char* input_string) {
 			magnetic_card_reader_reset();
 			timer_start(&transactionReverseTimer);
 		}
-		//--------------------------------------------------
+		/*-------------------------------------------------- */
 		hps_zero_obj(customer_card_track2);
 		if (g_terminal_sleep_status == true) {
 			timer_start(&g_sleep_timer);
@@ -452,7 +453,7 @@ int event_management_poll_magstripe(char* output_string, char* input_string) {
 		timer_start(&g_backlight_timer);
 		beh_reset_idle();
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	return 0;
 }
 int event_management_poll_keyboard(char* output_string, char* input_string) {
@@ -466,11 +467,11 @@ int event_management_poll_keyboard(char* output_string, char* input_string) {
 		timer_start(&g_backlight_timer);
 		beh_reset_idle();
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
 	return 0;
 }
-//main function
-//2.314 version for p001 changes
+/*main function */
+/*2.314 version for p001 changes */
 int event_management_detect_time_to_getting_sharing(char* o, char* i) { (void)o; (void)i; return 0; }
 
 int event_management_detect_time_to_get_updating_config_from_management_center(char* output_string, char* input_string) {
@@ -624,19 +625,20 @@ int event_management_check_configuration(char* output_string, char* input_string
     const bool manual = input_string &&
         hps_cstr_compare(input_string, "{firstTimeStatus: true}") == 0;
     (void)output_string;
-	//hps_datetime_t currentDateTime = { 0 };
-	//terminal_getDateTime(&currentDateTime);
-	////--------------------------------------------------------------------------------------------------------------------
-	//terminalConfig_configurationServer_ifItIsNeedItShouldBeSetDateTime();
-	//--------------------------------------------------------------------------------------------------------------------
+	/*hps_datetime_t currentDateTime = { 0 }; */
+	/*terminal_getDateTime(&currentDateTime); */
+	/*//-------------------------------------------------------------------------------------------------------------------- */
+	/*terminalConfig_configurationServer_ifItIsNeedItShouldBeSetDateTime(); */
+	/*-------------------------------------------------------------------------------------------------------------------- */
 	switch (terminal_is_provisioned()) {
 	case false: {
 		static bool s_auto_config_tried = false;
 		if (manual || !s_auto_config_tried) {
 			if (!event_management_has_saved_network()) {
+				bool setup_ok;
 				s_auto_config_tried = true;
 				LOG_INFO(LOG_MOD_APP, "Terminal is unprovisioned; starting network setup");
-				bool setup_ok = event_management_run_first_boot_connection_wizard();
+				setup_ok = event_management_run_first_boot_connection_wizard();
                 if (!setup_ok && wl_last_init_error() != 0 &&
                     ui_show_dialog(DIALOG_CANCEL_OK, 2, TXT(CHOOSE_NETWORK_AGAIN),
                                    TXT(ENTER_TO_SELECT))) {
@@ -645,7 +647,7 @@ int event_management_check_configuration(char* output_string, char* input_string
                 if (!setup_ok) break;
 			} else {
 				if (terminal_config_get_connection_type() == CONNECTION_TYPE_WIFI && pal_wifi_poll_saved_link() != SUCCESSFULL) {
-					//LOG_INFO(LOG_MOD_APP, "break");
+					/*LOG_INFO(LOG_MOD_APP, "break"); */
 					break;
 				}
 				s_auto_config_tried = true;
@@ -666,19 +668,21 @@ int event_management_check_configuration(char* output_string, char* input_string
 		break;
 	}
 	case true: {
-		//--------------------------------------------------------------------------------------------------------------------
+        bool first_time_status;
+		/*-------------------------------------------------------------------------------------------------------------------- */
 		/* Neither a zero timestamp nor a date change triggers onboarding. */
         if (!manual && !TERMINAL_PERIODIC_CONFIG_ENABLED) return -1;
-        bool first_time_status = terminal_config_configuration_server_is_the_first_time();
-		//LOG_INFO(LOG_MOD_APP, "first_time_status: %s", hps_bool_to_cstr(first_time_status));
+        first_time_status = terminal_config_configuration_server_is_the_first_time();
+		/*LOG_INFO(LOG_MOD_APP, "first_time_status: %s", hps_bool_to_cstr(first_time_status)); */
 		if (manual) {
             first_time_status = true;
 			LOG_INFO(LOG_MOD_APP, "first_time_status: %s", hps_bool_to_cstr(first_time_status));
 		}
-		//--------------------------------------------------------------------------------------------------------------------
+		/*-------------------------------------------------------------------------------------------------------------------- */
+		{
 		hps_datetime_t current_date_time = { 0 };
 		terminal_get_date_time(&current_date_time);
-		//terminalConfig_configurationServer_ifItIsNeedItShouldBeSetDateTime();
+		/*terminalConfig_configurationServer_ifItIsNeedItShouldBeSetDateTime(); */
 		if ((result = terminal_config_configuration_server_is_it_time_to_connect(&current_date_time, first_time_status)) == true) {
 			int ret;
             if (!manual && !terminal_management_auto_ready())
@@ -687,17 +691,17 @@ int event_management_check_configuration(char* output_string, char* input_string
 			LOG_INFO(LOG_MOD_EVENT, "Configuration result=%d source=%s", ret, manual ? "menu" : "schedule");
 			terminal_config_save_file();
 			terminal_save_management();
-			//--------------------------------------------------------------------------------------------------------------------
-			//terminal_saveManagement();
-			//--------------------------------------------------------------------------------------------------------------------
+			/*-------------------------------------------------------------------------------------------------------------------- */
+			/*terminal_saveManagement(); */
+			/*-------------------------------------------------------------------------------------------------------------------- */
 			if (ret && terminal_config_get_sub_length_business_id() > 0) {
 
 				ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false);
 				LOG_DBG(LOG_MOD_EVENT, "Scheduled secondary configuration result=%d", ret);
 
-				terminal_config_save_file();//V2.3.61
+				terminal_config_save_file();/*V2.3.61 */
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (ret) {
 				terminal_config_configuration_server_set_next_date_time_to_schedule();
 				terminal_config_configuration_server_set_need_to_connect_today(false);
@@ -705,18 +709,19 @@ int event_management_check_configuration(char* output_string, char* input_string
 					TXT(NEXT_TMS_CONNECTION_TOMORROW),
 					TXT(TMS_HAS_BEEN_SET));
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			terminal_config_save_file();
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (ret) {
                 pal_system_reboot();
             } else {
                 if (!manual) beh_reset_idle();
                 return -1;
             }
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 		}
 		break;
+		}
 	}
 	}
 
@@ -736,204 +741,204 @@ int event_management_check_application_download(char* output_string, char* input
 	
 }
 
-//void key_pressed_detect_key(char character) {
-//	switch (character) {
-//		//========================================================================================================
-//	case KBD_SOFT_F1:break;
-//		//========================================================================================================
-//	case KBD_SOFT_F2:break;
-//		//========================================================================================================
-//	case KBD_SOFT_F3:break;
-//		//========================================================================================================
-//	case KBD_SOFT_F4:break;
-//		//========================================================================================================
-//	case KBD_ALPHA: {
-//		hps_datetime_t dateTime = { 0 };
-//		terminal_get_date_time(&dateTime);
-//		_n_alpha_sec = date_time_get_second(&dateTime);
-//	} break;
-//	//========================================================================================================
-//	case KBD_MENU:
-//	case KBD_FUNC: {
-//		menu_main_menu();
-//		magnetic_card_reader_try_read(NULL);
-//	} break;
-//	//========================================================================================================
-//	case KBD_CANCEL: {
-//		ui_show_about();
-//	} break;
-//	//========================================================================================================
-//	case KBD_CLEAR:{
-//		if (terminal_has_business_id() == false) {
-//			ui_show_terminal_has_no_config();
-//		}
-//		else {
-//		}
-//	}break;
-//	//========================================================================================================
-//	case KBD_UP:{
-//		switch (screen_is_color()) {
-//		case true:{
-//			if (menu_check_terminal_password(TXT(SHOW_TRANSACTIONS))) {
-//				report_trans_scroll();
-//			}
-//		}break;
-//		case false:
-//			break;
-//		}
-//	}break;
-//	case KBD_DOWN:{
-//		switch (screen_is_color()) {
-//		case true:
-//		{
-//			if (menu_check_terminal_password(TXT(LAST_TRANSACTION_2))) {
-//				 terminal_show_transaction_last();
-//			}
-//		}
-//		break;
-//		case false:
-//			break;
-//		}
-//	}
-//	//========================================================================================================
-//	case KBD_ENTER:
-//	{
-//		if (g_device_model == DEVICE_MODEL_D210_COLOR && terminal_config_get_connection_type() == CONNECTION_TYPE_WIFI) {
-//			wifi_is_established_network();
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//#ifdef _DEBUG_ME
-//	//case KBD_KEY8:
-//	//{
-//	//	printer_PrintBarCode("1234567890120500000000", 'L');
-//	//}
-//	//break;
-//#endif
-//	//========================================================================================================
-//	case KBD_KEY0:
-//	{
-//		if (terminal_is_provisioned()) {
-//			if (!net_preconnect(true)) {
-//				if (terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS) {
-//					show_message_box(TXT(COULD_NOT_CONNECT), NULL, MB_WARRNING, TOP, NULL);
-//					timer_start(&g_menu_timer);
-//					while (!(keyboard_get_key())) {
-//						if (timer_is_timed_out(&g_menu_timer)) {
-//							net_post_disconnect();
-//						}
-//						timer_create_delay(100);
-//						continue;
-//					}
-//					net_post_disconnect();
-//				}
-//				else if (terminal_config_get_connection_type() != CONNECTION_TYPE_WIFI) {
-//					ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC ? TXT(NO_TELEPHONE_LINE) : TXT(NETWORK_UNAVAILABLE));
-//				}
-//				net_post_disconnect();
-//			}
-//			else {
-//				menu_customer_quick_purchase_normal();
-//			}
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY1:
-//	{
-//		if (menu_check_manager_dynamic_password(TXT(PRINT_NETWORK_SETTINGS))) {
-//			merchant_print_cnn_settings();
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY2:
-//	{
-//		if (menu_check_terminal_password(TXT(CONNECTION_TYPE_2))) {
-//			switch (g_device_model) {
-//			case DEVICE_MODEL_D210_COLOR:
-//			case DEVICE_MODEL_S910_COLOR:
-//			case DEVICE_MODEL_S80_COLOR:
-//			case DEVICE_MODEL_S90_COLOR:
-//			case DEVICE_MODEL_S58_COLOR:
-//			case DEVICE_MODEL_S80_MONO:
-//			case DEVICE_MODEL_S90_MONO:
-//			case DEVICE_MODEL_S910_MONO:
-//			case DEVICE_MODEL_S58_MONO:
-//			case DEVICE_MODEL_S80_COLOR_GPRS:
-//			case DEVICE_MODEL_S80_MONO_GPRS:
-//				screen_clear();
-//				menu2_manager_connection_type_short_key();
-//				break;
-//			}
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY3:
-//	{
-//		//if (menu_CheckManagerDynamicPassword()) {
-//		//	terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITHOUT_CHANGING_BUSINESS_ID , true);
-//		//	if (terminalConfig.menuStatus[8] == 1) {
-//		//		terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_SHARING , false);
-//		//		terminalConfig.menuStatus[8] = 0;
-//		//	}
-//		//	//added by v.j
-//		//	terminalConfig_saveFile();
-//		//}
-//
-//		if (g_terminal_menu_status[7] == MENU_STATUS_SPECIAL_SERVICES_ACTIVE) {
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY4:
-//	{
-//		if (menu_check_terminal_password(TXT(REPORTS_2))) {
-//			menu_transaction_show_reports_menu(NULL, 0u);
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY5:
-//	{
-//		if (menu_check_terminal_password(TXT(MERCHANT_REPORTTOTALLY_CURRENTDATE))) {
-//			terminal_show_transaction_totally_current_date();
-//			//terminal_showTransactionTotally();
-//		}
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY6:
-//	{
-//		if (menu_check_manager_static_password()) {
-//            menu_terminal_config_change_business_id(NULL, 0u);
-//        }
-//
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY7:
-//	{
-//#ifndef RELEASE
-//#endif
-//	}
-//	break;
-//	//========================================================================================================
-//	case KBD_KEY8:{
-//#ifndef RELEASE
-//		pal_system_reboot();
-//#endif
-//	} break;
-//	//========================================================================================================
-//	case KBD_KEY9:
-//	{
-//	}
-//	break;
-//	//========================================================================================================	
-//	}
-//}
+/*void key_pressed_detect_key(char character) { */
+/*	switch (character) { */
+/*		//======================================================================================================== */
+/*	case KBD_SOFT_F1:break; */
+/*		//======================================================================================================== */
+/*	case KBD_SOFT_F2:break; */
+/*		//======================================================================================================== */
+/*	case KBD_SOFT_F3:break; */
+/*		//======================================================================================================== */
+/*	case KBD_SOFT_F4:break; */
+/*		//======================================================================================================== */
+/*	case KBD_ALPHA: { */
+/*		hps_datetime_t dateTime = { 0 }; */
+/*		terminal_get_date_time(&dateTime); */
+/*		_n_alpha_sec = date_time_get_second(&dateTime); */
+/*	} break; */
+/*	//======================================================================================================== */
+/*	case KBD_MENU: */
+/*	case KBD_FUNC: { */
+/*		menu_main_menu(); */
+/*		magnetic_card_reader_try_read(NULL); */
+/*	} break; */
+/*	//======================================================================================================== */
+/*	case KBD_CANCEL: { */
+/*		ui_show_about(); */
+/*	} break; */
+/*	//======================================================================================================== */
+/*	case KBD_CLEAR:{ */
+/*		if (terminal_has_business_id() == false) { */
+/*			ui_show_terminal_has_no_config(); */
+/*		} */
+/*		else { */
+/*		} */
+/*	}break; */
+/*	//======================================================================================================== */
+/*	case KBD_UP:{ */
+/*		switch (screen_is_color()) { */
+/*		case true:{ */
+/*			if (menu_check_terminal_password(TXT(SHOW_TRANSACTIONS))) { */
+/*				report_trans_scroll(); */
+/*			} */
+/*		}break; */
+/*		case false: */
+/*			break; */
+/*		} */
+/*	}break; */
+/*	case KBD_DOWN:{ */
+/*		switch (screen_is_color()) { */
+/*		case true: */
+/*		{ */
+/*			if (menu_check_terminal_password(TXT(LAST_TRANSACTION_2))) { */
+/*				 terminal_show_transaction_last(); */
+/*			} */
+/*		} */
+/*		break; */
+/*		case false: */
+/*			break; */
+/*		} */
+/*	} */
+/*	//======================================================================================================== */
+/*	case KBD_ENTER: */
+/*	{ */
+/*		if (g_device_model == DEVICE_MODEL_D210_COLOR && terminal_config_get_connection_type() == CONNECTION_TYPE_WIFI) { */
+/*			wifi_is_established_network(); */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*#ifdef _DEBUG_ME */
+/*	//case KBD_KEY8: */
+/*	//{ */
+/*	//	printer_PrintBarCode("1234567890120500000000", 'L'); */
+/*	//} */
+/*	//break; */
+/*#endif */
+/*	//======================================================================================================== */
+/*	case KBD_KEY0: */
+/*	{ */
+/*		if (terminal_is_provisioned()) { */
+/*			if (!net_preconnect(true)) { */
+/*				if (terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS) { */
+/*					show_message_box(TXT(COULD_NOT_CONNECT), NULL, MB_WARRNING, TOP, NULL); */
+/*					timer_start(&g_menu_timer); */
+/*					while (!(keyboard_get_key())) { */
+/*						if (timer_is_timed_out(&g_menu_timer)) { */
+/*							net_post_disconnect(); */
+/*						} */
+/*						timer_create_delay(100); */
+/*						continue; */
+/*					} */
+/*					net_post_disconnect(); */
+/*				} */
+/*				else if (terminal_config_get_connection_type() != CONNECTION_TYPE_WIFI) { */
+/*					ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC ? TXT(NO_TELEPHONE_LINE) : TXT(NETWORK_UNAVAILABLE)); */
+/*				} */
+/*				net_post_disconnect(); */
+/*			} */
+/*			else { */
+/*				menu_customer_quick_purchase_normal(); */
+/*			} */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY1: */
+/*	{ */
+/*		if (menu_check_manager_dynamic_password(TXT(PRINT_NETWORK_SETTINGS))) { */
+/*			merchant_print_cnn_settings(); */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY2: */
+/*	{ */
+/*		if (menu_check_terminal_password(TXT(CONNECTION_TYPE_2))) { */
+/*			switch (g_device_model) { */
+/*			case DEVICE_MODEL_D210_COLOR: */
+/*			case DEVICE_MODEL_S910_COLOR: */
+/*			case DEVICE_MODEL_S80_COLOR: */
+/*			case DEVICE_MODEL_S90_COLOR: */
+/*			case DEVICE_MODEL_S58_COLOR: */
+/*			case DEVICE_MODEL_S80_MONO: */
+/*			case DEVICE_MODEL_S90_MONO: */
+/*			case DEVICE_MODEL_S910_MONO: */
+/*			case DEVICE_MODEL_S58_MONO: */
+/*			case DEVICE_MODEL_S80_COLOR_GPRS: */
+/*			case DEVICE_MODEL_S80_MONO_GPRS: */
+/*				screen_clear(); */
+/*				menu2_manager_connection_type_short_key(); */
+/*				break; */
+/*			} */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY3: */
+/*	{ */
+/*		//if (menu_CheckManagerDynamicPassword()) { */
+/*		//	terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITHOUT_CHANGING_BUSINESS_ID , true); */
+/*		//	if (terminalConfig.menuStatus[8] == 1) { */
+/*		//		terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_SHARING , false); */
+/*		//		terminalConfig.menuStatus[8] = 0; */
+/*		//	} */
+/*		//	//added by v.j */
+/*		//	terminalConfig_saveFile(); */
+/*		//} */
+/* */
+/*		if (g_terminal_menu_status[7] == MENU_STATUS_SPECIAL_SERVICES_ACTIVE) { */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY4: */
+/*	{ */
+/*		if (menu_check_terminal_password(TXT(REPORTS_2))) { */
+/*			menu_transaction_show_reports_menu(NULL, 0u); */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY5: */
+/*	{ */
+/*		if (menu_check_terminal_password(TXT(MERCHANT_REPORTTOTALLY_CURRENTDATE))) { */
+/*			terminal_show_transaction_totally_current_date(); */
+/*			//terminal_showTransactionTotally(); */
+/*		} */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY6: */
+/*	{ */
+/*		if (menu_check_manager_static_password()) { */
+/*            menu_terminal_config_change_business_id(NULL, 0u); */
+/*        } */
+/* */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY7: */
+/*	{ */
+/*#ifndef RELEASE */
+/*#endif */
+/*	} */
+/*	break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY8:{ */
+/*#ifndef RELEASE */
+/*		pal_system_reboot(); */
+/*#endif */
+/*	} break; */
+/*	//======================================================================================================== */
+/*	case KBD_KEY9: */
+/*	{ */
+/*	} */
+/*	break; */
+/*	//========================================================================================================	 */
+/*	} */
+/*} */
 
 
 static void action_for_key_soft_f1(void)

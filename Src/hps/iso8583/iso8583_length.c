@@ -74,7 +74,7 @@ iso8583_length_encoding_t iso8583_length_get_encoding(const iso8583_length_t *co
 
 iso8583_length_t *(iso8583_length_default)(iso8583_length_t *self)
 {
-    static const iso8583_length_t empty = { 0 };
+    static const iso8583_length_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -130,7 +130,7 @@ bool (iso8583_length_equals)(const iso8583_length_t *a, const iso8583_length_t *
 
 bool (iso8583_length_is_default)(const iso8583_length_t *self)
 {
-    static const iso8583_length_t empty = { 0 };
+    static const iso8583_length_t empty;
     return iso8583_length_equals(self, &empty);
 }
 

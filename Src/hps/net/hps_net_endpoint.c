@@ -110,7 +110,7 @@ uint32_t hps_net_endpoint_get_flags(const hps_net_endpoint_t *const self)
 
 hps_net_endpoint_t *(hps_net_endpoint_default)(hps_net_endpoint_t *self)
 {
-    static const hps_net_endpoint_t empty = { 0 };
+    static const hps_net_endpoint_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -161,7 +161,7 @@ bool (hps_net_endpoint_equals)(const hps_net_endpoint_t *a, const hps_net_endpoi
 
 bool (hps_net_endpoint_is_default)(const hps_net_endpoint_t *self)
 {
-    static const hps_net_endpoint_t empty = { 0 };
+    static const hps_net_endpoint_t empty;
     return hps_net_endpoint_equals(self, &empty);
 }
 

@@ -38,7 +38,7 @@ void terminal_options_set_display(terminal_options_t *const self, terminal_displ
 
 terminal_display_options_t terminal_options_get_display(const terminal_options_t *const self)
 {
-    static const terminal_display_options_t empty = { 0 };
+    static const terminal_display_options_t empty;
     return self ? self->display : empty;
 }
 
@@ -49,7 +49,7 @@ void terminal_options_set_receipts(terminal_options_t *const self, terminal_rece
 
 terminal_receipts_options_t terminal_options_get_receipts(const terminal_options_t *const self)
 {
-    static const terminal_receipts_options_t empty = { 0 };
+    static const terminal_receipts_options_t empty;
     return self ? self->receipts : empty;
 }
 
@@ -60,13 +60,13 @@ void terminal_options_set_sales(terminal_options_t *const self, terminal_sales_o
 
 terminal_sales_options_t terminal_options_get_sales(const terminal_options_t *const self)
 {
-    static const terminal_sales_options_t empty = { 0 };
+    static const terminal_sales_options_t empty;
     return self ? self->sales : empty;
 }
 
 terminal_options_t *(terminal_options_default)(terminal_options_t *self)
 {
-    static const terminal_options_t empty = { 0 };
+    static const terminal_options_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -118,7 +118,7 @@ bool (terminal_options_equals)(const terminal_options_t *a, const terminal_optio
 
 bool (terminal_options_is_default)(const terminal_options_t *self)
 {
-    static const terminal_options_t empty = { 0 };
+    static const terminal_options_t empty;
     return terminal_options_equals(self, &empty);
 }
 

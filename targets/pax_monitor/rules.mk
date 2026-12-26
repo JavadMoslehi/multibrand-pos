@@ -1,7 +1,19 @@
+SDK89 = $(LOCOBJ)\sdk89
+SDK_PREP = "$(SYSTEMROOT)\System32\cscript.exe" //nologo "$(DEVICE_DIR)\prepare_cppinit.js"
+$(DEVICE_OBJ): $(SDK89)\posapi.h $(SDK89)\posapi_s80.h "$(DEVICE_DIR)\limits-tail\limits.h"
+$(SDK89)\posapi.h: "$(SDKDIRECTORY)\include\posapi.h" "$(DEVICE_DIR)\prepare_cppinit.js" $(LOCOBJ)\directories.stamp
+	@if not exist "$(SDK89)" mkdir "$(SDK89)"
+	$(SDK_PREP) "$(SDKDIRECTORY)\include\posapi.h" "$@" header
+$(SDK89)\posapi_s80.h: "$(SDKDIRECTORY)\include\posapi_s80.h" "$(DEVICE_DIR)\prepare_cppinit.js" $(LOCOBJ)\directories.stamp
+	@if not exist "$(SDK89)" mkdir "$(SDK89)"
+	$(SDK_PREP) "$(SDKDIRECTORY)\include\posapi_s80.h" "$@" header
+
 $(LOCOBJ)\init.o: "$(POSLIBDIR)\init_s80.s"
 	$(ASM) "$(POSLIBDIR)\init_s80.s" -o "$(LOCOBJ)\init.o"
-$(LOCOBJ)\CppInit.o: "$(GCCDIR)\lib\CppInit.c"
-	$(GCC_PAL) "$(GCCDIR)\lib\CppInit.c" -o "$(LOCOBJ)\CppInit.o"
+$(LOCOBJ)\CppInit.c: "$(GCCDIR)\lib\CppInit.c" ".\targets\pax_monitor\prepare_cppinit.js"
+	"$(SYSTEMROOT)\System32\cscript.exe" //nologo ".\targets\pax_monitor\prepare_cppinit.js" "$(GCCDIR)\lib\CppInit.c" "$(LOCOBJ)\CppInit.c"
+$(LOCOBJ)\CppInit.o: "$(LOCOBJ)\CppInit.c"
+	$(GCC_PAL) -iquote "$(GCCDIR)\lib" "$(LOCOBJ)\CppInit.c" -o "$(LOCOBJ)\CppInit.o"
 $(LOCOBJ)\Src\__head.o: ".\Src\pal\monitor\__head.c"
 	$(GCC_PAL) ".\Src\pal\monitor\__head.c" -o "$(LOCOBJ)\Src\__head.o"
 $(LOCOBJ)\Src\pal\ui\pal_bitmap.o: ".\Src\pal\ui\pal_bitmap.c"

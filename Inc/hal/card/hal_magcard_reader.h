@@ -10,4 +10,4 @@ int magnetic_card_reader_read(char* outputTrack2);
 int magnetic_card_reader_try_read(char* outputTrack2);
 void magnetic_card_reader_reset();
 
-#endif // _MAGNETICCARDREADER_H_
+#endif /* _MAGNETICCARDREADER_H_ */

@@ -45,8 +45,8 @@
 #include "pal/device/pal_system.h"
 #include "pal/device/pal_keyboard.h"
 #include "hps/memory/hps_mempool.h"
-//=============================================================================================================
-//#include "../Inc/cnv_chr.h"
+/*============================================================================================================= */
+/*#include "../Inc/cnv_chr.h" */
 #include "pal/ui/pal_font.h"
 #include "app/i18n/language.h"
 
@@ -76,7 +76,7 @@ bool repscroll_HeaderMustPrint = false ;
 void reciept_paper_print_signal_strength() {
 	wl_status_t mobile_status;
 	char bars[2];
-	//int wifiSignal;
+	/*int wifiSignal; */
 	hps_cstr_field(Result, 63);
 	hps_cstr_copy(Result, sizeof(Result), TXT(SIGNAL_STRENGTH));
 	switch (terminal_config_get_connection_type())	{
@@ -89,27 +89,27 @@ void reciept_paper_print_signal_strength() {
         printer_print_line(Result, 'C');
         break;
 
-	//case CONNECTION_TYPE_WIFI:
-	//	wifiSignal=WifiCheck(NULL);
-	//	switch (wifiSignal)
-	//	{
-	//	case 1:
-	//		strcat(Result, "1");
-	//		printer_PrintLine(Result, 'C');
-	//		break;
-	//	case 2:
-	//		strcat(Result, "2");
-	//		printer_PrintLine(Result, 'C');
-	//		break;
-	//	case 3:
-	//		strcat(Result, "3");
-	//		printer_PrintLine(Result, 'C');
-	//		break;
-	//	default:
-	//		break;
-	//	}
+	/*case CONNECTION_TYPE_WIFI: */
+	/*	wifiSignal=WifiCheck(NULL); */
+	/*	switch (wifiSignal) */
+	/*	{ */
+	/*	case 1: */
+	/*		strcat(Result, "1"); */
+	/*		printer_PrintLine(Result, 'C'); */
+	/*		break; */
+	/*	case 2: */
+	/*		strcat(Result, "2"); */
+	/*		printer_PrintLine(Result, 'C'); */
+	/*		break; */
+	/*	case 3: */
+	/*		strcat(Result, "3"); */
+	/*		printer_PrintLine(Result, 'C'); */
+	/*		break; */
+	/*	default: */
+	/*		break; */
+	/*	} */
 
-	//	break;
+	/*	break; */
 	default:
 		break;
 	}
@@ -171,7 +171,7 @@ void reciept_paper_print_connection_type(void) {
 		break;
 	case CONNECTION_TYPE_LAN:
 		hps_cstr_append(conection_type, sizeof(conection_type), TXT(ETHERNET));
-		//strcat(conectionType, "Connection Type LAN");
+		/*strcat(conectionType, "Connection Type LAN"); */
 		printer_print_line(conection_type, 'C');
 		break;
 	case CONNECTION_TYPE_WIFI:
@@ -185,28 +185,28 @@ void reciept_paper_print_connection_type(void) {
 void reciept_paper_print_pin_requirement(transaction_t*current_transaction) {
 	hps_vec_storage(buffer, uint8_t, 128) = { 0 };
 	if (transaction_is_kahroba(current_transaction)) {
-		hps_cstr_copy_unbounded(buffer, TXT(TRANSACTION));
-		hps_cstr_append_unbounded(buffer, " ");
-		hps_cstr_append_unbounded(buffer, TXT(CONTACTLESS));
-		hps_cstr_append_unbounded(buffer, " ");
+		hps_cstr_copy_unbounded((char *)buffer, TXT(TRANSACTION));
+		hps_cstr_append_unbounded((char *)buffer, " ");
+		hps_cstr_append_unbounded((char *)buffer, TXT(CONTACTLESS));
+		hps_cstr_append_unbounded((char *)buffer, " ");
 		if (transaction_kahroba_get_pin_requirement(current_transaction)) {
-		hps_cstr_append_unbounded(buffer, TXT(WITH_PIN));
+		hps_cstr_append_unbounded((char *)buffer, TXT(WITH_PIN));
 		}
 		else {
-			hps_cstr_append_unbounded(buffer, TXT(WITHOUT_PIN));
+			hps_cstr_append_unbounded((char *)buffer, TXT(WITHOUT_PIN));
 		}
 	}
 	else {
-		hps_cstr_copy_unbounded(buffer, TXT(TRANSACTION));
-		hps_cstr_append_unbounded(buffer, " ");
-		hps_cstr_append_unbounded(buffer, TXT(MAGNETIC));
-		hps_cstr_append_unbounded(buffer, " ");
-			hps_cstr_append_unbounded(buffer, TXT(WITH_PIN));
+		hps_cstr_copy_unbounded((char *)buffer, TXT(TRANSACTION));
+		hps_cstr_append_unbounded((char *)buffer, " ");
+		hps_cstr_append_unbounded((char *)buffer, TXT(MAGNETIC));
+		hps_cstr_append_unbounded((char *)buffer, " ");
+			hps_cstr_append_unbounded((char *)buffer, TXT(WITH_PIN));
 	}
 
 
 	
-	printer_print_line(buffer, 'C');
+	printer_print_line((const char *)buffer, 'C');
 }
 
 void reciept_paper_print_picc_status(int PiccStatus) {
@@ -289,7 +289,7 @@ bool printform_print_force(bool b_ui, bool b_feed) {
 }
 void reciept_paper_print_rrn_and_trace_number(const transaction_t* pti) {
 	hps_cstr_define(buffer, 99);
-	//int err = pti->CommunicationError;
+	/*int err = pti->CommunicationError; */
 	int err = 0;
 
 	if (hps_cstr_length(pti->reference.rrn) > 0) {
@@ -335,9 +335,9 @@ void printform_print_current_date_time() {
 	int len3;
 
 
-	//char buffTime[32];
-	//char buffDate[128];
-	//char tmp[3] = { 0 };
+	/*char buffTime[32]; */
+	/*char buffDate[128]; */
+	/*char tmp[3] = { 0 }; */
 
 
 
@@ -351,10 +351,10 @@ void printform_print_current_date_time() {
 
 	terminal_get_date_time(&gregorianDateTime);
 	date_time_convert_date_from_gregorian_to_persian(&persianDateTime, &gregorianDateTime);
-	//sprintf(buffDate, "%2.2d/%2.2d/%4.4d", persianDateTime.Day, persianDateTime.Month, persianDateTime.Year);
-	//sprintf(buffTime, "%2.2d:%2.2d", gregorianDateTime.Hour, gregorianDateTime.Minute);
+	/*sprintf(buffDate, "%2.2d/%2.2d/%4.4d", persianDateTime.Day, persianDateTime.Month, persianDateTime.Year); */
+	/*sprintf(buffTime, "%2.2d:%2.2d", gregorianDateTime.Hour, gregorianDateTime.Minute); */
 
-	//sprintf(szTime, "%2.2d:%2.2d", gregorianDateTime.hour, gregorianDateTime.minute);
+	/*sprintf(szTime, "%2.2d:%2.2d", gregorianDateTime.hour, gregorianDateTime.minute); */
 	hps_cstr_format(time_text, sizeof(time_text), "%2.2d:%2.2d:%2.2d", gregorianDateTime.hour, gregorianDateTime.minute, gregorianDateTime.second);
 	hps_cstr_format(date_text, sizeof(date_text), "%2.2d/%2.2d/%4.4d", persianDateTime.day, persianDateTime.month, persianDateTime.year);
 	len =  printer_arabic_get_string_width_based_on_current_printer_font((unsigned char *)date_text);
@@ -514,6 +514,7 @@ static void receipt_merchant_text(char *out, size_t capacity, const char *raw)
 
 void printform_print_header(const char* terminal_id_text) {
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintHeader()");
+	{
 	hps_cstr_define(buffer, 255);
 	hps_cstr_define(tmp1, 99);
 	hps_cstr_define(tmp2, 99);
@@ -525,13 +526,13 @@ void printform_print_header(const char* terminal_id_text) {
 	switch ((terminal_config_get_sub_length_business_id() > 0)) {
 	case true:
 	{
-		//if (strcmp(terminalConfig.terminal1Id, szTerminalID)
-		//	&&
-		//	strcmp(terminalConfig.voucherId, szTerminalID)) {
-		//	strcpy(buffer, terminalConfig.merchant1Name);
-		//	/* already CP1256 */
-		//	printer_PrintLine(buffer, 'C');
-		//}
+		/*if (strcmp(terminalConfig.terminal1Id, szTerminalID) */
+		/*	&& */
+		/*	strcmp(terminalConfig.voucherId, szTerminalID)) { */
+		/*	strcpy(buffer, terminalConfig.merchant1Name); */
+		/*	/ * already CP1256 * / */
+		/*	printer_PrintLine(buffer, 'C'); */
+		/*} */
 
 
 		receipt_merchant_text(tmp2, sizeof(tmp2), terminal_config_get_merchant_name(terminal_id_text));
@@ -544,11 +545,11 @@ void printform_print_header(const char* terminal_id_text) {
 			}
 			else {
 				hps_cstr_format(buffer, sizeof(buffer), "%s", tmp2);
-				//sprintf(buffer, "%s-%s", tmp2  + (30 - strlen(tmp1) - strlen("-")), tmp1);
+				/*sprintf(buffer, "%s-%s", tmp2  + (30 - strlen(tmp1) - strlen("-")), tmp1); */
 			}
 		}
 		else {
-			//sprintf(buffer, "%s", tmp2);
+			/*sprintf(buffer, "%s", tmp2); */
 
 			hps_cstr_define(temporary, 99);
 			
@@ -564,12 +565,12 @@ void printform_print_header(const char* terminal_id_text) {
 			}
 			else {
 				hps_cstr_format(buffer, sizeof(buffer), "%s", tmp2);
-				//sprintf(buffer, "%s-%s", tmp2  + (30 - strlen(tmp1) - strlen("-")), tmp1);
+				/*sprintf(buffer, "%s-%s", tmp2  + (30 - strlen(tmp1) - strlen("-")), tmp1); */
 			}
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		printer_print_line(buffer, 'C');
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (*terminal_config_get_merchant_phone_number(terminal_id_text)) {
 			if ((hps_cstr_length(tmp2) + hps_cstr_length(tmp1)) >= 30) {
 				hps_cstr_copy(buffer, sizeof(buffer), terminal_config_get_merchant_phone_number(terminal_id_text));
@@ -582,11 +583,11 @@ void printform_print_header(const char* terminal_id_text) {
 
 			szFieldUtf8 = TXT(POSTAL_CODE);
 		}
-		//else if (*terminalConfig_getMerchantAdderss(szTerminalID)) {
-		//	strcpy(buffer, terminalConfig_getMerchantAdderss(szTerminalID));
-		//	/* already CP1256 */
-		//	szFieldUtf8 = "Address";
-		//}
+		/*else if (*terminalConfig_getMerchantAdderss(szTerminalID)) { */
+		/*	strcpy(buffer, terminalConfig_getMerchantAdderss(szTerminalID)); */
+		/*	/ * already CP1256 * / */
+		/*	szFieldUtf8 = "Address"; */
+		/*} */
 		if (szFieldUtf8 != NULL) {
 		printform_print_field(szFieldUtf8, buffer);
 	}
@@ -619,13 +620,13 @@ void printform_print_header(const char* terminal_id_text) {
 			hps_cstr_format(buffer, sizeof(buffer), "%s", tmp2);
 		}
 
-		//strcpy(tmp1, terminalConfig.merchant1TelePhoneNumber);
-		//strTrimSpace(tmp1);
-		//font_convert_legacy_text(tmp1, -1, false);
+		/*strcpy(tmp1, terminalConfig.merchant1TelePhoneNumber); */
+		/*strTrimSpace(tmp1); */
+		/*font_convert_legacy_text(tmp1, -1, false); */
 
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		printer_print_line(buffer, 'C');
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (*terminal_config_get_merchant_phone_number(terminal_id_text)) {
 			if ((hps_cstr_length(tmp2) + hps_cstr_length(tmp1)) >= 30) {
 				hps_cstr_copy(buffer, sizeof(buffer), terminal_config_get_merchant_phone_number(terminal_id_text));
@@ -648,6 +649,7 @@ void printform_print_header(const char* terminal_id_text) {
 	}
 	}
 	break;
+	}
 	}
 }
 
@@ -676,8 +678,8 @@ void reciept_paper_print_terminal_id(transaction_t* pti) {
 	if (terminal_config_get_shift_printing_status() == true) {
 		hps_cstr_define(buffer, 63);
 		if (!n_shift) {
-			//if (0 == terminalConfig_getMerchantCurrentShift(szTermId)->shiftNumber)
-			//	merchant_LoadCurrentShift(szTermId);
+			/*if (0 == terminalConfig_getMerchantCurrentShift(szTermId)->shiftNumber) */
+			/*	merchant_LoadCurrentShift(szTermId); */
 			n_shift = terminal_config_get_merchant_current_shift(sz_term_id)->shift_number;
 		}
 		if (terminal_config_get_shift_status() == true) {
@@ -691,16 +693,18 @@ void reciept_paper_print_terminal_id(transaction_t* pti) {
 void reciept_paper_print_terminal_id_and_date_time_1(transaction_t* transaction) {
 	hps_datetime_t gregorianDateTime = { 0 };
 	hps_datetime_t solarDateTime = { 0 };
-	(transaction == NULL) ? (terminal_get_date_time(&gregorianDateTime), date_time_convert_date_from_gregorian_to_persian(&solarDateTime, &gregorianDateTime)) : (false);
-	//================================================================================================================
+	if ((transaction == NULL)) (terminal_get_date_time(&gregorianDateTime), date_time_convert_date_from_gregorian_to_persian(&solarDateTime, &gregorianDateTime));
+	/*================================================================================================================ */
+	{
 	hps_cstr_define(temporary, 100);
-	//================================================================================================================
+	/*================================================================================================================ */
 	hps_cstr_field(terminal_id, 63);
 	hps_zero_obj(terminal_id);
 	(transaction == NULL) ? (hps_cstr_copy(terminal_id, sizeof(terminal_id), terminal_config_get_main_terminal_id())) : (hps_cstr_copy(terminal_id, sizeof(terminal_id), transaction->terminal_id));
 	hps_cstr_copy(temporary, sizeof(temporary), terminal_id);
 	font_convert_legacy_text(temporary, -1, false);
-	//================================================================================================================
+	/*================================================================================================================ */
+	{
 	hps_cstr_define(time, 63);
 	hps_zero_obj(time);
 	switch (terminal_config_get_shift_printing_status()) {
@@ -720,7 +724,8 @@ void reciept_paper_print_terminal_id_and_date_time_1(transaction_t* transaction)
 		
 		break;
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
+	{
 	hps_cstr_define(date, 63);
 	hps_zero_obj(date);
 	(transaction == NULL) 
@@ -729,29 +734,33 @@ void reciept_paper_print_terminal_id_and_date_time_1(transaction_t* transaction)
 		:
 		(hps_cstr_format(date, sizeof(date), "%2.2d/%2.2d/%4.4d", transaction->date_time.solar.day, transaction->date_time.solar.month, transaction->date_time.solar.year));
 	;
-	//================================================================================================================
+	/*================================================================================================================ */
 
-	//================================================================================================================
+	/*================================================================================================================ */
 	if (terminal_config_get_shift_printing_status()==true) {
+		int len3;
+		int len2;
+		short n_shift;
+		int len1;
 		hps_cstr_define(buffer, 63);
-		//-------------------------------------------print terminlId---------------------------------------------------
+		/*-------------------------------------------print terminlId--------------------------------------------------- */
 		hps_zero_obj(buffer);
-		short n_shift = (transaction == NULL) ? (0) : (transaction->receipt.shift_number);
+		n_shift = (transaction == NULL) ? (0) : (transaction->receipt.shift_number);
 		if (!n_shift) {
-			//if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) {
-			//	merchant_LoadCurrentShift(terminalId);
-			//}
+			/*if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) { */
+			/*	merchant_LoadCurrentShift(terminalId); */
+			/*} */
 			n_shift = terminal_config_get_merchant_current_shift(terminal_id)->shift_number;
 		}
 		if (terminal_config_get_shift_status() == true) {
 			hps_cstr_format(buffer, sizeof(buffer), "%s/%d", temporary, n_shift);
 		}
 		printform_print_field(TXT(TERMINAL_SHIFT), buffer);
-		//-------------------------------------------print dateTime----------------------------------------------------
+		/*-------------------------------------------print dateTime---------------------------------------------------- */
 		hps_zero_obj(buffer);
-		int len1 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)date);
-		int len2 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)time);
-		int len3 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)"\x20");
+		len1 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)date);
+		len2 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)time);
+		len3 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)"\x20");
 
 		hps_cstr_copy(buffer, sizeof(buffer), date);
 		while (len1 + len2 + len3 < 380) {
@@ -761,28 +770,33 @@ void reciept_paper_print_terminal_id_and_date_time_1(transaction_t* transaction)
 		hps_cstr_append(buffer, sizeof(buffer), time);
 
 		printer_print_line(buffer, 'C');
-		//------------------------------------------------------------------------------------------------------------
+		/*------------------------------------------------------------------------------------------------------------ */
 	}
 	else {
 		hps_cstr_field(buffer, 63);
 		hps_zero_obj(buffer);
-		hps_cstr_format(buffer, sizeof(buffer), "%s-%s-%s", time, date, terminal_id);//sprintf(buffer, "%s-%s/%s",  time, date, terminalId);
+		hps_cstr_format(buffer, sizeof(buffer), "%s-%s-%s", time, date, terminal_id);/*sprintf(buffer, "%s-%s/%s",  time, date, terminalId); */
 		receipt_print_time_terminal(buffer);
+	}
+	}
+	}
 	}
 }
 void reciept_paper_print_terminal_id_and_date_time(transaction_t* transaction) {
 	hps_datetime_t gregorianDateTime = { 0 };
 	hps_datetime_t solarDateTime = { 0 };
-	(transaction == NULL) ? (terminal_get_date_time(&gregorianDateTime), date_time_convert_date_from_gregorian_to_persian(&solarDateTime, &gregorianDateTime)) : (false);
-	//================================================================================================================
+	if ((transaction == NULL)) (terminal_get_date_time(&gregorianDateTime), date_time_convert_date_from_gregorian_to_persian(&solarDateTime, &gregorianDateTime));
+	/*================================================================================================================ */
+	{
 	hps_cstr_define(temporary, 100);
-	//================================================================================================================
+	/*================================================================================================================ */
 	hps_cstr_field(terminal_id, 63);
 	hps_zero_obj(terminal_id);
 	(transaction == NULL) ? (hps_cstr_copy(terminal_id, sizeof(terminal_id), terminal_config_get_main_terminal_id())) : (hps_cstr_copy(terminal_id, sizeof(terminal_id), transaction->terminal_id));
 	hps_cstr_copy(temporary, sizeof(temporary), terminal_id);
 	font_convert_legacy_text(temporary, -1, false);
-	//================================================================================================================
+	/*================================================================================================================ */
+	{
 	hps_cstr_define(time, 63);
 	hps_zero_obj(time);
 	switch (terminal_config_get_shift_printing_status()) {
@@ -796,15 +810,16 @@ void reciept_paper_print_terminal_id_and_date_time(transaction_t* transaction) {
 	case false:
 		(transaction == NULL) 
 			?
-			//(sprintf(time, "%2.2d:%2.2d:%2.2d", solarDateTime.hour, solarDateTime.minute, solarDateTime.second))
+			/*(sprintf(time, "%2.2d:%2.2d:%2.2d", solarDateTime.hour, solarDateTime.minute, solarDateTime.second)) */
 			(hps_cstr_format(time, sizeof(time), "%2.2d:%2.2d", solarDateTime.hour, solarDateTime.minute))
 			:
-			//(sprintf(time, "%2.2d:%2.2d:%2.2d", transaction->solarDateTime.hour, transaction->solarDateTime.minute, transaction->solarDateTime.second));
+			/*(sprintf(time, "%2.2d:%2.2d:%2.2d", transaction->solarDateTime.hour, transaction->solarDateTime.minute, transaction->solarDateTime.second)); */
 			(hps_cstr_format(time, sizeof(time), "%2.2d:%2.2d", transaction->date_time.solar.hour, transaction->date_time.solar.minute));
 		
 		break;
 	}
-	//===========================================================================================================================================
+	/*=========================================================================================================================================== */
+	{
 	hps_cstr_define(date, 63);
 	hps_zero_obj(date);
 	(transaction == NULL) 
@@ -813,36 +828,40 @@ void reciept_paper_print_terminal_id_and_date_time(transaction_t* transaction) {
 		:
 		(hps_cstr_format(date, sizeof(date), "%2.2d/%2.2d/%4.4d", transaction->date_time.solar.day, transaction->date_time.solar.month, transaction->date_time.solar.year));
 	;
-	//================================================================================================================
+	/*================================================================================================================ */
 
-	//================================================================================================================
+	/*================================================================================================================ */
 	if (terminal_config_get_shift_printing_status()==true) {
+		short n_shift;
 		hps_cstr_define(buffer, 63);
-		//-------------------------------------------print terminlId---------------------------------------------------
+		/*-------------------------------------------print terminlId--------------------------------------------------- */
 		hps_zero_obj(buffer);
-		short n_shift = transaction->receipt.shift_number;
+		n_shift = transaction->receipt.shift_number;
 		if (!n_shift) {
-			//if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) {
-			//	merchant_LoadCurrentShift(terminalId);
-			//}
+			/*if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) { */
+			/*	merchant_LoadCurrentShift(terminalId); */
+			/*} */
 			n_shift = terminal_config_get_merchant_current_shift(terminal_id)->shift_number;
 		}
 		if (terminal_config_get_shift_status() == true) {
 			hps_cstr_format(buffer, sizeof(buffer), "%s/%d", temporary, n_shift);
 		}
 		printform_print_field(TXT(TERMINAL_SHIFT), buffer);
-		//-------------------------------------------print dateTime----------------------------------------------------
+		/*-------------------------------------------print dateTime---------------------------------------------------- */
 		reciept_paper_print_date_time(transaction);
-		//------------------------------------------------------------------------------------------------------------
+		/*------------------------------------------------------------------------------------------------------------ */
 	}
 	else {
 		hps_cstr_field(buffer, 63);
 		hps_zero_obj(buffer);
-		hps_cstr_format(buffer, sizeof(buffer), "%s/%s-%s", terminal_id, time, date );//sprintf(buffer, "%s-%s/%s",  time, date, terminalId);
+		hps_cstr_format(buffer, sizeof(buffer), "%s/%s-%s", terminal_id, time, date );/*sprintf(buffer, "%s-%s/%s",  time, date, terminalId); */
 		receipt_print_time_terminal(buffer);
 	}
+	}
+	}
+	}
 }
-//This is better
+/*This is better */
 void reciept_paper_print_merchant_id(transaction_t* transaction) {
 	hps_cstr_define(merchant_id, 63);
 	hps_cstr_define(temporary, 63);
@@ -858,8 +877,8 @@ void reciept_paper_print_merchant_id(transaction_t* transaction) {
 	if (terminal_config_get_shift_printing_status()==true) {
 		hps_cstr_define(buffer, 63);
 		if (!n_shift) {
-			//if (0 == terminalConfig_getMerchantCurrentShift(merchantId)->shiftNumber)
-			//	merchant_LoadCurrentShift(merchantId);
+			/*if (0 == terminalConfig_getMerchantCurrentShift(merchantId)->shiftNumber) */
+			/*	merchant_LoadCurrentShift(merchantId); */
 			n_shift = terminal_config_get_merchant_current_shift(merchant_id)->shift_number;
 		}
 		hps_cstr_format(buffer, sizeof(buffer), "%s/%d", temporary, n_shift);
@@ -870,7 +889,7 @@ void reciept_paper_print_merchant_id(transaction_t* transaction) {
 	}
 }
 
-//This is main function for voucher id in isoNormalCharge
+/*This is main function for voucher id in isoNormalCharge */
 void reciept_paper_print_voucher_id(transaction_t* transaction) {
 	hps_cstr_define(sz_temp, 63);
 
@@ -879,8 +898,8 @@ void reciept_paper_print_voucher_id(transaction_t* transaction) {
 	if (terminal_config_get_shift_printing_status()==true) {
 		hps_cstr_define(buffer, 63);
 		if (!transaction->receipt.shift_number) {
-			//if (0 == terminalConfig_getMerchantCurrentShift(terminalConfig_getChargeTerminalId())->shiftNumber)
-			//	merchant_LoadCurrentShift(terminalConfig_getChargeTerminalId());
+			/*if (0 == terminalConfig_getMerchantCurrentShift(terminalConfig_getChargeTerminalId())->shiftNumber) */
+			/*	merchant_LoadCurrentShift(terminalConfig_getChargeTerminalId()); */
 			transaction->receipt.shift_number = terminal_config_get_merchant_current_shift(terminal_config_get_charge_terminal_id())->shift_number;
 		}
 		if (terminal_config_get_shift_status() == true) {
@@ -894,13 +913,14 @@ void reciept_paper_print_voucher_id(transaction_t* transaction) {
 }
 void reciept_paper_print_voucher_id_and_date_time(transaction_t* current_transaction) {
 	hps_cstr_define(temporary, 100);	
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	hps_cstr_define(terminal_id, 63);
 	hps_zero_obj(terminal_id);
 	hps_cstr_copy(terminal_id, sizeof(terminal_id), terminal_config_get_charge_terminal_id());
 	hps_cstr_copy(temporary, sizeof(temporary), terminal_id);
 	font_convert_legacy_text(temporary, -1, false);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
+	{
 	hps_cstr_define(time, 63);
 	hps_cstr_define(date, 63);
 	hps_zero_obj(time);
@@ -908,38 +928,40 @@ void reciept_paper_print_voucher_id_and_date_time(transaction_t* current_transac
 		hps_cstr_format(time, sizeof(time), "%2.2d:%2.2d", current_transaction->date_time.solar.hour, current_transaction->date_time.solar.minute);
 	}
 	else {
-		//sprintf(time, "%2.2d:%2.2d:%2.2d", thisTransaction->solarDateTime.hour, thisTransaction->solarDateTime.minute, thisTransaction->solarDateTime.second);
+		/*sprintf(time, "%2.2d:%2.2d:%2.2d", thisTransaction->solarDateTime.hour, thisTransaction->solarDateTime.minute, thisTransaction->solarDateTime.second); */
 		hps_cstr_format(time, sizeof(time), "%2.2d:%2.2d", current_transaction->date_time.solar.hour, current_transaction->date_time.solar.minute);
 	}
 	hps_zero_obj(date);
 	hps_cstr_format(date, sizeof(date), "%2.2d/%2.2d/%4.4d", current_transaction->date_time.solar.day, current_transaction->date_time.solar.month, current_transaction->date_time.solar.year);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (terminal_config_get_shift_printing_status() == true) {
+		short n_shift;
 		hps_cstr_define(buffer, 63);
-		//-------------------------------------------print terminlId---------------------------------------------------
+		/*-------------------------------------------print terminlId--------------------------------------------------- */
 		hps_zero_obj(buffer);
-		short n_shift = current_transaction->receipt.shift_number;
+		n_shift = current_transaction->receipt.shift_number;
 
 
 		if (!n_shift) {
-			//if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) {
-			//	merchant_LoadCurrentShift(terminalId);
-			//}
+			/*if (terminalConfig_getMerchantCurrentShift(terminalId)->shiftNumber == 0) { */
+			/*	merchant_LoadCurrentShift(terminalId); */
+			/*} */
 			n_shift/*thisTransaction->nShift*/ = terminal_config_get_merchant_current_shift(terminal_id)->shift_number;
 		}
 		if (terminal_config_get_shift_status() == true) {
 			hps_cstr_format(buffer, sizeof(buffer), "%s/%d", temporary, n_shift);
 		}
 		printform_print_field(TXT(TERMINAL_SHIFT), buffer);
-		//-------------------------------------------print dateTime----------------------------------------------------------------
+		/*-------------------------------------------print dateTime---------------------------------------------------------------- */
 		reciept_paper_print_date_time(current_transaction);
-		//-------------------------------------------------------------------------------------------------------------------------
+		/*------------------------------------------------------------------------------------------------------------------------- */
 	}
 	else {
 		hps_cstr_field(buffer, 63);
 		hps_zero_obj(buffer);
-		hps_cstr_format(buffer, sizeof(buffer), "%s-%s-%s", time, date, terminal_id);//sprintf(buffer, "%s-%s/%s",  time, date, terminalId);
+		hps_cstr_format(buffer, sizeof(buffer), "%s-%s-%s", time, date, terminal_id);/*sprintf(buffer, "%s-%s/%s",  time, date, terminalId); */
 		receipt_print_time_terminal(buffer);
+	}
 	}
 }
 void reciept_paper_print_card_number(transaction_t *transaction) {
@@ -951,17 +973,17 @@ void reciept_paper_print_card_number(transaction_t *transaction) {
 	
 	if (transaction_is_kahroba(transaction) && transaction->c_iso_msg_type == isoSale) {
 
-		//strncat(szTemp, transaction->kahroba.last4DigitsOfPan, strlen(transaction->kahroba.last4DigitsOfPan));
+		/*strncat(szTemp, transaction->kahroba.last4DigitsOfPan, strlen(transaction->kahroba.last4DigitsOfPan)); */
 		hps_cstr_append_prefix(sz_temp, transaction_kahroba_get_last4_digits_of_pan(transaction), 4);
 		hps_cstr_append(sz_temp, sizeof(sz_temp), " ** ");
-		hps_cstr_append_prefix(sz_temp, transaction_kahroba_get_bin(transaction), 6);
+		hps_cstr_append_prefix(sz_temp, (const char *)transaction_kahroba_get_bin(transaction), 6);
 
 
-		//strcpy(szTemp2,"Card Number");
-		hps_cstr_copy(sz_temp2, sizeof(sz_temp2), card_get_issuer_bank_name_utf8(transaction_kahroba_get_bin(transaction)));
+		/*strcpy(szTemp2,"Card Number"); */
+		hps_cstr_copy(sz_temp2, sizeof(sz_temp2), card_get_issuer_bank_name_utf8((const char *)transaction_kahroba_get_bin(transaction)));
 	}
 	else {
-		//6395991062245534
+		/*6395991062245534 */
 		hps_cstr_append_prefix(sz_temp, transaction->card.track2 + 12, 4);
 		hps_cstr_append(sz_temp, sizeof(sz_temp), " ** ");
 		hps_cstr_append_prefix(sz_temp, transaction->card.track2, 6);
@@ -987,7 +1009,7 @@ void reciept_paper_print_string_of_card_number(char* szTrack2Data) {
 	int len2;
 	int len3;
 
-	//6395991062245534
+	/*6395991062245534 */
 	hps_cstr_append_prefix(sz_temp, szTrack2Data + 12, 4);
 	hps_cstr_append(sz_temp, sizeof(sz_temp), " ** ");
 	hps_cstr_append_prefix(sz_temp, szTrack2Data, 6);
@@ -1025,11 +1047,11 @@ void printform_print_amount(const char* szFieldNameUtf8, char* amount, int b_rev
 	if (len + len2 + len3 > 380) {
 		switch (b_rev) {
 		case 1:
-			font_select(FONT_TARGET_PRINTER, FONT_SIZE_40);//index 4:font size 48 - index 5:font size 36
+			font_select(FONT_TARGET_PRINTER, FONT_SIZE_40);/*index 4:font size 48 - index 5:font size 36 */
 			break;
 		case 0:
 		case 2:
-			font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);//index 4:font size 48 - index 5:font size 36*/
+			font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);/*index 4:font size 48 - index 5:font size 36* / */
 			break;
 		}
 	}
@@ -1057,9 +1079,9 @@ void printform_print_volum(const char* szFieldNameUtf8, char* amount, int b_rev)
 	hps_cstr_copy(sz_temp, sizeof(sz_temp), *p ? p : "0");
 
 	if (b_rev == 1)
-		font_select(FONT_TARGET_PRINTER, FONT_SIZE_32_BOLD);//index 4:font size 48 - index 5:font size 36
+		font_select(FONT_TARGET_PRINTER, FONT_SIZE_32_BOLD);/*index 4:font size 48 - index 5:font size 36 */
 	else if (b_rev == 0 || b_rev == 2)
-		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40);//index 4:font size 48 - index 5:font size 36
+		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40);/*index 4:font size 48 - index 5:font size 36 */
 
 
 	switch (g_device_model) {
@@ -1068,12 +1090,12 @@ void printform_print_volum(const char* szFieldNameUtf8, char* amount, int b_rev)
 	case DEVICE_MODEL_S90_COLOR:
 	case DEVICE_MODEL_S90_MONO:
 	case DEVICE_MODEL_S910_MONO:
-	//{
-	//	int Battery_check = 0;
-	//	Battery_check = BatteryCheck();
-	//	if (Battery_check < 2)
-	//		bRev = false;
-	//}
+	/*{ */
+	/*	int Battery_check = 0; */
+	/*	Battery_check = BatteryCheck(); */
+	/*	if (Battery_check < 2) */
+	/*		bRev = false; */
+	/*} */
 	break;
 	case DEVICE_MODEL_S80_COLOR:
 	case DEVICE_MODEL_S80_MONO:
@@ -1084,11 +1106,11 @@ void printform_print_volum(const char* szFieldNameUtf8, char* amount, int b_rev)
 		break;
 	}
 	
-	////TODO: This if-else expression has been commented by Moslehi for deleting highlighting amount line
-	//if (bRev)
-	//	printform_PrintFieldReverse(nFieldName, szTemp);
-	//else
-	//	printform_PrintField(nFieldName, szTemp);
+	/*//TODO: This if-else expression has been commented by Moslehi for deleting highlighting amount line */
+	/*if (bRev) */
+	/*	printform_PrintFieldReverse(nFieldName, szTemp); */
+	/*else */
+	/*	printform_PrintField(nFieldName, szTemp); */
 	
 
 	switch (terminal_config_get_paper_reciept_high_light_status()) {
@@ -1115,8 +1137,9 @@ static bool print_venon_registration(transaction_t *transaction)
 }
 
 bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
+	bool b_res;
 	LOG_DBG(LOG_MOD_PRINTER, "transaction->cIsoMsgType: %hhd, nPrintNumber: %d", transaction->c_iso_msg_type, n_print_number);
-	bool b_res = false;
+	b_res = false;
 	if (transaction->c_iso_msg_type != isoSalewID) {
 		LOG_MARK(LOG_MOD_PRINTER);
 		transaction->receipt.is_test = false;
@@ -1130,7 +1153,7 @@ bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
 		LOG_MARK(LOG_MOD_PRINTER);
 		b_res = reciept_paper_print_account_balance(transaction);
 		break;
-		//case isoBalanceInquiry:
+		/*case isoBalanceInquiry: */
 	case isoVerifyCharge:
 	case isoReversalCharge:
 		LOG_MARK(LOG_MOD_PRINTER);
@@ -1138,15 +1161,15 @@ bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
 		break;
 	case isoManagement:
 	case isoVerify:
-// 	case isoSale:
+/* 	case isoSale: */
     case isoSale:
     case isoVenonPurchase:
     case isoSalewID:
-// 	case isoSale:
-// 	case isoSale:
-// 	case isoSale:
-// 	case isoSale:
-// 	case isoSale:
+/* 	case isoSale: */
+/* 	case isoSale: */
+/* 	case isoSale: */
+/* 	case isoSale: */
+/* 	case isoSale: */
 		if (transaction->result.action_code == 0 && !transaction->result.communication_error) {
 			LOG_MARK(LOG_MOD_PRINTER);
 			b_res = printform_print_purchase_successful(transaction, n_print_number);
@@ -1157,7 +1180,7 @@ bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
 		}
 		break;
 
-// 	case isoSale:
+/* 	case isoSale: */
 		LOG_MARK(LOG_MOD_PRINTER);
 		b_res = false;
 		break;
@@ -1177,33 +1200,33 @@ bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
 		LOG_MARK(LOG_MOD_PRINTER);
 		b_res = printform_print_billpayment(transaction, n_print_number);
 
-		//		if (bRes && terminalConfig_getBillRecieptStatus() && (transaction_isSuccessful(transaction)/*transaction->actionCode == 0*/)) {
-		//			communicationPort_usb_string_send("reciept_paper_printTransaction() 13", "", "");
-		//
-		//			if (terminalConfig_getBillRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_BILL_IS_ON) {
-		//				communicationPort_usb_string_send("reciept_paper_printTransaction() 14", "", "");
-		//				timer_setTimeOut(&menuTimer, 5 SECONDS);
-		//			}
-		//
-		//			if (uiShowDialog(
-		//				//terminalConfig_getMerchantRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ON ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK,
-		//				terminalConfig_getBillRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_BILL_IS_ON ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK,
-		//				2, //				"Print Merchant Receipt", //				"Print Merchant Receipt")
-		//				) {
-		//				communicationPort_usb_string_send("reciept_paper_printTransaction() 15", "", "");
-		//				transaction->nPrintType = PRINT_TYPE_FULL;
-		//				timer_setTimeOut(&menuTimer, 15 SECONDS);
-		//				//bRes = printform_PrintBillpayment(transaction, 0x01);
-		//				bRes = printform_PrintBillpayment(transaction, nPrintNumber);
-		//			}
-		//			communicationPort_usb_string_send("reciept_paper_printTransaction() 16", "", "");
-		//			timer_setTimeOut(&menuTimer, 15 SECONDS);
-		//		}
+		/*		if (bRes && terminalConfig_getBillRecieptStatus() && (transaction_isSuccessful(transaction)/ *transaction->actionCode == 0* /)) { */
+		/*			communicationPort_usb_string_send("reciept_paper_printTransaction() 13", "", ""); */
+		/* */
+		/*			if (terminalConfig_getBillRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_BILL_IS_ON) { */
+		/*				communicationPort_usb_string_send("reciept_paper_printTransaction() 14", "", ""); */
+		/*				timer_setTimeOut(&menuTimer, 5 SECONDS); */
+		/*			} */
+		/* */
+		/*			if (uiShowDialog( */
+		/*				//terminalConfig_getMerchantRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ON ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK, */
+		/*				terminalConfig_getBillRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_BILL_IS_ON ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK, */
+		/*				2, //				"Print Merchant Receipt", //				"Print Merchant Receipt") */
+		/*				) { */
+		/*				communicationPort_usb_string_send("reciept_paper_printTransaction() 15", "", ""); */
+		/*				transaction->nPrintType = PRINT_TYPE_FULL; */
+		/*				timer_setTimeOut(&menuTimer, 15 SECONDS); */
+		/*				//bRes = printform_PrintBillpayment(transaction, 0x01); */
+		/*				bRes = printform_PrintBillpayment(transaction, nPrintNumber); */
+		/*			} */
+		/*			communicationPort_usb_string_send("reciept_paper_printTransaction() 16", "", ""); */
+		/*			timer_setTimeOut(&menuTimer, 15 SECONDS); */
+		/*		} */
 		break;
 		/*BUGGY*/
 
 	case isoReversal:
-		//case isoReversalCharge:
+		/*case isoReversalCharge: */
 		LOG_MARK(LOG_MOD_PRINTER);
 		b_res = printform_print_reversal(transaction);
 		break;
@@ -1220,253 +1243,253 @@ bool receipt_print_transaction(transaction_t* transaction, int n_print_number) {
 	LOG_DBG(LOG_MOD_PRINTER, "bRes: %hhd", b_res);
 	return b_res;
 }
-//This is main function
-//bool printform_PrintPurchase_1(Transaction* pTranInfo, int nPrintNumber) {
-//	//int nPrintNumber = CUSTOMER_PRINT;
-//	char buffer[64];
-//	bool ret = false;
-//	bool bNoAsk = false;
-//
-//	if (nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER || nPrintNumber == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) {
-//		if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING)
-//			printform_PrintHeader(pTranInfo->terminalId);
-//	}
-//
-//	if (nPrintNumber == RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED) {
-//		nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER;
-//		goto skipCust;
-//	}
-//	else if (nPrintNumber == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) {
-//		bNoAsk = true;
-//		nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER;
-//	}
-//
-//	for (; nPrintNumber < 2; nPrintNumber++) {
-//		if (pv_IsPrintingHeader(pTranInfo)) {
-//			if (nPrintNumber == 1)
-//				printform_PrintHeader(pTranInfo->terminalId);
-//
-//			if (_CharityIndex > 0 && _CharityParentIndex > 0) {
-//				char buf[64] = { 0 };
-//				strcpy(buf, (char *)projectOfCharity[_CharityParentIndex - 1].c[_CharityIndex - 1].uName);
-//				font_convert_legacy_text(buf, -1, true);
-//				strcpy(buffer, buf);
-//			}
-//			else {
-//				if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) {
-//					strcpy(buffer, "Oil Sale");
-//				}
-//				else if (pTranInfo->cIsoMsgType == isoSale) {
-//					strcpy(buffer, "Purchase Terme");
-//				}
-//				else {
-//					if (projectOfPaymentService.status == ALGORITHM_TYPE_IS_EXIST && projectOfPaymentService.type == ALGORITHM_TYPE_FOR_PAYMENT_SERVICE) {
-//						strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Payment Service");
-//					}
-//					else if (project_subsidy_getStatus() == PROJECT_IS_ACTIVE) {
-//						strcpy(buffer, "Customer Purchase");
-//					}
-//					else {
-//						strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Sale with ID");
-//					}
-//				}
-//			}
-//			strcat(buffer, " - ");
-//			strcat(buffer, nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER ? "Customer Receipt" : "Merchant Receipt");
-//			//////TODO: These line has been commented by Moslehi for deleting highlighting
-//			////printer_PrintLineRev(buffer);
-//			//printer_PrintLine(buffer, 'c');
-//			switch (terminalConfig_getPaperRecieptHighLightStatus()) {
-//			case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
-//				printer_PrintLineRev(buffer);
-//				break;
-//			case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_OFF:
-//				printer_PrintLine(buffer, 'c');
-//				break;
-//			}
-//			//=====================================================================================================================
-//			reciept_paper_printTerminalId(pTranInfo); 
-//			//reciept_paper_printTerminalIdAndDateTime(pTranInfo);
-//			//=====================================================================================================================
-//			//reciept_paper_printMerchantId(pTranInfo);
-//			//=====================================================================================================================
-//			reciept_paper_printCardNumber(pTranInfo);			
-//			//=====================================================================================================================
-//			if (projectOfPurchaseWithId.status == ALGORITHM_TYPE_IS_EXIST && projectOfPurchaseWithId.type == 2) {
-//				;
-//			}
-//			else {if (pTranInfo->cIsoMsgType == isoSalewID || ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) {
-//					int nDataLength = printer_arabic_getStringWidthBasedOnCurrentPrinterFont((unsigned char *)pTranInfo->saleId);
-//					if (nDataLength > 377) {
-//						char szData[64] = { 0 };
-//						strncpy(szData, pTranInfo->saleId, 15);
-//						printform_PrintField("Print Sale ID Number", szData);
-//
-//						strcpy(szData, pTranInfo->saleId + 15);
-//						printer_PrintLine(szData, 'l');
-//					}
-//					else {
-//							printform_PrintField("Print Sale ID Number", pTranInfo->saleId);
-//					}
-//				}
-//			}
-//			//=====================================================================================================================
-//			reciept_paper_printRrnAndTraceNumber(pTranInfo);
-//			//=====================================================================================================================
-//			if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) {
-//				const char* oilType = "Fuel";
-//				char szText[128] = { 0 };
-//				char szTemp[20] = { 0 };
-//
-//				if (pTranInfo->cIsoMsgType == isoSale) {//Gas 
-//						strcat(szText, "\x20");
-//						strcat(szText, "Silandr");
-//						strcat(szText, "\x20\x20");
-//						strcat(szText, szTemp);
-//						strcat(szText, "\x20");
-//						strcat(szText, "Gas Kilogrami");
-//					}
-//						strcat(szText, "\x20");
-//						strcat(szText, "Kilogram");
-//					}
-//				}
-//				else if (pTranInfo->cIsoMsgType == isoSale) {//Oil
-//					strcat(szText, "\x20\x20");
-//					strcat(szText, "Liter");
-//				}
-//				strcat(szText, "\x20\x20");
-//				strcat(szText, oilType);
-//
-//				if (pTranInfo->cIsoMsgType == isoSale) {
-//					if (strlen(pTranInfo->balance) > 0) {
-//						strcat(szText, "\x20");
-//						strcat(szText, "-");
-//						strcat(szText, "Reports Oil Remaining");
-//						strcat(szText, "\x20");
-//						strcat(szText, pTranInfo->balance);
-//						strcat(szText, "\x20");
-//						strcat(szText, "Liter");
-//					}
-//				}
-//
+/*This is main function */
+/*bool printform_PrintPurchase_1(Transaction* pTranInfo, int nPrintNumber) { */
+/*	//int nPrintNumber = CUSTOMER_PRINT; */
+/*	char buffer[64]; */
+/*	bool ret = false; */
+/*	bool bNoAsk = false; */
+/* */
+/*	if (nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER || nPrintNumber == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) { */
+/*		if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) */
+/*			printform_PrintHeader(pTranInfo->terminalId); */
+/*	} */
+/* */
+/*	if (nPrintNumber == RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED) { */
+/*		nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER; */
+/*		goto skipCust; */
+/*	} */
+/*	else if (nPrintNumber == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) { */
+/*		bNoAsk = true; */
+/*		nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER; */
+/*	} */
+/* */
+/*	for (; nPrintNumber < 2; nPrintNumber++) { */
+/*		if (pv_IsPrintingHeader(pTranInfo)) { */
+/*			if (nPrintNumber == 1) */
+/*				printform_PrintHeader(pTranInfo->terminalId); */
+/* */
+/*			if (_CharityIndex > 0 && _CharityParentIndex > 0) { */
+/*				char buf[64] = { 0 }; */
+/*				strcpy(buf, (char *)projectOfCharity[_CharityParentIndex - 1].c[_CharityIndex - 1].uName); */
+/*				font_convert_legacy_text(buf, -1, true); */
+/*				strcpy(buffer, buf); */
+/*			} */
+/*			else { */
+/*				if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) { */
+/*					strcpy(buffer, "Oil Sale"); */
+/*				} */
+/*				else if (pTranInfo->cIsoMsgType == isoSale) { */
+/*					strcpy(buffer, "Purchase Terme"); */
+/*				} */
+/*				else { */
+/*					if (projectOfPaymentService.status == ALGORITHM_TYPE_IS_EXIST && projectOfPaymentService.type == ALGORITHM_TYPE_FOR_PAYMENT_SERVICE) { */
+/*						strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Payment Service"); */
+/*					} */
+/*					else if (project_subsidy_getStatus() == PROJECT_IS_ACTIVE) { */
+/*						strcpy(buffer, "Customer Purchase"); */
+/*					} */
+/*					else { */
+/*						strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Sale with ID"); */
+/*					} */
+/*				} */
+/*			} */
+/*			strcat(buffer, " - "); */
+/*			strcat(buffer, nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER ? "Customer Receipt" : "Merchant Receipt"); */
+/*			//////TODO: These line has been commented by Moslehi for deleting highlighting */
+/*			////printer_PrintLineRev(buffer); */
+/*			//printer_PrintLine(buffer, 'c'); */
+/*			switch (terminalConfig_getPaperRecieptHighLightStatus()) { */
+/*			case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON: */
+/*				printer_PrintLineRev(buffer); */
+/*				break; */
+/*			case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_OFF: */
+/*				printer_PrintLine(buffer, 'c'); */
+/*				break; */
+/*			} */
+/*			//===================================================================================================================== */
+/*			reciept_paper_printTerminalId(pTranInfo);  */
+/*			//reciept_paper_printTerminalIdAndDateTime(pTranInfo); */
+/*			//===================================================================================================================== */
+/*			//reciept_paper_printMerchantId(pTranInfo); */
+/*			//===================================================================================================================== */
+/*			reciept_paper_printCardNumber(pTranInfo);			 */
+/*			//===================================================================================================================== */
+/*			if (projectOfPurchaseWithId.status == ALGORITHM_TYPE_IS_EXIST && projectOfPurchaseWithId.type == 2) { */
+/*				; */
+/*			} */
+/*			else {if (pTranInfo->cIsoMsgType == isoSalewID || ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) { */
+/*					int nDataLength = printer_arabic_getStringWidthBasedOnCurrentPrinterFont((unsigned char *)pTranInfo->saleId); */
+/*					if (nDataLength > 377) { */
+/*						char szData[64] = { 0 }; */
+/*						strncpy(szData, pTranInfo->saleId, 15); */
+/*						printform_PrintField("Print Sale ID Number", szData); */
+/* */
+/*						strcpy(szData, pTranInfo->saleId + 15); */
+/*						printer_PrintLine(szData, 'l'); */
+/*					} */
+/*					else { */
+/*							printform_PrintField("Print Sale ID Number", pTranInfo->saleId); */
+/*					} */
+/*				} */
+/*			} */
+/*			//===================================================================================================================== */
+/*			reciept_paper_printRrnAndTraceNumber(pTranInfo); */
+/*			//===================================================================================================================== */
+/*			if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) { */
+/*				const char* oilType = "Fuel"; */
+/*				char szText[128] = { 0 }; */
+/*				char szTemp[20] = { 0 }; */
+/* */
+/*				if (pTranInfo->cIsoMsgType == isoSale) {//Gas  */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, "Silandr"); */
+/*						strcat(szText, "\x20\x20"); */
+/*						strcat(szText, szTemp); */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, "Gas Kilogrami"); */
+/*					} */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, "Kilogram"); */
+/*					} */
+/*				} */
+/*				else if (pTranInfo->cIsoMsgType == isoSale) {//Oil */
+/*					strcat(szText, "\x20\x20"); */
+/*					strcat(szText, "Liter"); */
+/*				} */
+/*				strcat(szText, "\x20\x20"); */
+/*				strcat(szText, oilType); */
+/* */
+/*				if (pTranInfo->cIsoMsgType == isoSale) { */
+/*					if (strlen(pTranInfo->balance) > 0) { */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, "-"); */
+/*						strcat(szText, "Reports Oil Remaining"); */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, pTranInfo->balance); */
+/*						strcat(szText, "\x20"); */
+/*						strcat(szText, "Liter"); */
+/*					} */
+/*				} */
+/* */
 
-//				printer_PrintLine(szText, 'c');
+/*				printer_PrintLine(szText, 'c'); */
 
-//			}
-//			//=====================================================================================================================
-//			reciept_paper_printDateTime(pTranInfo);
-//			//=====================================================================================================================
-//			//printform_PrintResponseCode(pTranInfo);
-//			//=====================================================================================================================
-//		}
-//		if (pv_IsPrintingRemnent(pTranInfo)) {
-//			//=====================================================================================================================
-//			if (_discountIndex > 0 && _nOriginalAmount > 0) {
-//				int amtDis = _nOriginalAmount - atoi(pTranInfo->amount);
-//
-//				if (amtDis > 0) {
-//					char sAmtDis[13];
-//					sprintf(sAmtDis, "%012d", _nOriginalAmount);
-//
-//					printform_PrintAmount("Print Total Amount", sAmtDis, 0);
-//					sprintf(sAmtDis, "%012d", amtDis);
-//
-//					printform_PrintAmount("Print Discount Amt", sAmtDis, 0);
-//				}
-//			}
-//			//=====================================================================================================================
-//			if ((nPrintNumber == RECIEPT_PAPER_IS_FOR_MERCHANT) && _discountIndex > 0 && _nMerchantAmt > 0) {
-//				char szAmt[13];
-//				if (_nMerchantAmt > 0) {
-//					char sAmtDis[13];
-//
-//					if (atoi(pTranInfo->amount) == _nOriginalAmount) {
-//						sprintf(sAmtDis, "%012d", _nOriginalAmount);
-//						printform_PrintAmount("Print Total Amount", sAmtDis, 0);
-//					}
-//					sprintf(sAmtDis, "%012d", _nMerchantAmt);
-//
-//					printform_PrintAmount("Print Share Amount", sAmtDis, 0);
-//				}
-//				sprintf(szAmt, "%012d", atoi(pTranInfo->amount) - _nMerchantAmt);
-//				printform_PrintAmount("Print Amount Rial", szAmt, 1);
-//			}
-//			else if ((nPrintNumber != RECIEPT_PAPER_IS_FOR_MERCHANT) && (g_terminal_options.sales.purchase_mode == TERMINAL_PURCHASE_WITH_TIP)) {
-//				char amt[12 + 1];
-//				common_AddAmounts(pTranInfo->amount, pTranInfo->balance, amt);
-//				printform_PrintAmount("Print Amount Rial", amt, 1);
-//			}
-//			else {
-//				if (project_subsidy_getStatus() == PROJECT_IS_ACTIVE) {
-//					reciept_paper_printSubsidyAmount(pTranInfo);
-//				}
-//				else {
-//					printform_PrintAmount("Print Amount Rial", pTranInfo->amount, 1);
-//				}
-//			}
-//			//=====================================================================================================================
-//			printform_PrintResponseCode(pTranInfo);
-//			//=====================================================================================================================
-//			if (nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER) {
-//				if (terminalConfig.receiptSignStatus == 1) {
-//					int i = 0;
-//					strcpy(buffer, "Receipt Sign");
-//					printer_PrintLine(buffer, 'C');
-//					if (terminalConfig.ReceiptSignLines == 4) {
-//						printer_feedPaper();
-//						printer_feedPaper();
-//					}
-//					else if (terminalConfig.ReceiptSignLines == 8) {
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//					}
-//					else if (terminalConfig.ReceiptSignLines == 12) {
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//						printer_feedPaper();
-//					}
-//				}
-//			}
-//			//=====================================================================================================================
-//			printform_printBrandFooter();
-//			//=====================================================================================================================
-//		}
-//		else {
-//			printform_PrintResponseCode(pTranInfo);
-//			return true;
-//			//return printform_printForce(false,false);
-//		}
-//		//=========================================================================================================================
-//		printform_printForce(false, false);
-//		//=========================================================================================================================
-//		if (nPrintNumber == RECIEPT_PAPER_IS_FOR_MERCHANT) {
-//			return true;
-//		}
-//		else {
-//		skipCust:
-//			if (terminalConfig_getMerchantRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ELIMINATED || bNoAsk)
-//				return true;
-//			if (terminalConfig_getMerchantRecieptStatus())
-//				timer_setTimeOut(&menuTimer, 5 SECONDS);
-//			if (uiShowDialog(terminalConfig_getMerchantRecieptStatus() ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK, 2, "Merchant receipt", "Print receipt?")) {
-//				pTranInfo->nPrintType = PRINT_TYPE_FULL;
-//				timer_setTimeOut(&menuTimer, 15 SECONDS);
-//				ret = false;
-//			}
-//			else {
-//			//sendtrans:
-//				timer_setTimeOut(&menuTimer, 15 SECONDS);
-//				return true;
-//			}
-//		}
-//	}
-//	return ret;
-//}
+/*			} */
+/*			//===================================================================================================================== */
+/*			reciept_paper_printDateTime(pTranInfo); */
+/*			//===================================================================================================================== */
+/*			//printform_PrintResponseCode(pTranInfo); */
+/*			//===================================================================================================================== */
+/*		} */
+/*		if (pv_IsPrintingRemnent(pTranInfo)) { */
+/*			//===================================================================================================================== */
+/*			if (_discountIndex > 0 && _nOriginalAmount > 0) { */
+/*				int amtDis = _nOriginalAmount - atoi(pTranInfo->amount); */
+/* */
+/*				if (amtDis > 0) { */
+/*					char sAmtDis[13]; */
+/*					sprintf(sAmtDis, "%012d", _nOriginalAmount); */
+/* */
+/*					printform_PrintAmount("Print Total Amount", sAmtDis, 0); */
+/*					sprintf(sAmtDis, "%012d", amtDis); */
+/* */
+/*					printform_PrintAmount("Print Discount Amt", sAmtDis, 0); */
+/*				} */
+/*			} */
+/*			//===================================================================================================================== */
+/*			if ((nPrintNumber == RECIEPT_PAPER_IS_FOR_MERCHANT) && _discountIndex > 0 && _nMerchantAmt > 0) { */
+/*				char szAmt[13]; */
+/*				if (_nMerchantAmt > 0) { */
+/*					char sAmtDis[13]; */
+/* */
+/*					if (atoi(pTranInfo->amount) == _nOriginalAmount) { */
+/*						sprintf(sAmtDis, "%012d", _nOriginalAmount); */
+/*						printform_PrintAmount("Print Total Amount", sAmtDis, 0); */
+/*					} */
+/*					sprintf(sAmtDis, "%012d", _nMerchantAmt); */
+/* */
+/*					printform_PrintAmount("Print Share Amount", sAmtDis, 0); */
+/*				} */
+/*				sprintf(szAmt, "%012d", atoi(pTranInfo->amount) - _nMerchantAmt); */
+/*				printform_PrintAmount("Print Amount Rial", szAmt, 1); */
+/*			} */
+/*			else if ((nPrintNumber != RECIEPT_PAPER_IS_FOR_MERCHANT) && (g_terminal_options.sales.purchase_mode == TERMINAL_PURCHASE_WITH_TIP)) { */
+/*				char amt[12 + 1]; */
+/*				common_AddAmounts(pTranInfo->amount, pTranInfo->balance, amt); */
+/*				printform_PrintAmount("Print Amount Rial", amt, 1); */
+/*			} */
+/*			else { */
+/*				if (project_subsidy_getStatus() == PROJECT_IS_ACTIVE) { */
+/*					reciept_paper_printSubsidyAmount(pTranInfo); */
+/*				} */
+/*				else { */
+/*					printform_PrintAmount("Print Amount Rial", pTranInfo->amount, 1); */
+/*				} */
+/*			} */
+/*			//===================================================================================================================== */
+/*			printform_PrintResponseCode(pTranInfo); */
+/*			//===================================================================================================================== */
+/*			if (nPrintNumber == RECIEPT_PAPER_IS_FOR_CUSTOMER) { */
+/*				if (terminalConfig.receiptSignStatus == 1) { */
+/*					int i = 0; */
+/*					strcpy(buffer, "Receipt Sign"); */
+/*					printer_PrintLine(buffer, 'C'); */
+/*					if (terminalConfig.ReceiptSignLines == 4) { */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*					} */
+/*					else if (terminalConfig.ReceiptSignLines == 8) { */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*					} */
+/*					else if (terminalConfig.ReceiptSignLines == 12) { */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*						printer_feedPaper(); */
+/*					} */
+/*				} */
+/*			} */
+/*			//===================================================================================================================== */
+/*			printform_printBrandFooter(); */
+/*			//===================================================================================================================== */
+/*		} */
+/*		else { */
+/*			printform_PrintResponseCode(pTranInfo); */
+/*			return true; */
+/*			//return printform_printForce(false,false); */
+/*		} */
+/*		//========================================================================================================================= */
+/*		printform_printForce(false, false); */
+/*		//========================================================================================================================= */
+/*		if (nPrintNumber == RECIEPT_PAPER_IS_FOR_MERCHANT) { */
+/*			return true; */
+/*		} */
+/*		else { */
+/*		skipCust: */
+/*			if (terminalConfig_getMerchantRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_MERCHANT_IS_ELIMINATED || bNoAsk) */
+/*				return true; */
+/*			if (terminalConfig_getMerchantRecieptStatus()) */
+/*				timer_setTimeOut(&menuTimer, 5 SECONDS); */
+/*			if (uiShowDialog(terminalConfig_getMerchantRecieptStatus() ? DIALOG_OK_CANCEL : DIALOG_CANCEL_OK, 2, "Merchant receipt", "Print receipt?")) { */
+/*				pTranInfo->nPrintType = PRINT_TYPE_FULL; */
+/*				timer_setTimeOut(&menuTimer, 15 SECONDS); */
+/*				ret = false; */
+/*			} */
+/*			else { */
+/*			//sendtrans: */
+/*				timer_setTimeOut(&menuTimer, 15 SECONDS); */
+/*				return true; */
+/*			} */
+/*		} */
+/*	} */
+/*	return ret; */
+/*} */
 static const char *receipt_purchase_title(const transaction_t *transaction)
 {
     if (transaction->c_iso_msg_type == isoVenonPurchase) return TXT(VENON_PURCHASE);
@@ -1506,31 +1529,34 @@ void reciept_print_trans_type_and_owner_and_result(transaction_t* pTranInfo ,int
 		}
 	}
 
+		{
 		hps_cstr_define(value, 31);
 		hps_cstr_format(value, sizeof(value), "-%s", TXT(TRANSACTION_SUCCESSFUL));
 		hps_cstr_append(buffer, sizeof(buffer), value);
 		hps_cstr_format(result, sizeof(result), "*%s*", buffer);
 
 		printer_print_line(result, 'c');
+		}
 }
-//This is test function for shortenning recipt in 4 main operations(purchase, balance, billpayment, charge)
+/*This is test function for shortenning recipt in 4 main operations(purchase, balance, billpayment, charge) */
 bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_number) {
 	LOG_DBG(LOG_MOD_PRINTER, "pTranInfo->cIsoMsgType: %hhd, nPrintNumber: % d", pTranInfo->c_iso_msg_type, n_print_number);
-		//=============================================================================================================================
+		/*============================================================================================================================= */
+	{
 	hps_cstr_field(buffer, 63);
-	//int nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER;
+	/*int nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER; */
 	bool ret = false;
 	bool b_no_ask = false;
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (n_print_number == RECIEPT_PAPER_IS_FOR_CUSTOMER || n_print_number == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) {
 		LOG_MARK(LOG_MOD_PRINTER);
-		//if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) {
+		/*if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) { */
 		printform_print_header(pTranInfo->terminal_id);
-		//}
+		/*} */
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (n_print_number == RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED) {
 		n_print_number = RECIEPT_PAPER_IS_FOR_CUSTOMER;
 		LOG_MARK(LOG_MOD_PRINTER);
@@ -1542,10 +1568,10 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 		LOG_MARK(LOG_MOD_PRINTER);
 	}
 	
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	for (; n_print_number < 2; n_print_number++) {
 		LOG_MARK(LOG_MOD_PRINTER);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (pv_is_printing_header(pTranInfo)) {
 			LOG_MARK(LOG_MOD_PRINTER);
 			if (n_print_number == 1) {
@@ -1562,18 +1588,18 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 				printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 				LOG_MARK(LOG_MOD_PRINTER);
 			}
-			//reciept_paper_printTerminalId(pTranInfo);			
+			/*reciept_paper_printTerminalId(pTranInfo);			 */
 
 
-			//reciept_paper_printMerchantId(pTranInfo);
+			/*reciept_paper_printMerchantId(pTranInfo); */
 			LOG_MARK(LOG_MOD_PRINTER);
 			reciept_paper_print_card_number(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
 
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (pTranInfo->receipt.is_test) {
 				if (pTranInfo->c_iso_msg_type == isoSalewID){
-					//|| ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) {
+					/*|| ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) { */
 					int n_data_length = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)pTranInfo->service.purchase.sale_id);
 					if (n_data_length > 377) {
 						hps_cstr_define(sz_data, 63);
@@ -1611,23 +1637,23 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 					}
 				}
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			LOG_MARK(LOG_MOD_PRINTER);
 			reciept_paper_print_rrn_and_trace_number(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
-			//=====================================================================================================================
-			//=====================================================================================================================
+			/*===================================================================================================================== */
+			/*===================================================================================================================== */
 
 
 
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (pv_is_printing_remnent(pTranInfo)) {
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			LOG_MARK(LOG_MOD_PRINTER);
 			reciept_print_trans_type_and_owner_and_result(pTranInfo, n_print_number);
 			LOG_MARK(LOG_MOD_PRINTER);
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (_discountIndex > 0 && _nOriginalAmount > 0) {
 				int amt_dis = _nOriginalAmount - hps_cstr_to_int(pTranInfo->amount);
 				LOG_MARK(LOG_MOD_PRINTER);
@@ -1656,16 +1682,16 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
                 printform_print_amount(TXT(AMOUNT_RIAL), amount, 1);
                 LOG_MARK(LOG_MOD_PRINTER);
             }
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (transaction_is_kahroba(pTranInfo) && pTranInfo->c_iso_msg_type == isoSale) {
 				LOG_MARK(LOG_MOD_PRINTER);
-				printform_print_field(TXT(KAHROBA_APP_LABEL), pTranInfo->kahroba.application_lable);
-				printform_print_field(TXT(KAHROBA_APPLICATION), pTranInfo->kahroba.application_id);
-				printform_print_field(TXT(KAHROBA_CRYPTOGRAM), pTranInfo->kahroba.application_cryptogram);
+				printform_print_field(TXT(KAHROBA_APP_LABEL), (char *)pTranInfo->kahroba.application_lable);
+				printform_print_field(TXT(KAHROBA_APPLICATION), (char *)pTranInfo->kahroba.application_id);
+				printform_print_field(TXT(KAHROBA_CRYPTOGRAM), (char *)pTranInfo->kahroba.application_cryptogram);
 				reciept_paper_print_pin_requirement(pTranInfo);
 				LOG_MARK(LOG_MOD_PRINTER);
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (pTranInfo->receipt.is_test) {
 				printer_feed_paper();
 				reciept_paper_print_signal_strength();
@@ -1690,12 +1716,13 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 				printer_print_line("  ", 'L');
 				printer_arabic_set_reverse_mode_printing(0, 0);
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (n_print_number == RECIEPT_PAPER_IS_FOR_CUSTOMER) {
 				LOG_MARK(LOG_MOD_PRINTER);
 				if (g_terminal_receipt_sign_status == 1) {
+					int i;
 					LOG_MARK(LOG_MOD_PRINTER);
-					int i = 0;
+					i = 0;
 					hps_cstr_copy(buffer, sizeof(buffer), TXT(RECEIPT_SIGNATURE));
 					printer_print_line(buffer, 'C');
 					if (g_terminal_receipt_sign_lines == 4) {
@@ -1721,20 +1748,20 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 					}
 				}
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			printform_print_brand_footer();
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 		}
 		else {
 			LOG_MARK(LOG_MOD_PRINTER);
 			printform_print_response_code(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
 			return true;
-			//return printform_printForce(false,false);
+			/*return printform_printForce(false,false); */
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		printform_print_force(false, false);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (n_print_number == RECIEPT_PAPER_IS_FOR_MERCHANT) {
 			LOG_MARK(LOG_MOD_PRINTER);
 			return true;
@@ -1757,34 +1784,36 @@ bool printform_print_purchase_successful(transaction_t* pTranInfo, int n_print_n
 				LOG_MARK(LOG_MOD_PRINTER);
 			}
 			else {
-				//sendtrans:
+				/*sendtrans: */
 				timer_set_time_out(&g_menu_timer, 15 SECONDS);
 				LOG_MARK(LOG_MOD_PRINTER);
 				return true;
 			}
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 	}
 	LOG_MARK(LOG_MOD_PRINTER);
 	return ret;
+	}
 }
 bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 		LOG_DBG(LOG_MOD_PRINTER, "pTranInfo->cIsoMsgType: %hhd, nPrintNumber: %d", pTranInfo->c_iso_msg_type, n_print_number);
-			//=============================================================================================================================
+			/*============================================================================================================================= */
+	{
 	hps_cstr_field(buffer, 127);
-	//int nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER;
+	/*int nPrintNumber = RECIEPT_PAPER_IS_FOR_CUSTOMER; */
 	bool ret = false;
 	bool b_no_ask = false;
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (n_print_number == RECIEPT_PAPER_IS_FOR_CUSTOMER || n_print_number == RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING) {
 		LOG_MARK(LOG_MOD_PRINTER);
-		//if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) {
+		/*if (terminalConfig_getCustomerRecieptStatus() == SETTINGS_OF_PAPER_RECIEPT_CUSTOMER_IS_DISPLAYING) { */
 			printform_print_header(pTranInfo->terminal_id);
-		//}
+		/*} */
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (n_print_number == RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED) {
 		n_print_number = RECIEPT_PAPER_IS_FOR_CUSTOMER;
 		LOG_MARK(LOG_MOD_PRINTER);
@@ -1796,10 +1825,10 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 		LOG_MARK(LOG_MOD_PRINTER);
 	}
 
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	for (; n_print_number < 2; n_print_number++) {
 		LOG_MARK(LOG_MOD_PRINTER);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (pv_is_printing_header(pTranInfo)) {
 			LOG_MARK(LOG_MOD_PRINTER);
 			if (n_print_number == 1) {
@@ -1825,21 +1854,21 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 				break;
 			}
 
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			reciept_paper_print_terminal_id(pTranInfo);
 			if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 				printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 			}
 
 
-			//reciept_paper_printMerchantId(pTranInfo);
+			/*reciept_paper_printMerchantId(pTranInfo); */
 			LOG_MARK(LOG_MOD_PRINTER);
 			reciept_paper_print_card_number(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (pTranInfo->receipt.is_test) {
 				if (pTranInfo->c_iso_msg_type == isoSalewID) {
-					//|| ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) {
+					/*|| ((_discountIndex > 0) && g_terminal_sharings[_discountIndex - 1].ubWSaleID)) { */
 					int n_data_length = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)pTranInfo->service.purchase.sale_id);
 					if (n_data_length > 377) {
 						hps_cstr_define(sz_data, 63);
@@ -1877,19 +1906,19 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 					}
 				}
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			LOG_MARK(LOG_MOD_PRINTER);
 			reciept_paper_print_rrn_and_trace_number(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
-			//=====================================================================================================================
-			//=====================================================================================================================
+			/*===================================================================================================================== */
+			/*===================================================================================================================== */
 
 			reciept_paper_print_date_time(pTranInfo);
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (pv_is_printing_remnent(pTranInfo)) {
 			LOG_MARK(LOG_MOD_PRINTER);
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (_discountIndex > 0 && _nOriginalAmount > 0) {
 				int amt_dis = _nOriginalAmount - hps_cstr_to_int(pTranInfo->amount);
 				LOG_MARK(LOG_MOD_PRINTER);
@@ -1904,25 +1933,25 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 					LOG_MARK(LOG_MOD_PRINTER);
 				}
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
             {
                 hps_cstr_define(amount, MAXIMUM_NUMBER_OF_AMOUNT);
                 receipt_purchase_amount(pTranInfo, n_print_number != RECIEPT_PAPER_IS_FOR_MERCHANT, amount);
                 printform_print_amount(TXT(AMOUNT_RIAL), amount, 1);
                 LOG_MARK(LOG_MOD_PRINTER);
             }
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (transaction_is_kahroba(pTranInfo) && pTranInfo->c_iso_msg_type == isoSale) {
 				LOG_MARK(LOG_MOD_PRINTER);
-				printform_print_field(TXT(KAHROBA_APP_LABEL), pTranInfo->kahroba.application_lable);
-				printform_print_field(TXT(KAHROBA_APPLICATION), pTranInfo->kahroba.application_id);
-				printform_print_field(TXT(KAHROBA_CRYPTOGRAM), pTranInfo->kahroba.application_cryptogram);
+				printform_print_field(TXT(KAHROBA_APP_LABEL), (char *)pTranInfo->kahroba.application_lable);
+				printform_print_field(TXT(KAHROBA_APPLICATION), (char *)pTranInfo->kahroba.application_id);
+				printform_print_field(TXT(KAHROBA_CRYPTOGRAM), (char *)pTranInfo->kahroba.application_cryptogram);
 				reciept_paper_print_pin_requirement(pTranInfo);
 				LOG_MARK(LOG_MOD_PRINTER);
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			printform_print_response_code(pTranInfo);
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (pTranInfo->receipt.is_test) {
 				printer_feed_paper();
 				reciept_paper_print_signal_strength();
@@ -1947,12 +1976,13 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 				printer_print_line("  ", 'L');
 				printer_arabic_set_reverse_mode_printing(0, 0);
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			if (n_print_number == RECIEPT_PAPER_IS_FOR_CUSTOMER) {
 				LOG_MARK(LOG_MOD_PRINTER);
 				if (g_terminal_receipt_sign_status == 1) {
+					int i;
 					LOG_MARK(LOG_MOD_PRINTER);
-					int i = 0;
+					i = 0;
 					hps_cstr_copy(buffer, sizeof(buffer), TXT(RECEIPT_SIGNATURE));
 					printer_print_line(buffer, 'C');
 					if (g_terminal_receipt_sign_lines == 4) {
@@ -1978,20 +2008,20 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 					}
 				}
 			}
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 			printform_print_brand_footer();
-			//=====================================================================================================================
+			/*===================================================================================================================== */
 		}
 		else {
 			LOG_MARK(LOG_MOD_PRINTER);
 			printform_print_response_code(pTranInfo);
 			LOG_MARK(LOG_MOD_PRINTER);
 			return true;
-			//return printform_printForce(false,false);
+			/*return printform_printForce(false,false); */
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		printform_print_force(false, false);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		if (n_print_number == RECIEPT_PAPER_IS_FOR_MERCHANT) {
 			LOG_MARK(LOG_MOD_PRINTER);
 			return true;
@@ -2014,16 +2044,17 @@ bool printform_print_purchase(transaction_t* pTranInfo, int n_print_number) {
 				LOG_MARK(LOG_MOD_PRINTER);
 			}
 			else {
-				//sendtrans:
+				/*sendtrans: */
 				timer_set_time_out(&g_menu_timer, 15 SECONDS);
 				LOG_MARK(LOG_MOD_PRINTER);
 				return true;
 			}
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 	}
 	LOG_MARK(LOG_MOD_PRINTER);
 	return ret;
+	}
 }
 bool print_form_bakery_print_header() {
 	return true;
@@ -2044,18 +2075,18 @@ void printform_print_turning_customer_current_turn() {
 		hps_memset(sn_buff, 0, 32);
 
 
-		//===================================================================================================
+		/*=================================================================================================== */
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_32_BOLD);
 		hps_cstr_copy(sn_buff, sizeof(sn_buff), TXT(YOUR_TURN));
 
 		hps_cstr_format(buffer, sizeof(buffer), "%s:  %d", sn_buff, g_terminal_business_settings.turningRatingsSetting.current_turn);
-		//==================================================================================================
+		/*================================================================================================== */
 
-		//strcpy(snBuff, "Your Turn");
+		/*strcpy(snBuff, "Your Turn"); */
 
-		//sprintf(buffer, "%s:  %d", "Your Turn", algorithmTypeForBakery.currentTurn);
+		/*sprintf(buffer, "%s:  %d", "Your Turn", algorithmTypeForBakery.currentTurn); */
 
-		//==================================================================================================
+		/*================================================================================================== */
 		printer_print_line_rev(buffer);
 		font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
 	}
@@ -2091,30 +2122,30 @@ void reciept_bill_payment_type(char* billID, char* outputBillType) {
 
 	switch (service_code)
 	{
-	case WATER_BILLS_ID: // water
+	case WATER_BILLS_ID: /* water */
 		hps_cstr_copy_unbounded(outputBillType, TXT(WATER_BILL));
 		break;
-	case ELECT_BILLS_ID:// electricity
+	case ELECT_BILLS_ID:/* electricity */
 		hps_cstr_copy_unbounded(outputBillType, TXT(ELECTRICITY_BILL));
 
 		break;
-	case GAS_BILLS_ID:// gas
+	case GAS_BILLS_ID:/* gas */
 		hps_cstr_copy_unbounded(outputBillType, TXT(GAS_BILL));
 
 		break;
-	case PHONE_BILLS_ID://phone	
+	case PHONE_BILLS_ID:/*phone	 */
 		hps_cstr_copy_unbounded(outputBillType, TXT(TELEPHONE_BILL));
 
 		break;
-	case MOBILE_BILLS_ID:// mobile
+	case MOBILE_BILLS_ID:/* mobile */
 		hps_cstr_copy_unbounded(outputBillType, TXT(MOBILE_PHONE_BILL));
 
 		break;
-	case SHAHR_BILLS_ID://SHAHRDARI	
+	case SHAHR_BILLS_ID:/*SHAHRDARI	 */
 		hps_cstr_copy_unbounded(outputBillType, TXT(MUNICIPALITY_BILL));
 		break;
-		//case '8':
-		//case '9':
+		/*case '8': */
+		/*case '9': */
 	default:
 		break;
 	}
@@ -2125,6 +2156,7 @@ bool printform_print_billpayment(transaction_t* transaction, char b_store) {
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintBillpayment() 2, bStore: %d", (int)(b_store));
 	font_select(FONT_TARGET_PRINTER, FONT_SIZE_40);
 	
+	{
 	hps_cstr_define(bill_type, 31);
 	hps_cstr_define(buffer, 127);
 	printform_print_header(transaction->terminal_id);
@@ -2152,9 +2184,9 @@ bool printform_print_billpayment(transaction_t* transaction, char b_store) {
 		}
 
 		
-		////TODO: This line has been commented by Moslehi for deleting highlighting
-		////printer_PrintLineRev(buffer);
-		//printer_PrintLine(buffer, 'c');
+		/*//TODO: This line has been commented by Moslehi for deleting highlighting */
+		/*//printer_PrintLineRev(buffer); */
+		/*printer_PrintLine(buffer, 'c'); */
 		switch (terminal_config_get_paper_reciept_high_light_status()) {
 		case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
 			printer_print_line_rev(buffer);
@@ -2170,10 +2202,10 @@ bool printform_print_billpayment(transaction_t* transaction, char b_store) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
 
-		//reciept_paper_printTerminalIdAndDateTime(transaction);
+		/*reciept_paper_printTerminalIdAndDateTime(transaction); */
 
 
-		//reciept_paper_printMerchantId(transaction);
+		/*reciept_paper_printMerchantId(transaction); */
 		printform_print_field(TXT(BILL_ID), transaction->service.bill.bill_id);
 		printform_print_field(TXT(PAYMENT_ID), transaction->service.bill.payment_id);
 		reciept_paper_print_card_number(transaction);
@@ -2185,7 +2217,7 @@ bool printform_print_billpayment(transaction_t* transaction, char b_store) {
 		LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintBillpayment() 8");
 		printform_print_amount(TXT(AMOUNT_RIAL), transaction->amount, 1);
 
-		//reciept_paper_printTitleAndResponseCode(transaction, bStore);
+		/*reciept_paper_printTitleAndResponseCode(transaction, bStore); */
 
 		printform_print_response_code(transaction);
 		printform_print_brand_footer();
@@ -2194,11 +2226,12 @@ bool printform_print_billpayment(transaction_t* transaction, char b_store) {
 	}
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintBillpayment() 9");
 
-	//reciept_paper_printTitleAndResponseCode(transaction, bStore);
+	/*reciept_paper_printTitleAndResponseCode(transaction, bStore); */
 
 	printform_print_response_code(transaction);
 	font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
 	return printform_print_force(false, false);
+	}
 }
 void printform_print_issuer_name(const char* szBin) {
 	hps_cstr_field(sz_temp, 63);
@@ -2313,9 +2346,10 @@ bool printform_print_balance(transaction_t* pTranInfo) {
 
 	printform_print_header(pTranInfo->terminal_id);
 	font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
+	{
 	hps_cstr_field(buffer, 127);
 	hps_cstr_field(tmp, 31);
-	//----------------------------------------------------------------------------------------------------------------
+	/*---------------------------------------------------------------------------------------------------------------- */
 	if (pv_is_printing_header(pTranInfo)) {
 		LOG_DBG(LOG_MOD_PRINTER, "printform_PrintBalance() 2");
 		switch (pTranInfo->c_iso_msg_type) {
@@ -2359,16 +2393,16 @@ bool printform_print_balance(transaction_t* pTranInfo) {
 		}
 
 
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 
 		reciept_paper_print_card_number(pTranInfo);
 
 		reciept_paper_print_rrn_and_trace_number(pTranInfo);
 
 		reciept_paper_print_date_time(pTranInfo);
-		//printform_PrintResponseCode(pTranInfo);
+		/*printform_PrintResponseCode(pTranInfo); */
 	}
-	//----------------------------------------------------------------------------------------------------------------
+	/*---------------------------------------------------------------------------------------------------------------- */
 	if (pv_is_printing_remnent(pTranInfo)) {
 		switch (pTranInfo->c_iso_msg_type) {
 		case isoBalanceInquiry:
@@ -2395,18 +2429,19 @@ bool printform_print_balance(transaction_t* pTranInfo) {
 	}
 
 	return printform_print_force(false, false);
+	}
 }
 
 void reciept_paper_print_title_of_charge_type(transaction_t* transaction, int b_sec) {
 	hps_cstr_define(buffer, 127);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (transaction->c_iso_msg_type == isoDirectCharge) {
 		hps_cstr_copy(buffer, sizeof(buffer), TXT(DIRECT_TOP_UP));
 	}
 	else {
 		hps_cstr_copy(buffer, sizeof(buffer), TXT(VOUCHER_PURCHASE));
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	switch (b_sec) {
 	case RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING:
 	case RECIEPT_PAPER_IS_FOR_CUSTOMER:
@@ -2423,16 +2458,16 @@ void reciept_paper_print_title_of_charge_type(transaction_t* transaction, int b_
 		hps_cstr_append(buffer, sizeof(buffer), TXT(MERCHANT_RECEIPT_2));
 		break;
 	}
-	//if (bSec) {
-	//	strcat(buffer, " - ");
-	//	strcat(buffer, (bSec == 1) ? "Print Secondary Receipt" : "Customer Receipt");
-	//}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*if (bSec) { */
+	/*	strcat(buffer, " - "); */
+	/*	strcat(buffer, (bSec == 1) ? "Print Secondary Receipt" : "Customer Receipt"); */
+	/*} */
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 
 	
-	//////TODO: These lines has been commented by Moslehi for deleting highlighting 
-	////printer_PrintLineRev(buffer);
-	//printer_PrintLine(buffer, 'c');
+	/*////TODO: These lines has been commented by Moslehi for deleting highlighting  */
+	/*//printer_PrintLineRev(buffer); */
+	/*printer_PrintLine(buffer, 'c'); */
 	switch (terminal_config_get_paper_reciept_high_light_status()) {
 	case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
 		printer_print_line_rev(buffer);
@@ -2441,9 +2476,9 @@ void reciept_paper_print_title_of_charge_type(transaction_t* transaction, int b_
 		printer_print_line(buffer, 'c');
 		break;
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	
-	// printer_PrintLine(buffer, 'C');
+	/* printer_PrintLine(buffer, 'C'); */
 
 }
 
@@ -2469,15 +2504,15 @@ bool printform_print_peyment_reversal( transaction_t* lpTran) {
 
 		printform_print_line_resource(TXT(CUSTOMER_RECEIPT_2), 'C');
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		reciept_paper_print_date_time(lpTran);
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		reciept_paper_print_card_number(lpTran);
 
-		//reciept_paper_printMerchantId(lpTran);
+		/*reciept_paper_printMerchantId(lpTran); */
 
 		reciept_paper_print_terminal_id(lpTran);
 
@@ -2491,7 +2526,7 @@ bool printform_print_peyment_reversal( transaction_t* lpTran) {
 
 		printform_print_line_resource(TXT(REVERSAL_SUCCESSFUL), 'C');
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		printform_print_line_resource(TXT(THANK_YOU), 'C');
 
@@ -2512,15 +2547,15 @@ bool printform_print_credit_reversal( transaction_t* lpTran) {
 
 		printform_print_line_resource(TXT(CUSTOMER_RECEIPT_2), 'C');
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		reciept_paper_print_date_time(lpTran);
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		reciept_paper_print_card_number(lpTran);
 
-		//reciept_paper_printMerchantId(lpTran);
+		/*reciept_paper_printMerchantId(lpTran); */
 
 		reciept_paper_print_terminal_id(lpTran);
 
@@ -2534,7 +2569,7 @@ bool printform_print_credit_reversal( transaction_t* lpTran) {
 
 		printform_print_line_resource(TXT(REVERSAL_SUCCESSFUL), 'C');
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		printform_print_line_resource(TXT(THANK_YOU), 'C');
 
@@ -2555,11 +2590,11 @@ bool printform_print_reversal(transaction_t* lpTran) {
 
 		printform_print_line_resource(TXT(CUSTOMER_RECEIPT_2), 'C');
 
-		////printform_PrintSolidLine();
+		/*//printform_PrintSolidLine(); */
 
 		reciept_paper_print_date_time(lpTran);
 
-		////printform_PrintSolidLine();
+		/*//printform_PrintSolidLine(); */
 
 		reciept_paper_print_card_number(lpTran);
 
@@ -2570,14 +2605,14 @@ bool printform_print_reversal(transaction_t* lpTran) {
 		}
 
 
-		//reciept_paper_printMerchantId(lpTran);
+		/*reciept_paper_printMerchantId(lpTran); */
 		printform_print_factor_number(lpTran->reference.stan);
 
 		printform_print_amount(TXT(AMOUNT_RIAL), lpTran->amount, 1);
 
 		printform_print_line_resource(TXT(REVERSAL_SUCCESSFUL), 'C');
 
-		//printform_PrintSolidLine();
+		/*printform_PrintSolidLine(); */
 
 		printform_print_line_resource(TXT(THANK_YOU), 'C');
 
@@ -2601,14 +2636,14 @@ void printform_print_serialand_version() {
 
 
 
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	if (g_terminal_business_settings.turningRatingsSetting.status == true
 		&&
 		g_terminal_business_settings.turningRatingsSetting.printing_turn_status == true) {
 		printer_print_line("\n\n", 'c');
 	}
-	//=============================================================================================================================
-	//=============================================================================================================================
+	/*============================================================================================================================= */
+	/*============================================================================================================================= */
 }
 bool printform_print_transaction_failed(transaction_t* transaction) {
 	LOG_MARK(LOG_MOD_RECEIPT);
@@ -2718,7 +2753,7 @@ int reciept_title_and_response_code_get_string_of_unsuccessfull_transaction(char
 		switch (n_print_number) {
 		case RECIEPT_PAPER_IS_FOR_CUSTOMER:
 		case RECIEPT_PAPER_FOR_AGAIN:
-			//case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED:
+			/*case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED: */
 		case RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING:
 			hps_cstr_append(output_string, (size_t)output_string_total_length, TXT(CUSTOMER));
 			break;
@@ -2741,7 +2776,7 @@ int reciept_title_and_response_code_get_string_of_unsuccessfull_transaction(char
 		switch (n_print_number) {
 		case RECIEPT_PAPER_IS_FOR_CUSTOMER:
 		case RECIEPT_PAPER_FOR_AGAIN:
-			//case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED:
+			/*case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED: */
 		case RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING:
 			hps_cstr_append(output_string, (size_t)output_string_total_length, TXT(CUSTOMER));
 			break;
@@ -2801,7 +2836,7 @@ int reciept_title_and_response_code_get_string_of_successfull_transaction(char* 
 		switch (n_print_number) {
 		case RECIEPT_PAPER_IS_FOR_CUSTOMER:
 		case RECIEPT_PAPER_FOR_AGAIN:
-			//case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED:
+			/*case RECIEPT_PAPER_FOR_MERCHANT_SHOULD_BE_ASKED: */
 		case RECIEPT_PAPER_FOR_CUSTOMER_WITHOUT_ASKING:
 			hps_cstr_append(output_string, (size_t)output_string_total_length, TXT(CUSTOMER));
 			break;
@@ -2846,19 +2881,20 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 	LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode() 2: transaction->cIsoMsgType: %d", (int)(transaction->c_iso_msg_type));
 
 
+	{
 	hps_cstr_define(un_succeful, 127);
 	hps_cstr_define(value, 63);
 
-	//Changed CommunicationError & ActionCode check orders
+	/*Changed CommunicationError & ActionCode check orders */
 	if (transaction->result.communication_error) {
 		LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 3");
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		reciept_title_and_response_code_get_string_of_unsuccessfull_transaction(value, ARRAY_LENGTH(value), transaction, n_print_number);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 		printer_print_line(value, 'c');
 		font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		switch (transaction->c_iso_msg_type) {
 		case isoBillPayment:
 		case isoNormalCharge:
@@ -2870,9 +2906,10 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 
 				if (transaction->result.communication_error == COMM_ERR_RECEIVETIMEOUT || transaction->result.communication_error == COMM_ERR_RECEIVEERROR) {
 					LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 6");
+					{
 					hps_cstr_define(buffer, 255);
-					//sprintf(buffer, "***%s***", "Tran Error Unsucessfull Operation");
-					//printer_PrintLine(buffer, 'c');
+					/*sprintf(buffer, "***%s***", "Tran Error Unsucessfull Operation"); */
+					/*printer_PrintLine(buffer, 'c'); */
 					
 					if (transaction->c_iso_msg_type == isoDirectCharge || transaction->c_iso_msg_type == isoBillPayment) {
 						LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 7");
@@ -2885,11 +2922,12 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 
 						printer_print_line(buffer, 'c');
 					}
+					}
 				}
 				else {
 					LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 9");
-					//sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin");
-					//printer_PrintLine(buffer, 'c');
+					/*sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin"); */
+					/*printer_PrintLine(buffer, 'c'); */
 				}
 			}
 			else {
@@ -2898,7 +2936,7 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 			}
 		}
 		break;
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		default:
 		{
 			LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 11");
@@ -2911,7 +2949,7 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 				LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 12");
 				LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 3 10, transaction->communicationError %d", (int)(transaction->result.communication_error));
 
-				//-----------------------------------------------------------------------------------------------------------------
+				/*----------------------------------------------------------------------------------------------------------------- */
 				if ((transaction->c_iso_msg_type == isoSale) && (transaction->result.communication_error == COMM_ERR_RECEIVETIMEOUT || transaction->result.communication_error == COMM_ERR_RECEIVEERROR)) {
 					LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 13");
 
@@ -2922,11 +2960,11 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 					com_get_error_message(transaction->result.communication_error, &n_message[0], &n_message[1], &n_message[2]);
 
 				}
-				//-----------------------------------------------------------------------------------------------------------------
+				/*----------------------------------------------------------------------------------------------------------------- */
 				font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 				for (i = 0; i < 3; i++) {
 					if (n_message[i] != NULL) {
-						//sprintf(messageText, "***%s***", nMessage[i]);
+						/*sprintf(messageText, "***%s***", nMessage[i]); */
 						hps_cstr_format(message_text, sizeof(message_text), "***%s***", n_message[i]);
 
 						hps_cstr_format(un_succeful, sizeof(un_succeful), "*%s*", TXT(OPERATION_FAILED));
@@ -2935,13 +2973,13 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 					}
 				}
 				font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
-				//---------------------------------------------------------------------------------------------------------------------
+				/*--------------------------------------------------------------------------------------------------------------------- */
 			}
 
 
 		}
 		break;
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 	}
 	}
 	else if (transaction->result.action_code == 0) {
@@ -2950,25 +2988,26 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 		printer_print_line(value, 'c');
 		font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		{
 			hps_cstr_field(buffer, 255);
 			hps_cstr_define(buffer_hex, 127);
 			int i = 0;
 
 		}
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		}
 	else {
 	LOG_DBG(LOG_MOD_RECEIPT, "reciept_paper_printTitleAndResponseCode(): 16");
 
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		reciept_title_and_response_code_get_string_of_unsuccessfull_transaction(value, ARRAY_LENGTH(value), transaction, n_print_number);
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 		printer_print_line(value, 'c');
 		font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		
+		{
 		const char* szErrorMsg = NULL;
 
 		hps_cstr_format(un_succeful, sizeof(un_succeful), "*%s*", TXT(OPERATION_FAILED));
@@ -2991,6 +3030,8 @@ void reciept_paper_print_title_and_response_code(transaction_t* transaction, int
 			printer_print_line(value, 'c');
 		}
 		
+		}
+	}
 	}
 }
 void printform_print_response_code(transaction_t* transaction) {
@@ -2999,17 +3040,18 @@ void printform_print_response_code(transaction_t* transaction) {
 	hps_cstr_define(buffer_hex, 127);
 	hps_cstr_define(un_succesful, 127);
 
-	//Changed CommunicationError & ActionCode check orders
+	/*Changed CommunicationError & ActionCode check orders */
 	if (transaction->result.communication_error) {
 		LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintResponseCode() 1");
 
+		{
 		const char *n_message[3] = { NULL, NULL, NULL };
 		hps_cstr_define(message_text, 127);
 		int i;
 
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 		com_get_error_message(transaction->result.communication_error, &n_message[0], &n_message[1], &n_message[2]);
-		//=========================================================================================================================
+		/*========================================================================================================================= */
 
 		for (i = 0; i < 3; i++) {
 			if (n_message[i] != NULL) {
@@ -3025,16 +3067,20 @@ void printform_print_response_code(transaction_t* transaction) {
 			}
 		}
 		
-		//=========================================================================================================================
+		/*========================================================================================================================= */
+		}
 	}
 	else if (transaction->result.action_code == 0) {
 		LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintResponseCode() 2");
+		{
 		hps_cstr_define(value, 31);
 		hps_cstr_format(value, sizeof(value), "***%s***", TXT(TRANSACTION_SUCCESSFUL));
 		printer_print_line(value, 'c'); 
+		}
 	}
 	else{
 		LOG_DBG(LOG_MOD_RECEIPT, "printform_PrintResponseCode() 3");
+		{
 		hps_cstr_define(buffer, 63);
 		const char* szErrorMsg = NULL;
 
@@ -3060,6 +3106,7 @@ void printform_print_response_code(transaction_t* transaction) {
 		hps_cstr_format(un_succesful, sizeof(un_succesful), "*%s*", TXT(OPERATION_FAILED));
 		printer_print_line(un_succesful, 'c');
 		printer_print_line(buffer, 'c');
+		}
 	}
 }
 
@@ -3084,7 +3131,7 @@ bool pv_is_printing_remnent(transaction_t* transaction) {
 void printform_print_settlement_header(transaction_t* transaction) {
 	printform_print_header(transaction->terminal_id);
 	printform_print_line_resource(TXT(SETTLEMENT), 'C');
-	//reciept_paper_printMerchantId(transaction);
+	/*reciept_paper_printMerchantId(transaction); */
 	reciept_paper_print_terminal_id(transaction);
 	if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 		printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
@@ -3153,7 +3200,7 @@ void printform_print_settlement_header2( transaction_t* Tran_info) {
 		printform_print_field(szFieldUtf8, buffer);
 
 	printform_print_line_resource(TXT(SETTLEMENT), 'C');
-	//reciept_paper_printMerchantId(Tran_info);
+	/*reciept_paper_printMerchantId(Tran_info); */
 }
 
 void printform_print_print_settlemnet2(transaction_t* transaction) {
@@ -3166,29 +3213,29 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 	case isoSale:
 	case isoBillPaymentInq:
 	case isoVerifyCharge:
-		//printer_PrintLineRev("Customer Purchase");
-		////printer_PrintLine("Customer Purchase", 'C');
+		/*printer_PrintLineRev("Customer Purchase"); */
+		/*//printer_PrintLine("Customer Purchase", 'C'); */
 		printer_print_transaction_title(TXT(PURCHASE));
 		reciept_paper_print_terminal_id(transaction);
 		if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(tran_info);
+		/*reciept_paper_printMerchantId(tran_info); */
 		break;
 	case isoReversalCharge:
 	case isoManagement:
-		//printer_PrintLineRev("Oil Sale");
-		////printer_PrintLine("Customer Purchase", 'C');
+		/*printer_PrintLineRev("Oil Sale"); */
+		/*//printer_PrintLine("Customer Purchase", 'C'); */
 		printer_print_transaction_title(TXT(OIL_SALE));
 		reciept_paper_print_terminal_id(transaction);
 		if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(tran_info);
+		/*reciept_paper_printMerchantId(tran_info); */
 		break;
 	case isoSalewID:
-		//printer_PrintLineRev("Customer Sale with ID");
-		////printer_PrintLine("Customer Sale with ID", 'C');
+		/*printer_PrintLineRev("Customer Sale with ID"); */
+		/*//printer_PrintLine("Customer Sale with ID", 'C'); */
 		if (0)
 			printer_print_transaction_title(TXT(PAYMENT_SERVICES));
 		else
@@ -3197,46 +3244,46 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 		if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(tran_info);
+		/*reciept_paper_printMerchantId(tran_info); */
 		break;
 	case isoVerify:
-		//printer_PrintLineRev("Purchase Parmiss");
-		////printer_PrintLine("Purchase Parmiss", 'C');
+		/*printer_PrintLineRev("Purchase Parmiss"); */
+		/*//printer_PrintLine("Purchase Parmiss", 'C'); */
 		printer_print_transaction_title(TXT(PARMISS_PURCHASE));
 		reciept_paper_print_terminal_id(transaction);
 		if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(tran_info);
+		/*reciept_paper_printMerchantId(tran_info); */
 		break;
 	case isoNormalCharge:
 		reciept_paper_print_title_of_charge_type(transaction, -1);
 		reciept_paper_print_voucher_id(transaction);
-		//reciept_paper_printMerchantId(transaction);
+		/*reciept_paper_printMerchantId(transaction); */
 		break;
 	case isoDirectCharge:
 		reciept_paper_print_title_of_charge_type(transaction, -1);
 		reciept_paper_print_terminal_id(transaction);
-		//reciept_paper_printMerchantId(transaction);
+		/*reciept_paper_printMerchantId(transaction); */
 		break;
 	case isoBillPayment:
-		//printer_PrintLineRev("Customer Bill Payment");
-		////printer_PrintLine("Customer Bill Payment", 'C');
+		/*printer_PrintLineRev("Customer Bill Payment"); */
+		/*//printer_PrintLine("Customer Bill Payment", 'C'); */
 		printer_print_transaction_title(TXT(BILL_PAYMENT));
 		reciept_paper_print_terminal_id(transaction);
 		if (hps_cstr_length(transaction->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), transaction->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(transaction);
+		/*reciept_paper_printMerchantId(transaction); */
 		break;
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	reciept_paper_print_date_time(transaction);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	reciept_paper_print_card_number(transaction);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	if (transaction->c_iso_msg_type == isoSalewID) {
-		//TODO: For Zanjan saleWId, saleId must not be displayed
+		/*TODO: For Zanjan saleWId, saleId must not be displayed */
 		{
 
 			int n_data_length = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)transaction->service.purchase.sale_id);
@@ -3257,34 +3304,34 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 		printform_print_field(TXT(CUSTOMER_ID), transaction->service.purchase.customer_id);
 		printform_print_field(TXT(ENTER_USER_ID), transaction->service.purchase.user_id);
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	hps_zero_obj(buffer);
 	hps_cstr_format(buffer, sizeof(buffer), "%d / %s", transaction->reference.stan, transaction->reference.rrn);
 	printform_print_field(TXT(TRACE_NUMBER), buffer);
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	if (transaction->c_iso_msg_type == isoSale || transaction->c_iso_msg_type == isoSale) {
 		const char* oilType = TXT(FUEL);
 		hps_cstr_define(sz_text, 127);
 		hps_cstr_define(sz_temp, 19);
 
-		if (transaction->c_iso_msg_type == isoSale) {//Gas 
-			if (hps_cstr_to_int(transaction->service.bill.bill_id) == 1) {//cylinder
+		if (transaction->c_iso_msg_type == isoSale) {/*Gas  */
+			if (hps_cstr_to_int(transaction->service.bill.bill_id) == 1) {/*cylinder */
 				hps_cstr_copy(sz_text, sizeof(sz_text), transaction->service.purchase.sale_id);
 				hps_cstr_append(sz_text, sizeof(sz_text), "\x20");
 				hps_cstr_append(sz_text, sizeof(sz_text), TXT(CYLINDER));
 				hps_cstr_append(sz_text, sizeof(sz_text), "\x20\x20");
-				//strcat(szText, szTemp);
+				/*strcat(szText, szTemp); */
 				hps_cstr_append(sz_text, sizeof(sz_text), transaction->service.bill.payment_id);
 				hps_cstr_append(sz_text, sizeof(sz_text), "\x20");
 				hps_cstr_append(sz_text, sizeof(sz_text), TXT(KG));
 			}
-			else if (hps_cstr_to_int(transaction->service.bill.bill_id) == 2) {//Bulk
+			else if (hps_cstr_to_int(transaction->service.bill.bill_id) == 2) {/*Bulk */
 				hps_cstr_copy(sz_text, sizeof(sz_text), transaction->service.purchase.sale_id);
 				hps_cstr_append(sz_text, sizeof(sz_text), "\x20");
 				hps_cstr_append(sz_text, sizeof(sz_text), TXT(KILOGRAM));
 			}
 		}
-		else if (transaction->c_iso_msg_type == isoSale) {//Oil
+		else if (transaction->c_iso_msg_type == isoSale) {/*Oil */
 			hps_cstr_copy(sz_text, sizeof(sz_text), transaction->service.purchase.sale_id);
 			hps_cstr_append(sz_text, sizeof(sz_text), "\x20\x20");
 			hps_cstr_append(sz_text, sizeof(sz_text), TXT(LITER));
@@ -3294,7 +3341,7 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 
 		printer_print_line(sz_text, 'c');
 	}
-	//------------------------------------------------------------------------------------------------------------------
+	/*------------------------------------------------------------------------------------------------------------------ */
 	switch (transaction->c_iso_msg_type) {
 	case isoNormalCharge:
 		printform_print_field(TXT(VOUCHER_SERIAL_2), transaction->service.recharge.voucher_serial);
@@ -3311,9 +3358,9 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 		printform_print_field(TXT(PAYMENT_ID), transaction->service.bill.payment_id);
 		break;
 	}
-	////------------------------------------------------------------------------------------------------------------------
+	/*//------------------------------------------------------------------------------------------------------------------ */
 	
-	//printform_PrintAmount("Print Amount Rial", transaction->amount, 0);
+	/*printform_PrintAmount("Print Amount Rial", transaction->amount, 0); */
 	switch (transaction->c_iso_msg_type) {
 	case isoSale:
 	case isoSalewID:
@@ -3326,7 +3373,7 @@ void printform_print_print_settlemnet2(transaction_t* transaction) {
 void pv_print_serial_number(void) {
 	hps_cstr_field(sz_temp, 14);
 	hps_cstr_field(sz_temp2, 12);
-	//strcpy(szTemp, "12345");
+	/*strcpy(szTemp, "12345"); */
 	terminal_config_get_serial_number(sz_temp);
 	common_trim_left(sz_temp, '0');
 	hps_cstr_copy_padded(sz_temp2, sz_temp, 10);
@@ -3336,13 +3383,13 @@ void pv_print_serial_number(void) {
 void printform_print_report_date_header( transaction_t* Tran_info) {
 	printform_print_header(Tran_info->terminal_id);
 	printform_print_line_resource(TXT(MERCHANT_REPORTDATE), 'C');
-	//reciept_paper_printMerchantId(Tran_info);
+	/*reciept_paper_printMerchantId(Tran_info); */
 	reciept_paper_print_terminal_id(Tran_info);
 	if (hps_cstr_length(Tran_info->receipt.pos_id) != 0) {
 		printform_print_field(TXT(TERMINAL), Tran_info->receipt.pos_id);
 	}
 }
-//bug
+/*bug */
 void printform_print_report_date_header2_1( transaction_t* Tran_info, const char* szTitleUtf8) {
 	hps_cstr_define(buffer, 255);
 	hps_cstr_define(tmp1, 99);
@@ -3400,23 +3447,23 @@ void printform_print_report_date_header2_1( transaction_t* Tran_info, const char
 
 
 	if (szTitleUtf8 && hps_cstr_compare(szTitleUtf8, TXT(MERCHANT_SUMMARY_REPORT)) == 0) {
-		reciept_paper_print_terminal_id(Tran_info);//TODO: Added by Moslehi
+		reciept_paper_print_terminal_id(Tran_info);/*TODO: Added by Moslehi */
 		if (hps_cstr_length(Tran_info->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), Tran_info->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(Tran_info);		
+		/*reciept_paper_printMerchantId(Tran_info);		 */
 		printer_arabic_set_reverse_mode_printing(1, 1);
 		printform_print_line_resource(szTitleUtf8, 'C');
 		printer_arabic_set_reverse_mode_printing(0, 0);
-		//printform_PrintCurrentDateTime();
+		/*printform_PrintCurrentDateTime(); */
 		return;
 	}
 	if (szTitleUtf8 && (hps_cstr_compare(szTitleUtf8, TXT(REPORT_BY_DATE_TIME)) == 0 || hps_cstr_compare(szTitleUtf8, TXT(REPORT_BY_DATE)) == 0)) {
-		reciept_paper_print_terminal_id(Tran_info);//TODO: Added by Moslehi
+		reciept_paper_print_terminal_id(Tran_info);/*TODO: Added by Moslehi */
 		if (hps_cstr_length(Tran_info->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), Tran_info->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(Tran_info);	
+		/*reciept_paper_printMerchantId(Tran_info);	 */
 		printer_arabic_set_reverse_mode_printing(1, 1);
 		printform_print_line_resource(szTitleUtf8, 'C');
 		printer_arabic_set_reverse_mode_printing(0, 0);
@@ -3429,49 +3476,49 @@ void printform_print_report_date_header2_1( transaction_t* Tran_info, const char
 			printform_print_field(TXT(TERMINAL), terminal_config_get_pos_id());
 		}
 	}
-	//reciept_paper_printMerchantId(Tran_info);
+	/*reciept_paper_printMerchantId(Tran_info); */
 	printer_arabic_set_reverse_mode_printing(1, 1);
 	printform_print_line_resource(szTitleUtf8, 'C');
 	printer_arabic_set_reverse_mode_printing(0, 0);
 }
 void printform_print_advertising_text() {
-	//
-	//		char buffer[192];
-	//		char* p2;
-	//		int c = 0;
-	//
-	//		while (c++ < 5) {
-	//			memset(buffer, 0, 128);
-	//			p2 = strchr(p, '|');//0x7C: '|'
-	//			if (p2) {
-	//				strncpy(buffer, p, (int)(p2 - p));
-	//			}
-	//			else {
-	//				strcpy(buffer, p);
-	//			}
-	//
-	//			p = buffer;
-	//			while (isspace(*p) && *p != '\0') p++;
-	//			if (*p) {
-	//				font_convert_legacy_text(p, -1, true);
-	//				printer_PrintLine(p, 'c');
-	//			}
-	//
-	//			if ((p = p2) == 0) {
-	//				break;
-	//			}
-	//			p++;
-	//		}
-	//	}
+	/* */
+	/*		char buffer[192]; */
+	/*		char* p2; */
+	/*		int c = 0; */
+	/* */
+	/*		while (c++ < 5) { */
+	/*			memset(buffer, 0, 128); */
+	/*			p2 = strchr(p, '|');//0x7C: '|' */
+	/*			if (p2) { */
+	/*				strncpy(buffer, p, (int)(p2 - p)); */
+	/*			} */
+	/*			else { */
+	/*				strcpy(buffer, p); */
+	/*			} */
+	/* */
+	/*			p = buffer; */
+	/*			while (isspace(*p) && *p != '\0') p++; */
+	/*			if (*p) { */
+	/*				font_convert_legacy_text(p, -1, true); */
+	/*				printer_PrintLine(p, 'c'); */
+	/*			} */
+	/* */
+	/*			if ((p = p2) == 0) { */
+	/*				break; */
+	/*			} */
+	/*			p++; */
+	/*		} */
+	/*	} */
 	if (*g_terminal_advertising_text) {
 		hps_cstr_field(buffer, 191);
 		char* p2;
 		char* p = g_terminal_advertising_text;
 		int c = 0;
-		//We dont print the (5th) section because its dedicated to the print minimum amount.
+		/*We dont print the (5th) section because its dedicated to the print minimum amount. */
 		while (c++ < 4) {
 			hps_memset(buffer, 0, 128);
-			p2 = hps_cstr_find_char(p, '|');//0x7C: '|'
+			p2 = hps_cstr_find_char(p, '|');/*0x7C: '|' */
 			if (p2) {
 				hps_cstr_copy_padded(buffer, p, (int)(p2 - p));
 			}
@@ -3484,7 +3531,7 @@ void printform_print_advertising_text() {
 			}
 			if (*p) {
 				font_convert_legacy_text(p, -1, true);
-				if (*p) {//V2.3.61
+				if (*p) {/*V2.3.61 */
 					printer_print_line(p, 'c');
 				}
 			}
@@ -3518,7 +3565,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
 		printform_print_header(pTranInfo->terminal_id);
 		reciept_paper_print_title_of_charge_type(pTranInfo, 2);
-		//printform_PrintResponseCode(pTranInfo);
+		/*printform_PrintResponseCode(pTranInfo); */
 		if (pTranInfo->c_iso_msg_type == isoNormalCharge) {
 			reciept_paper_print_voucher_id(pTranInfo);
 		}
@@ -3529,7 +3576,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 			}
 		}
 
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 
 		reciept_paper_print_card_number(pTranInfo);
 
@@ -3576,35 +3623,35 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 	{
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 		printform_print_header(pTranInfo->terminal_id);
-		//if (pTranInfo->cIsoMsgType == isoSale) {
-		//	strcpy(buffer, "Purchase Parmiss");
-		//}
-		//else if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) {
-		//	strcpy(buffer, "Oil Sale");
-		//}
-		//else {
-		//	if (projectOfPaymentService.status == ALGORITHM_TYPE_IS_EXIST && projectOfPaymentService.type == ALGORITHM_TYPE_FOR_PAYMENT_SERVICE) {
-		//		strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Payment Service");
-		//	}
-		//	else {
-		//		strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Sale with ID");
-		//	}
-		//}
-		//strcat(buffer, " - ");
-		//strcat(buffer, "Print Secondary Receipt");
-		//printer_PrintLineRev(buffer);
+		/*if (pTranInfo->cIsoMsgType == isoSale) { */
+		/*	strcpy(buffer, "Purchase Parmiss"); */
+		/*} */
+		/*else if (pTranInfo->cIsoMsgType == isoSale || pTranInfo->cIsoMsgType == isoSale) { */
+		/*	strcpy(buffer, "Oil Sale"); */
+		/*} */
+		/*else { */
+		/*	if (projectOfPaymentService.status == ALGORITHM_TYPE_IS_EXIST && projectOfPaymentService.type == ALGORITHM_TYPE_FOR_PAYMENT_SERVICE) { */
+		/*		strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Payment Service"); */
+		/*	} */
+		/*	else { */
+		/*		strcpy(buffer, pTranInfo->cIsoMsgType == isoSale ? "Customer Purchase" : "Customer Sale with ID"); */
+		/*	} */
+		/*} */
+		/*strcat(buffer, " - "); */
+		/*strcat(buffer, "Print Secondary Receipt"); */
+		/*printer_PrintLineRev(buffer); */
 		
-		//printer_PrintLine(buffer, 'C');
-		//reciept_paper_printTerminalId(pTranInfo);
+		/*printer_PrintLine(buffer, 'C'); */
+		/*reciept_paper_printTerminalId(pTranInfo); */
 		reciept_paper_print_terminal_id_and_date_time(pTranInfo);
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 		reciept_paper_print_card_number(pTranInfo);
 
 		if (pTranInfo->c_iso_msg_type == isoSalewID) {
-			//TODO: this is for sale with id for zzanjan what must not be displayed saleId
+			/*TODO: this is for sale with id for zzanjan what must not be displayed saleId */
 			{
 				int n_data_length = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)pTranInfo->service.purchase.sale_id);
 				if (n_data_length > 377) {
@@ -3628,7 +3675,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		}
 
 		reciept_paper_print_rrn_and_trace_number(pTranInfo);
-		//reciept_paper_printDateTime(pTranInfo);
+		/*reciept_paper_printDateTime(pTranInfo); */
 		reciept_print_trans_type_and_owner_and_result(pTranInfo,-2);
 		if (pTranInfo->c_iso_msg_type == isoSale || pTranInfo->c_iso_msg_type == isoSale) {
 			const char* oilType = TXT(FUEL);
@@ -3656,11 +3703,11 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		}
 
 		printform_print_amount(TXT(AMOUNT_RIAL), pTranInfo->amount, 1);
-		//{
-		//	char value[32] = { 0 };
-		//	sprintf(value, "***%s***", "Transaction Successful");
-		//	printer_PrintLine(value, 'c');
-		//}
+		/*{ */
+		/*	char value[32] = { 0 }; */
+		/*	sprintf(value, "***%s***", "Transaction Successful"); */
+		/*	printer_PrintLine(value, 'c'); */
+		/*} */
 
 		printform_print_brand_footer();
 		printform_print_force(false, false);
@@ -3679,7 +3726,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 		printform_print_field(TXT(BILL_ID), pTranInfo->service.bill.bill_id);
 		printform_print_field(TXT(BILL_AMOUNT), pTranInfo->service.bill.payment_id);
 		reciept_paper_print_card_number(pTranInfo);
@@ -3697,7 +3744,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 	}
 	break;
 
-		//this case has been added by Moslehi for getting report from 0220 successfull (-999)
+		/*this case has been added by Moslehi for getting report from 0220 successfull (-999) */
 	case isoVerify:
 	{
 		printform_print_header(pTranInfo->terminal_id);
@@ -3706,9 +3753,9 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		case isoReversal:
 			hps_cstr_copy(buffer, sizeof(buffer), TXT(PARMISS_PURCHASE));
 			break;
-// 		case isoSale:
-// 		case isoSale:
-// 		case isoSale:
+/* 		case isoSale: */
+/* 		case isoSale: */
+/* 		case isoSale: */
 			hps_cstr_copy(buffer, sizeof(buffer), TXT(TERME_PURCHASE));
 			break;
 		default:
@@ -3720,9 +3767,9 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		}
 		hps_cstr_append(buffer, sizeof(buffer), " - ");
 		hps_cstr_append(buffer, sizeof(buffer), TXT(PRINT_SECOND_RECEIPT));
-		//////TODO: These line has been commented by Moslehi for deleting highlighting
-		////printer_PrintLineRev(buffer);
-		//printer_PrintLine(buffer, 'c');
+		/*////TODO: These line has been commented by Moslehi for deleting highlighting */
+		/*//printer_PrintLineRev(buffer); */
+		/*printer_PrintLine(buffer, 'c'); */
 		switch (terminal_config_get_paper_reciept_high_light_status()) {
 		case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
 			printer_print_line_rev(buffer);
@@ -3735,12 +3782,12 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 		reciept_paper_print_card_number(pTranInfo);
 
 
 		if (pTranInfo->c_iso_msg_type == isoSalewID) {
-			//TODO: this is for sale with id for zzanjan what must not be displayed saleId
+			/*TODO: this is for sale with id for zzanjan what must not be displayed saleId */
 			{
 				int n_data_length = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)pTranInfo->service.purchase.sale_id);
 				if (n_data_length > 377) {
@@ -3803,7 +3850,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 	}
 	break;
 
-// 	case isoSale:
+/* 	case isoSale: */
 	{
 		font_select(FONT_TARGET_PRINTER, FONT_SIZE_40_BOLD);
 		printform_print_header(pTranInfo->terminal_id);
@@ -3811,56 +3858,37 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 		reciept_paper_print_card_number(pTranInfo);
 
 
 
 		reciept_paper_print_rrn_and_trace_number(pTranInfo);
-		//reciept_paper_printDateTime(pTranInfo);
+		/*reciept_paper_printDateTime(pTranInfo); */
 		reciept_print_trans_type_and_owner_and_result(pTranInfo, -2);
 
 		printform_print_amount(TXT(AMOUNT_RIAL), pTranInfo->amount, 1);
-		//{
-		//	char value[32] = { 0 };
-		//	sprintf(value, "***%s***", "Transaction Successful");
-		//	printer_PrintLine(value, 'c');
-		//}
+		/*{ */
+		/*	char value[32] = { 0 }; */
+		/*	sprintf(value, "***%s***", "Transaction Successful"); */
+		/*	printer_PrintLine(value, 'c'); */
+		/*} */
 
 		printform_print_brand_footer();
 		printform_print_force(false, false);
 	}
 		break;
-// 	case isoSale:
-// 	case isoSale:
+/* 	case isoSale: */
+/* 	case isoSale: */
 	{
 		printform_print_header(pTranInfo->terminal_id);
 
-		switch (pTranInfo->c_iso_msg_type) {
-// 		case isoSale:
-			hps_cstr_copy(buffer, sizeof(buffer), TXT(PARMISS_PURCHASE));
-			break;
-// 		case isoSale:
-// 		case isoSale:
-// 		case isoSale:
-			hps_cstr_copy(buffer, sizeof(buffer), TXT(TERME_PURCHASE));
-			break;
-// 		case isoSale:
-// 		case isoSale:
-			hps_cstr_copy(buffer, sizeof(buffer), TXT(PURCHASE));
-			break;
-		default:
-			if (0)
-				hps_cstr_copy(buffer, sizeof(buffer), pTranInfo->c_iso_msg_type == isoSale ? TXT(PURCHASE) : TXT(PAYMENT_SERVICES));
-			else
-				hps_cstr_copy(buffer, sizeof(buffer), pTranInfo->c_iso_msg_type == isoSale ? TXT(PURCHASE) : TXT(PURCHASE_WITH_ID));
-			break;
-		}
+		hps_cstr_copy(buffer, sizeof(buffer), pTranInfo->c_iso_msg_type == isoSale ? TXT(PURCHASE) : TXT(PURCHASE_WITH_ID));
 		hps_cstr_append(buffer, sizeof(buffer), " - ");
 		hps_cstr_append(buffer, sizeof(buffer), TXT(PRINT_SECOND_RECEIPT));
-		//////TODO: These line has been commented by Moslehi for deleting highlighting
-		////printer_PrintLineRev(buffer);
-		//printer_PrintLine(buffer, 'c');
+		/*////TODO: These line has been commented by Moslehi for deleting highlighting */
+		/*//printer_PrintLineRev(buffer); */
+		/*printer_PrintLine(buffer, 'c'); */
 		switch (terminal_config_get_paper_reciept_high_light_status()) {
 		case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
 			printer_print_line_rev(buffer);
@@ -3873,7 +3901,7 @@ void reciept_paper_print_transaction_again(transaction_t* pTranInfo) {
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printMerchantId(pTranInfo);
+		/*reciept_paper_printMerchantId(pTranInfo); */
 		reciept_paper_print_card_number(pTranInfo);
 		reciept_paper_print_rrn_and_trace_number(pTranInfo);
 		reciept_paper_print_date_time(pTranInfo);
@@ -3911,7 +3939,7 @@ void printform_print72_hours(transaction_t* transaction) {
 		break;
 	}
 
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	switch (transaction->c_iso_msg_type) {
 	case isoSale:
 	case isoSalewID:
@@ -3920,7 +3948,7 @@ void printform_print72_hours(transaction_t* transaction) {
 		printer_print_line(buffer, 'c');
 		break;
 	}
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	font_select(FONT_TARGET_PRINTER, FONT_PRINTER_DEFAULT_SIZE);
 }
 void printform_print_trans_col(transaction_t* pTranInfo) {
@@ -4024,7 +4052,7 @@ void printform_print_trans_col_reference(transaction_t* pTranInfo) {
 		len2 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)s_amt);
 		len3 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)s_space);
 
-		while (len1 + len2 + len3 < 380) { //380 
+		while (len1 + len2 + len3 < 380) { /*380  */
 			hps_cstr_append(s_space, sizeof(s_space), " ");
 			len3 = printer_arabic_get_string_width_based_on_current_printer_font((unsigned char*)s_space);
 		}
@@ -4033,14 +4061,16 @@ void printform_print_trans_col_reference(transaction_t* pTranInfo) {
 	printer_print_line(buffer, 'C');
 }
 void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_TermId) {
+	int i;
 	LOG_DBG(LOG_MOD_TERM_CHG, "i_Merchant: %s", i_Merchant);
 	LOG_DBG(LOG_MOD_TERM_CHG, "i_TermId: %s", i_TermId);
 
+	{
 	hps_cstr_field(b_buff, 255);
 	hps_cstr_define(tmp1, 99);
 	hps_cstr_define(tmp2, 99);
 	transaction_t ti;
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	 terminal_get_date_time(&ti.date_time.gregorian);
 	 date_time_convert_date_from_gregorian_to_persian(&ti.date_time.solar, &ti.date_time.gregorian);
 
@@ -4059,7 +4089,7 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 		hps_cstr_format(b_buff, sizeof(b_buff), "%s", tmp2);
 	}
 	printer_print_line(b_buff, 'C');
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (*terminal_config_get_merchant_phone_number(terminal_config_get_main_terminal_id())) {
 		LOG_MARK(LOG_MOD_TERM_CHG);
 
@@ -4070,7 +4100,7 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 			printform_print_field(TXT(MERCHANT_PHONE_2), b_buff);
 		}
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	switch (terminal_config_get_paper_reciept_high_light_status()) {
 	case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_ON:
 		printer_arabic_set_reverse_mode_printing(1, 1);
@@ -4079,13 +4109,13 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 		LOG_MARK(LOG_MOD_TERM_CHG);
 		break;
 	case SETTINGS_OF_PAPER_RECIEPT_HIGHLIGHT_IS_OFF:
-		//printer_arabic_setReverseModePrinting(1, 1);
+		/*printer_arabic_setReverseModePrinting(1, 1); */
 		printform_print_line_resource(TXT(CHANGE_MERCHANT_2), 'C');
-		//printer_arabic_setReverseModePrinting(0, 0);
+		/*printer_arabic_setReverseModePrinting(0, 0); */
 		LOG_MARK(LOG_MOD_TERM_CHG);
 		break;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (b_updated) {
 		if (hps_cstr_length(i_Merchant) == 0) {
 			LOG_MARK(LOG_MOD_TERM_CHG);
@@ -4103,7 +4133,7 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 			LOG_MARK(LOG_MOD_TERM_CHG);
 
 		}
-		//-------------------------------------------------------------------------------------------------------------------------
+		/*------------------------------------------------------------------------------------------------------------------------- */
 		if (hps_cstr_length(i_TermId) == 0) {
 			LOG_MARK(LOG_MOD_TERM_CHG);
 
@@ -4120,24 +4150,24 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 			LOG_MARK(LOG_MOD_TERM_CHG);
 
 		}
-		//-------------------------------------------------------------------------------------------------------------------------
+		/*------------------------------------------------------------------------------------------------------------------------- */
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	printform_print_field(TXT(MERCHANT), terminal_config_get_main_merchant_id());
 	LOG_DBG(LOG_MOD_TERM_CHG, "terminalConfig_getMainMerchantId(): %s", terminal_config_get_main_merchant_id());
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	printform_print_field(TXT(TERMINAL), terminal_config_get_main_terminal_id());
 	LOG_DBG(LOG_MOD_TERM_CHG, "terminalConfig_getMainTerminalId(): %s", terminal_config_get_main_terminal_id());
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (hps_cstr_length(terminal_config_get_pos_id()) != 0) {
 		printform_print_field(TXT(TERMINAL), terminal_config_get_pos_id());
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	reciept_paper_print_date_time(&ti);
-	//-----------------------------------------------------------------------------------------------------------------------------
-	//printform_PrintSolidLine();
-	//-----------------------------------------------------------------------------------------------------------------------------
-	int i;
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	/*printform_PrintSolidLine(); */
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+
 	for (i = 0; i < terminal_config_get_sub_length_business_id(); i++) {
 		if (terminal_config_get_sub_terminal_id(i)) {
 			receipt_merchant_text(b_buff, sizeof(b_buff), terminal_config_get_merchant_name(terminal_config_get_sub_terminal_id(i)));
@@ -4156,60 +4186,62 @@ void printform_print_merchants_report(bool b_updated, char* i_Merchant, char* i_
 
 
 
-	//if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0)) {
-	//	strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0)));
-	//	font_convert_legacy_text(bBuff, -1, true);
-	//	printer_PrintLine(bBuff, 'C');
-	//
-	//	if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0))) {
-	//		strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0)));
-	//		font_convert_legacy_text(bBuff, -1, false);
-	//		printform_PrintField("Print Merchant Phone", bBuff);
-	//	}
-	//	printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_0));
-	//	printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0));
-	//	//printform_PrintSolidLine();
-	//	
-	//	if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1)) {
-	//		strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1)));
-	//		font_convert_legacy_text(bBuff, -1, true);
-	//		printer_PrintLine(bBuff, 'C');
-	//
-	//		if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1))) {
-	//			strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1)));
-	//			font_convert_legacy_text(bBuff, -1, false);
-	//			printform_PrintField("Print Merchant Phone", bBuff);
-	//		}
-	//		printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_1));
-	//		printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1));
-	//		//printform_PrintSolidLine();
-	//
-	//		if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2)) {
-	//
-	//			strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2)));
-	//			font_convert_legacy_text(bBuff, -1, true);
-	//			printer_PrintLine(bBuff, 'C');
-	//
-	//			if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2))) {
-	//				strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2)));
-	//				font_convert_legacy_text(bBuff, -1, false);
-	//				printform_PrintField("Print Merchant Phone", bBuff);
-	//			}
-	//			printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_2));
-	//			printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2));
-	//		}
-	//	}
-	//}
+	/*if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0)) { */
+	/*	strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0))); */
+	/*	font_convert_legacy_text(bBuff, -1, true); */
+	/*	printer_PrintLine(bBuff, 'C'); */
+	/* */
+	/*	if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0))) { */
+	/*		strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0))); */
+	/*		font_convert_legacy_text(bBuff, -1, false); */
+	/*		printform_PrintField("Print Merchant Phone", bBuff); */
+	/*	} */
+	/*	printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_0)); */
+	/*	printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_0)); */
+	/*	//printform_PrintSolidLine(); */
+	/*	 */
+	/*	if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1)) { */
+	/*		strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1))); */
+	/*		font_convert_legacy_text(bBuff, -1, true); */
+	/*		printer_PrintLine(bBuff, 'C'); */
+	/* */
+	/*		if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1))) { */
+	/*			strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1))); */
+	/*			font_convert_legacy_text(bBuff, -1, false); */
+	/*			printform_PrintField("Print Merchant Phone", bBuff); */
+	/*		} */
+	/*		printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_1)); */
+	/*		printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_1)); */
+	/*		//printform_PrintSolidLine(); */
+	/* */
+	/*		if (terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2)) { */
+	/* */
+	/*			strcpy(bBuff, terminalConfig_getMerchantName(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2))); */
+	/*			font_convert_legacy_text(bBuff, -1, true); */
+	/*			printer_PrintLine(bBuff, 'C'); */
+	/* */
+	/*			if (*terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2))) { */
+	/*				strcpy(bBuff, terminalConfig_getMerchantPhoneNumber(terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2))); */
+	/*				font_convert_legacy_text(bBuff, -1, false); */
+	/*				printform_PrintField("Print Merchant Phone", bBuff); */
+	/*			} */
+	/*			printform_PrintField("Merchant", terminalConfig_getSubMerchantId(BUSINESS_ID_INDEX_OF_SUB_2)); */
+	/*			printform_PrintField("Terminal", terminalConfig_getSubTerminalId(BUSINESS_ID_INDEX_OF_SUB_2)); */
+	/*		} */
+	/*	} */
+	/*} */
 	
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	printform_print_brand_footer();
-	//=============================================================================================================================
+	/*============================================================================================================================= */
 	printform_print_force(0, 0);
-	//=============================================================================================================================
+	/*============================================================================================================================= */
+	}
 }
 bool printform_print_bonus(transaction_t* pTranInfo) {
 	if (pv_is_printing_header(pTranInfo)) {
 		printform_print_header(pTranInfo->terminal_id);
+		{
 		hps_cstr_field(buffer, 127);
 		hps_cstr_copy(buffer, sizeof(buffer), TXT(PURCHASE));
 		hps_cstr_append(buffer, sizeof(buffer), " - ");
@@ -4223,13 +4255,14 @@ bool printform_print_bonus(transaction_t* pTranInfo) {
 		reciept_paper_print_rrn_and_trace_number(pTranInfo);
 		reciept_paper_print_date_time(pTranInfo);
 		LOG_MARK(LOG_MOD_RECEIPT);
+		}
 	}
 	if (pv_is_printing_remnent(pTranInfo)) {
 		hps_cstr_define(value, 31);
 		hps_cstr_format(value, sizeof(value), "***%s***", TXT(TRANSACTION_SUCCESSFUL));
 		printer_print_line(value, 'c');
-		//TODO: Added by Moslehi
-		printform_print_amount(TXT(TIP_AMOUNT), pTranInfo->service.purchase.tip, 0);//printform_PrintAmount(TXT(PRINT_BONUS_AMOUNT), pTranInfo->Balance, 1);
+		/*TODO: Added by Moslehi */
+		printform_print_amount(TXT(TIP_AMOUNT), pTranInfo->service.purchase.tip, 0);/*printform_PrintAmount(TXT(PRINT_BONUS_AMOUNT), pTranInfo->Balance, 1); */
 		printform_print_brand_footer();
 		LOG_MARK(LOG_MOD_RECEIPT);
 		return printform_print_force(false, false);
@@ -4296,11 +4329,12 @@ void printform_pre_print(transaction_t* lpTran) {
 	printform_print_force(false, false);
 	prePrintFlag = true;
 }
-void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check for printing without amount bug
+void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { /*Check for printing without amount bug */
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrePrint_Failed() 1");
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrePrint_Failed() 2, pTranInfo->cIsoMsgType%d", (int)(pTranInfo->c_iso_msg_type));
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrePrint_Failed() 3, nShift: %d", (int)(n_shift));
 
+	{
 	hps_cstr_define(sz_temp, 63);
 
 	hps_cstr_define(buffer, 127);
@@ -4309,41 +4343,41 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 	if (!prePrintFlag)
 		return;
 
-	////-----------------------------------------------------------------------------------------------------------------------------
-	//switch (pTranInfo->cIsoMsgType) {
-	//case isoSale:
-	//case isoBalanceInquiry:
-	//case isoBillPayment:
-	//case isoNormalCharge:
-	//case isoDirectCharge:
-	//	reciept_paper_printTerminalIdAndDateTime(pTranInfo);
-	//	break;
-	//default:
-	//	reciept_paper_printDateTime(pTranInfo);
-	//	break;
-	//}
+	/*//----------------------------------------------------------------------------------------------------------------------------- */
+	/*switch (pTranInfo->cIsoMsgType) { */
+	/*case isoSale: */
+	/*case isoBalanceInquiry: */
+	/*case isoBillPayment: */
+	/*case isoNormalCharge: */
+	/*case isoDirectCharge: */
+	/*	reciept_paper_printTerminalIdAndDateTime(pTranInfo); */
+	/*	break; */
+	/*default: */
+	/*	reciept_paper_printDateTime(pTranInfo); */
+	/*	break; */
+	/*} */
 	reciept_paper_print_terminal_id(pTranInfo);
 	if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 		printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 	}
-	////-----------------------------------------------------------------------------------------------------------------------------
-	//switch (pTranInfo->cIsoMsgType) {
-	//case isoSale:
-	//	break;
-	//case isoBalanceInquiry:
-	//	break;
-	//case isoBillPayment:
-	//	printform_PrintField("Print Billid", pTranInfo->billId);
-	//	printform_PrintField("Print Billamount", pTranInfo->payId);
-	//	break;
-	//case isoNormalCharge:
-	//	break;
-	//case isoDirectCharge:
-	//	break;
-	//default:
-	//	break;
-	//}
-	////-----------------------------------------------------------------------------------------------------------------------------
+	/*//----------------------------------------------------------------------------------------------------------------------------- */
+	/*switch (pTranInfo->cIsoMsgType) { */
+	/*case isoSale: */
+	/*	break; */
+	/*case isoBalanceInquiry: */
+	/*	break; */
+	/*case isoBillPayment: */
+	/*	printform_PrintField("Print Billid", pTranInfo->billId); */
+	/*	printform_PrintField("Print Billamount", pTranInfo->payId); */
+	/*	break; */
+	/*case isoNormalCharge: */
+	/*	break; */
+	/*case isoDirectCharge: */
+	/*	break; */
+	/*default: */
+	/*	break; */
+	/*} */
+	/*//----------------------------------------------------------------------------------------------------------------------------- */
 
 	if (pTranInfo->c_iso_msg_type == isoBillPayment) {
 		hps_cstr_copy(buffer, sizeof(buffer), TXT(BILL_PAYMENT));
@@ -4351,7 +4385,7 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 		hps_cstr_append(buffer, sizeof(buffer), TXT(CUSTOMER_RECEIPT_2));
 
 		printer_print_line_rev(buffer);
-		//printer_PrintLine(buffer, 'C');
+		/*printer_PrintLine(buffer, 'C'); */
 
 
 		reciept_paper_print_terminal_id(pTranInfo);
@@ -4383,8 +4417,8 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 		hps_cstr_append(buffer, sizeof(buffer), " - ");
 		hps_cstr_append(buffer, sizeof(buffer), TXT(CUSTOMER_RECEIPT_2));
 
-		//printer_PrintLineRev(buffer);
-		////printer_PrintLine(buffer, 'C');
+		/*printer_PrintLineRev(buffer); */
+		/*//printer_PrintLine(buffer, 'C'); */
 
 
 		switch (terminal_config_get_paper_reciept_high_light_status()) {
@@ -4403,11 +4437,11 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 		if (terminal_config_get_shift_printing_status() == true) {
 			hps_cstr_define(buffer, 63);
 			if (!n_shift) {
-				//if (0 == terminalConfig_getMerchantCurrentShift(pTranInfo->terminalId)->shiftNumber)
-				//	merchant_LoadCurrentShift(pTranInfo->terminalId);
+				/*if (0 == terminalConfig_getMerchantCurrentShift(pTranInfo->terminalId)->shiftNumber) */
+				/*	merchant_LoadCurrentShift(pTranInfo->terminalId); */
 				n_shift = terminal_config_get_merchant_current_shift(pTranInfo->terminal_id)->shift_number;
 			}
-			hps_cstr_format(buffer, sizeof(buffer), "%s/%02d", sz_temp, n_shift); //%d //temp 
+			hps_cstr_format(buffer, sizeof(buffer), "%s/%02d", sz_temp, n_shift); /*%d //temp  */
 			printform_print_field(TXT(TERMINAL_SHIFT), buffer);
 		}
 		else {
@@ -4416,60 +4450,60 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 
 
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	reciept_paper_print_card_number(pTranInfo);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	reciept_paper_print_rrn_and_trace_number(pTranInfo);
-	//-----------------------------------------------------------------------------------------------------------------------------
-	//reciept_paper_printDateTime(pTranInfo);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	/*reciept_paper_printDateTime(pTranInfo); */
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	if (pTranInfo->c_iso_msg_type == (-999) || pTranInfo->c_iso_msg_type == (-999)) {
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	
-	//switch (pTranInfo->cIsoMsgType) {
-	//case isoSale:
-	//case isoBalanceInquiry:
-	//case isoBillPayment:
-	//case isoNormalCharge:
-	//case isoDirectCharge:
-	//	reciept_paper_printTitleAndResponseCode(pTranInfo, RECIEPT_PAPER_IS_FOR_CUSTOMER);
-	//	break;
-	//
-	//default:
-	//{
-	//	if (pTranInfo->actionCode == 0) {
-	//		printform_PrintResponseCode(pTranInfo);
-	//	}
-	//	else {
-	//		if (pTranInfo->communicationError) {
-	//			if (pTranInfo->communicationError == COMM_ERR_RECEIVETIMEOUT || pTranInfo->communicationError == COMM_ERR_RECEIVEERROR) {
-	//				char buffer[256] = { 0 };
-	//				sprintf(buffer, "***%s***", "Tran Error Unsucessfull Operation");
-	//				printer_PrintLine(buffer, 'c');
-	//
-	//				if (pTranInfo->cIsoMsgType != isoBillPayment && pTranInfo->cIsoMsgType != isoBillPaymentInq) {
-	//					memset(buffer, 0x00, sizeof(buffer));
-	//
-	//					strcpy(buffer, "If debited, amount will be refunded within 72 hours; otherwise call 1688.");
-	//					/* already CP1256 */
-	//					printer_PrintLine(buffer, 'c');
-	//				}
-	//			}
-	//			else {
-	//				sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin");
-	//				printer_PrintLine(buffer, 'c');
-	//			}
-	//		}
-	//		else {
-	//			printform_PrintResponseCode(pTranInfo);
-	//		}
-	//	}
-	//	//sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin");
-	//	//printer_PrintLine(buffer, 'c');
-	//}
-	//break;
-	//}
+	/*switch (pTranInfo->cIsoMsgType) { */
+	/*case isoSale: */
+	/*case isoBalanceInquiry: */
+	/*case isoBillPayment: */
+	/*case isoNormalCharge: */
+	/*case isoDirectCharge: */
+	/*	reciept_paper_printTitleAndResponseCode(pTranInfo, RECIEPT_PAPER_IS_FOR_CUSTOMER); */
+	/*	break; */
+	/* */
+	/*default: */
+	/*{ */
+	/*	if (pTranInfo->actionCode == 0) { */
+	/*		printform_PrintResponseCode(pTranInfo); */
+	/*	} */
+	/*	else { */
+	/*		if (pTranInfo->communicationError) { */
+	/*			if (pTranInfo->communicationError == COMM_ERR_RECEIVETIMEOUT || pTranInfo->communicationError == COMM_ERR_RECEIVEERROR) { */
+	/*				char buffer[256] = { 0 }; */
+	/*				sprintf(buffer, "***%s***", "Tran Error Unsucessfull Operation"); */
+	/*				printer_PrintLine(buffer, 'c'); */
+	/* */
+	/*				if (pTranInfo->cIsoMsgType != isoBillPayment && pTranInfo->cIsoMsgType != isoBillPaymentInq) { */
+	/*					memset(buffer, 0x00, sizeof(buffer)); */
+	/* */
+	/*					strcpy(buffer, "If debited, amount will be refunded within 72 hours; otherwise call 1688."); */
+	/*					/ * already CP1256 * / */
+	/*					printer_PrintLine(buffer, 'c'); */
+	/*				} */
+	/*			} */
+	/*			else { */
+	/*				sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin"); */
+	/*				printer_PrintLine(buffer, 'c'); */
+	/*			} */
+	/*		} */
+	/*		else { */
+	/*			printform_PrintResponseCode(pTranInfo); */
+	/*		} */
+	/*	} */
+	/*	//sprintf(buffer, "***%s***", "Tran Error Unsucessfull Connectin"); */
+	/*	//printer_PrintLine(buffer, 'c'); */
+	/*} */
+	/*break; */
+	/*} */
 	
 	if (pTranInfo->result.action_code == 0) {
 		printform_print_response_code(pTranInfo);
@@ -4501,7 +4535,7 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 	hps_cstr_format(buffer, sizeof(buffer), "***%s***", TXT(COULD_NOT_CONNECT_TO_HOST));
 	printer_print_line(buffer, 'c');
 	
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 
 
 	switch (pTranInfo->c_iso_msg_type) {
@@ -4510,11 +4544,13 @@ void printform_pre_print_failed(transaction_t* pTranInfo, int n_shift) { //Check
 
 	printform_print_brand_footer();
 	printform_print_force(false, false);
+	}
 }
 void printform_pre_print_failed_charge(transaction_t* pTranInfo) {
 
 	LOG_DBG(LOG_MOD_RECEIPT, "printform_PrePrint_Failed_Charge() 1");
 
+	{
 	hps_cstr_define(buffer, 63);
 
 	if (!prePrintFlag)
@@ -4527,14 +4563,14 @@ void printform_pre_print_failed_charge(transaction_t* pTranInfo) {
 	switch (pTranInfo->c_iso_msg_type)	{
 	case isoNormalCharge:
 		reciept_paper_print_voucher_id(pTranInfo);
-		//reciept_paper_printVoucherIdAndDateTime(pTranInfo);
+		/*reciept_paper_printVoucherIdAndDateTime(pTranInfo); */
 		break;
 	case isoDirectCharge:
 		reciept_paper_print_terminal_id(pTranInfo);
 		if (hps_cstr_length(pTranInfo->receipt.pos_id) != 0) {
 			printform_print_field(TXT(TERMINAL), pTranInfo->receipt.pos_id);
 		}
-		//reciept_paper_printTerminalIdAndDateTime(pTranInfo);
+		/*reciept_paper_printTerminalIdAndDateTime(pTranInfo); */
 		break;
 	}
 
@@ -4547,7 +4583,7 @@ void printform_pre_print_failed_charge(transaction_t* pTranInfo) {
 	reciept_paper_print_rrn_and_trace_number(pTranInfo);
 	reciept_paper_print_date_time(pTranInfo);
 
-	//reciept_paper_printTitleAndResponseCode(pTranInfo, RECIEPT_PAPER_IS_FOR_CUSTOMER);
+	/*reciept_paper_printTitleAndResponseCode(pTranInfo, RECIEPT_PAPER_IS_FOR_CUSTOMER); */
 
 	if (pTranInfo->result.action_code == 0) {
 		printform_print_response_code(pTranInfo);
@@ -4577,6 +4613,7 @@ void printform_pre_print_failed_charge(transaction_t* pTranInfo) {
 
 	printform_print_brand_footer();
 	printform_print_force(false, false);
+	}
 }
 void printform_change_merchant(transaction_t* pTranInfo, char* i_Merchant, char* i_TermId) {
 	hps_cstr_define(sz_temp, 63);
@@ -4625,40 +4662,40 @@ void printform_change_merchant(transaction_t* pTranInfo, char* i_Merchant, char*
 	printform_print_brand_footer();
 	printform_print_force(false, false);
 }
-//======================================================================================
+/*====================================================================================== */
 void printform_date_time_terminal( transaction_t* pTranInfo) {
-	//printform_DateTimeTerminal....	
+	/*printform_DateTimeTerminal....	 */
 	hps_cstr_define(sz_temp, 63);
 	hps_cstr_define(sz_terminal_id_trimed, 8);
 
 	hps_cstr_copy(sz_terminal_id_trimed, sizeof(sz_terminal_id_trimed), pTranInfo->terminal_id);
-	//common_trimLeft(szTerminalID_Trimed, '0') ;
+	/*common_trimLeft(szTerminalID_Trimed, '0') ; */
 
 	hps_cstr_format(sz_temp, sizeof(sz_temp), "%s/%2.2d:%2.2d-%2.2d/%2.2d/%4.4d", sz_terminal_id_trimed, pTranInfo->date_time.gregorian.hour, pTranInfo->date_time.gregorian.minute,
 		pTranInfo->date_time.solar.day, pTranInfo->date_time.solar.month, pTranInfo->date_time.solar.year);
 	font_convert_legacy_text(sz_temp, -1, false);
 	receipt_print_time_terminal(sz_temp);
 }
-//=========================================================================================================================
-//=========================================================================================================================
-//=========================================================================================================================
-//=========================================================================================================================
-//=========================================================================================================================
+/*========================================================================================================================= */
+/*========================================================================================================================= */
+/*========================================================================================================================= */
+/*========================================================================================================================= */
+/*========================================================================================================================= */
 void print_rep_scroll_trans_details(transaction_t* tran_info) {
-	//Print_RepScrollTransDetails ...
+	/*Print_RepScrollTransDetails ... */
 
 	printform_print_print_settlemnet2(tran_info);
 
-	//TODO: Added by Moslehi
+	/*TODO: Added by Moslehi */
 	printform_print_brand_footer();
 
-	//TODO: These following lines has been commented by Moslehi
-	//printform_printForce(false, false);
-	//repscroll_HeaderMustPrint = true;
+	/*TODO: These following lines has been commented by Moslehi */
+	/*printform_printForce(false, false); */
+	/*repscroll_HeaderMustPrint = true; */
 }
-//=================================================================================================================================
+/*================================================================================================================================= */
 
-//This is main function
+/*This is main function */
 void reciept_demo_show_transaction_1(transaction_t* transaction) {
 	int n_yes;
 	int n_no;
@@ -4670,20 +4707,20 @@ void reciept_demo_show_transaction_1(transaction_t* transaction) {
 	int n_width = 300;
 	int line = 1;
 	hps_cstr_define(sz_thousands_number, 39);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	screen_clear();
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	bmp_draw_bg_image(0, 0, "icon_tran_ok.jpg");
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	screen_color_set_fore_ground_color(rgb_color_get_color(0xFF, RGB_COLOR_WHITE));
 	hps_zero_obj(s_tmp);
 	hps_cstr_format(s_tmp, sizeof(s_tmp), "**%s**", TXT(TRANSACTION_SUCCESSFUL));
 	font_select_display_raw(FONT_SIZE_32_BOLD);
 	screen_show_string_on_center(0, s_tmp);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	font_select_display_raw(FONT_SIZE_24_BOLD);
-	//-----------------------------------------------------------------------------------------------------------------------------
-	{//traceNumber
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	{/*traceNumber */
 		hps_cstr_format(tmp_value, sizeof(tmp_value), "%d", transaction->reference.stan);
 		hps_cstr_copy(s_tmp, sizeof(s_tmp), TXT(TRACE_NUMBER));
 
@@ -4699,8 +4736,8 @@ void reciept_demo_show_transaction_1(transaction_t* transaction) {
 		screen_show_string_on_center(line, s_tmp);
 		line++;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
-	{//rrn
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	{/*rrn */
 		n_spaces = 0;
 		hps_zero_obj(tmp_value);
 		hps_zero_obj(s_tmp);
@@ -4721,8 +4758,8 @@ void reciept_demo_show_transaction_1(transaction_t* transaction) {
 		screen_show_string_on_center(line, s_tmp);
 		line++;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
-	{//amount
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	{/*amount */
 		char* p = transaction->amount;
 		while (*p == '0') {
 			p++;
@@ -4750,8 +4787,8 @@ void reciept_demo_show_transaction_1(transaction_t* transaction) {
 		screen_show_string_on_center(line, s_tmp);
 		line++;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
-	{//ask question
+	/*----------------------------------------------------------------------------------------------------------------------------- */
+	{/*ask question */
 		screen_color_set_fore_ground_color(rgb_color_get_color(0xFF, RGB_COLOR_YELLOW));
 		n_spaces = 0;
 		hps_zero_obj(tmp_value);
@@ -4774,13 +4811,13 @@ void reciept_demo_show_transaction_1(transaction_t* transaction) {
 		screen_show_string_on_center(line, s_tmp);
 		line++;
 	}
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	font_select_display_raw(FONT_SIZE_08);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 
 
 }
-//This is test function
+/*This is test function */
 void reciept_demo_show_transaction_2(transaction_t* transaction) {
 
 	int n_yes;
@@ -4793,25 +4830,25 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 	int n_width = 300;
 	int line = 1;
 	hps_cstr_define(sz_thousands_number, 39);
-	//-----------------------------------------------------------------------------------------------------------------------------
+	/*----------------------------------------------------------------------------------------------------------------------------- */
 	switch (screen_is_color()) {
 	case true:
 	{
 		LOG_DBG(LOG_MOD_RECEIPT, "reciept_demo_showTransaction 1");
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		screen_clear();
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		bmp_draw_bg_image(0, 0, "icon_tran_ok.jpg");
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		screen_color_set_fore_ground_color(rgb_color_get_color(0xFF, RGB_COLOR_WHITE));
 		hps_zero_obj(s_tmp);
 		hps_cstr_format(s_tmp, sizeof(s_tmp), "**%s**", TXT(TRANSACTION_SUCCESSFUL));
 		font_select_display_raw(FONT_SIZE_32_BOLD);
 		screen_show_string_on_center(0, s_tmp);
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		font_select_display_raw(FONT_SIZE_24_BOLD);
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//traceNumber
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*traceNumber */
 			hps_cstr_format(tmp_value, sizeof(tmp_value), "%d", transaction->reference.stan);
 			hps_cstr_copy(s_tmp, sizeof(s_tmp), TXT(TRACE_NUMBER));
 
@@ -4827,8 +4864,8 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//rrn
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*rrn */
 			n_spaces = 0;
 			hps_zero_obj(tmp_value);
 			hps_zero_obj(s_tmp);
@@ -4849,8 +4886,8 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//amount
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*amount */
 			char* p = transaction->amount;
 			while (*p == '0') {
 				p++;
@@ -4878,8 +4915,8 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//ask question
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*ask question */
 			screen_color_set_fore_ground_color(rgb_color_get_color(0xFF, RGB_COLOR_YELLOW));
 			n_spaces = 0;
 			hps_zero_obj(tmp_value);
@@ -4902,21 +4939,21 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		font_select_display_raw(FONT_SIZE_08);
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 	}
 	break;
 	case false:
 	{
 		LOG_DBG(LOG_MOD_RECEIPT, "reciept_demo_showTransaction 2");
 
-		//-----------------------------------------------------------------------------------------------------------------------------
-		//screen_clear();
-		//-----------------------------------------------------------------------------------------------------------------------------
-		//bmp_DrawBgImage(0, 0, "icon_tran_ok.jpg");
-		//-----------------------------------------------------------------------------------------------------------------------------
-		//screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_WHITE));
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		/*screen_clear(); */
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		/*bmp_DrawBgImage(0, 0, "icon_tran_ok.jpg"); */
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		/*screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_WHITE)); */
 		hps_zero_obj(s_tmp);
 		hps_cstr_format(s_tmp, sizeof(s_tmp), "**%s**", TXT(TRANSACTION_SUCCESSFUL));
 		font_select_display_raw(FONT_SIZE_16);
@@ -4924,10 +4961,10 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 		screen_show_string_on_center(0, s_tmp);
 		
 		timer_create_delay(1000);
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		font_select_display_raw(FONT_SIZE_24_BOLD);
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//traceNumber
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*traceNumber */
 			hps_cstr_format(tmp_value, sizeof(tmp_value), "%d", transaction->reference.stan);
 			hps_cstr_copy(s_tmp, sizeof(s_tmp), TXT(TRACE_NUMBER));
 
@@ -4945,8 +4982,8 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 		}
 
 		timer_create_delay(1000);
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//rrn
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*rrn */
 			n_spaces = 0;
 			hps_zero_obj(tmp_value);
 			hps_zero_obj(s_tmp);
@@ -4967,8 +5004,8 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//amount
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*amount */
 			char* p = transaction->amount;
 			while (*p == '0') {
 				p++;
@@ -4996,9 +5033,9 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
-		{//ask question
-			//screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_YELLOW));
+		/*----------------------------------------------------------------------------------------------------------------------------- */
+		{/*ask question */
+			/*screen_color_setForeGroundColor(rgbColor_getColor(0xFF, RGB_COLOR_YELLOW)); */
 			n_spaces = 0;
 			hps_zero_obj(tmp_value);
 			hps_zero_obj(s_tmp);
@@ -5020,9 +5057,9 @@ void reciept_demo_show_transaction_2(transaction_t* transaction) {
 			screen_show_string_on_center(line, s_tmp);
 			line++;
 		}
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 		font_select_display_raw(FONT_SIZE_08);
-		//-----------------------------------------------------------------------------------------------------------------------------
+		/*----------------------------------------------------------------------------------------------------------------------------- */
 
 	}
 	break;
@@ -5277,5 +5314,5 @@ void reciept_demo_show_transaction(transaction_t *transaction) {
 	LOG_MARK(LOG_MOD_DEMO_RCPT);
 }
 
-//===================================================================================================================================
+/*=================================================================================================================================== */
 

@@ -11,7 +11,7 @@ typedef enum {
 	PICC_NOT_OK,
 	PICC_OK,
 	PICC_NOT_EXIST,
-	PICC_CANCELED,
+	PICC_CANCELED
 }picc_test;
 
 #define PICC_TEST_ITEMS(item_) \

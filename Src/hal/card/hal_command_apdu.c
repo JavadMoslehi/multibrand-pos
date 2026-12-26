@@ -4,7 +4,7 @@
 #include "hps/memory/hps_memory.h"
 #include "hps/memory/hps_mempool.h"
 HPS_MEMPOOL_DEFINE(cmd_apdu_pool, command_apdu, 8u)
-//============================================================================================================
+/*============================================================================================================ */
 void command_apdu_reset(command_apdu* thisCommandApdu) {
 	if (thisCommandApdu != NULL) {
         hps_secure_zero(thisCommandApdu, sizeof(*thisCommandApdu));
@@ -74,8 +74,8 @@ void command_apdu_set_epilogue_data_length(command_apdu* thisCommandApdu, unsign
 unsigned short command_apdu_get_epilogue_data_length(command_apdu* thisCommandApdu) {
 	return thisCommandApdu->Le;
 }
-//====================================================================================================================
-//This is true for apdu
+/*==================================================================================================================== */
+/*This is true for apdu */
 
 
 
@@ -84,7 +84,7 @@ unsigned short command_apdu_get_epilogue_data_length(command_apdu* thisCommandAp
 
 
 
-//these functions are for testing, if these functions act correctly, use them and up functions should be deleted
+/*these functions are for testing, if these functions act correctly, use them and up functions should be deleted */
 command_apdu* command_apdu_create_case4(command_apdu* thisCommandApdu, unsigned char input_class, unsigned char input_instruction, unsigned char input_parameter1, unsigned char input_parameter2, unsigned short input_data_length, unsigned char* inputData, unsigned short input_epilogue_data_length) {
     if (thisCommandApdu == NULL || input_data_length > sizeof(thisCommandApdu->DataIn) ||
         (input_data_length != 0u && inputData == NULL)) {
@@ -112,7 +112,7 @@ command_apdu* command_apdu_create_case1(command_apdu* thisCommandApdu, unsigned 
 
 
 
-//====================================================================================================================
+/*==================================================================================================================== */
 void command_apdu_debug(command_apdu *apdu) {
     if (apdu == NULL) {
         return;
@@ -121,13 +121,13 @@ void command_apdu_debug(command_apdu *apdu) {
               (unsigned int)apdu->Command[0], (unsigned int)apdu->Command[1],
               (unsigned int)apdu->Lc, (unsigned int)apdu->Le);
 }
-//====================================================================================================================
+/*==================================================================================================================== */
 
-//====================================================================================================================
+/*==================================================================================================================== */
 void apdu_debug(command_apdu* commandApdu, response_apdu* responseApdu) {
 	command_apdu_debug(commandApdu);
 }
-//====================================================================================================================
+/*==================================================================================================================== */
 
 
 
@@ -282,110 +282,110 @@ void apdu_debug(command_apdu* commandApdu, response_apdu* responseApdu) {
 
 
 
-////============================================================================================================
-///*------------------------------------------------------------
-//* FiLEName: apdu.c
-//* Author: masoud
-//* Date: 2017-11-21
-//------------------------------------------------------------*/
-//
-////#include "include.h"
-//unsigned char checkAPDU(ResponseApdu* response, unsigned short SW12) {
-//	return (response->SWA * 0x100 + response->SWB) == SW12;
-//}
-//unsigned char authenticatePED_part1(int SrcKeyIdx, int KeySetVer, int DivType, unsigned char Mode, unsigned char * Uid, unsigned char * EncRndB, unsigned char * EncSessionKey) {
-//	unsigned char ret;
-//	int iRet = OsPedDFAuthDiver(SrcKeyIdx, KeySetVer, DivType, Mode, Uid, EncRndB, EncSessionKey);
-//	ret = (iRet == 0x00);
-//	return ret;
-//}
-//unsigned char authenticatePED_part2(unsigned char * EncRndA) {
-//	unsigned char ret;
-//
-//	int iRet = OsPedDFAuthMerge(EncRndA, 8);
-//
-//	ret = (iRet == 0x00);
-//
-//	return ret;
-//}
-//unsigned char trancievePICCAPDU(unsigned char CLA, unsigned char INS, unsigned char P1, unsigned char P2, unsigned char* Data, unsigned char LC, unsigned char LE, ResponseApdu* response, unsigned short expectedSW12) {
-//	unsigned char ret = 0;
-//	CommandApdu apdu;
-//
-//	apdu.Command[0] = CLA;
-//	apdu.Command[1] = INS;
-//	apdu.Command[2] = P1;
-//	apdu.Command[3] = P2;
-//	apdu.Lc = LC;
-//	apdu.Le = LE;
-//	memcpy(&apdu.DataIn[0], &Data[0], LC);
-//
-//	//OsPiccIsoCommand(0, &apdu, response);
-//	piccReader_transmit(&apdu, response);
-//
-//	ret = checkAPDU(response, expectedSW12);
-//
-//	return ret;
-//}
-//unsigned char trancieveDESPICCAPDU(unsigned char INS, unsigned char* Data, unsigned char LC, unsigned char autoAF, ResponseApdu* response, unsigned short expectedSW12) {
-//	unsigned char ret;
-//	unsigned char tmpBuffer[512];
-//	unsigned short tmpBufferIndex = 0;
-//	CommandApdu apdu;
-//	int iRet = 0xFF;
-//	do {
-//		if ((iRet == 0xFF) || (!autoAF) || (response->SWB != 0xAF)) {
-//			apdu.Command[0] = 0x90;
-//			apdu.Command[1] = INS;
-//			apdu.Command[2] = 0x00;
-//			apdu.Command[3] = 0x00;
-//			apdu.Lc = LC;
-//			if (Data) {
-//				memcpy(&apdu.DataIn[0], &Data[0], LC);
-//			}
-//			apdu.Le = 0x0100;
-//		}
-//		else {
-//			apdu.Command[0] = 0x90;
-//			apdu.Command[1] = 0xAF;
-//			apdu.Command[2] = 0x00;
-//			apdu.Command[3] = 0x00;
-//			apdu.Lc = 0x00;
-//			apdu.Le = 0x0100;
-//		}
-//		//iRet = OsPiccIsoCommand(0, &apdu, response);
-//		iRet = piccReader_transmit(&apdu, response);
-//		if ((response->SWA == 0x91) && ((response->SWB == 0x00)
-//			||
-//			(response->SWB == 0xAF)) && (response->LenOut > 0)) {
-//			memcpy(&tmpBuffer[tmpBufferIndex], response->DataOut, response->LenOut);
-//			tmpBufferIndex += response->LenOut;
-//		}
-//	} while (autoAF && (response->SWB == 0xAF) && (tmpBufferIndex <= 512));
-//
-//	if (tmpBufferIndex > 0) {
-//		memcpy(&response->DataOut[0], &tmpBuffer[0], tmpBufferIndex);
-//		response->LenOut = tmpBufferIndex;
-//	}
-//	ret = checkAPDU(response, expectedSW12);
-//	return ret;
-//}
-//unsigned char getAID(ResponseApdu* response) {
-//	unsigned char ret;
-//	CommandApdu apdu;
-//	int iRet = 0xFF;
-//
-//	apdu.Command[0] = 0x90;
-//	apdu.Command[1] = 0x6A;
-//	apdu.Command[2] = 0x00;
-//	apdu.Command[3] = 0x00;
-//	apdu.Lc = 0;
-//	apdu.Le = 0x0100;
-//
-//	//iRet = OsPiccIsoCommand(0, &apdu, response);
-//	iRet = piccReader_transmit(&apdu, response);
-//	ret = (iRet == 0x00) ? 1 : 0;
-//	return ret;
-//}
-////============================================================================================================
+/*//============================================================================================================ */
+/*/ *------------------------------------------------------------ */
+/** FiLEName: apdu.c */
+/** Author: masoud */
+/** Date: 2017-11-21 */
+/*------------------------------------------------------------* / */
+/* */
+/*//#include "include.h" */
+/*unsigned char checkAPDU(ResponseApdu* response, unsigned short SW12) { */
+/*	return (response->SWA * 0x100 + response->SWB) == SW12; */
+/*} */
+/*unsigned char authenticatePED_part1(int SrcKeyIdx, int KeySetVer, int DivType, unsigned char Mode, unsigned char * Uid, unsigned char * EncRndB, unsigned char * EncSessionKey) { */
+/*	unsigned char ret; */
+/*	int iRet = OsPedDFAuthDiver(SrcKeyIdx, KeySetVer, DivType, Mode, Uid, EncRndB, EncSessionKey); */
+/*	ret = (iRet == 0x00); */
+/*	return ret; */
+/*} */
+/*unsigned char authenticatePED_part2(unsigned char * EncRndA) { */
+/*	unsigned char ret; */
+/* */
+/*	int iRet = OsPedDFAuthMerge(EncRndA, 8); */
+/* */
+/*	ret = (iRet == 0x00); */
+/* */
+/*	return ret; */
+/*} */
+/*unsigned char trancievePICCAPDU(unsigned char CLA, unsigned char INS, unsigned char P1, unsigned char P2, unsigned char* Data, unsigned char LC, unsigned char LE, ResponseApdu* response, unsigned short expectedSW12) { */
+/*	unsigned char ret = 0; */
+/*	CommandApdu apdu; */
+/* */
+/*	apdu.Command[0] = CLA; */
+/*	apdu.Command[1] = INS; */
+/*	apdu.Command[2] = P1; */
+/*	apdu.Command[3] = P2; */
+/*	apdu.Lc = LC; */
+/*	apdu.Le = LE; */
+/*	memcpy(&apdu.DataIn[0], &Data[0], LC); */
+/* */
+/*	//OsPiccIsoCommand(0, &apdu, response); */
+/*	piccReader_transmit(&apdu, response); */
+/* */
+/*	ret = checkAPDU(response, expectedSW12); */
+/* */
+/*	return ret; */
+/*} */
+/*unsigned char trancieveDESPICCAPDU(unsigned char INS, unsigned char* Data, unsigned char LC, unsigned char autoAF, ResponseApdu* response, unsigned short expectedSW12) { */
+/*	unsigned char ret; */
+/*	unsigned char tmpBuffer[512]; */
+/*	unsigned short tmpBufferIndex = 0; */
+/*	CommandApdu apdu; */
+/*	int iRet = 0xFF; */
+/*	do { */
+/*		if ((iRet == 0xFF) || (!autoAF) || (response->SWB != 0xAF)) { */
+/*			apdu.Command[0] = 0x90; */
+/*			apdu.Command[1] = INS; */
+/*			apdu.Command[2] = 0x00; */
+/*			apdu.Command[3] = 0x00; */
+/*			apdu.Lc = LC; */
+/*			if (Data) { */
+/*				memcpy(&apdu.DataIn[0], &Data[0], LC); */
+/*			} */
+/*			apdu.Le = 0x0100; */
+/*		} */
+/*		else { */
+/*			apdu.Command[0] = 0x90; */
+/*			apdu.Command[1] = 0xAF; */
+/*			apdu.Command[2] = 0x00; */
+/*			apdu.Command[3] = 0x00; */
+/*			apdu.Lc = 0x00; */
+/*			apdu.Le = 0x0100; */
+/*		} */
+/*		//iRet = OsPiccIsoCommand(0, &apdu, response); */
+/*		iRet = piccReader_transmit(&apdu, response); */
+/*		if ((response->SWA == 0x91) && ((response->SWB == 0x00) */
+/*			|| */
+/*			(response->SWB == 0xAF)) && (response->LenOut > 0)) { */
+/*			memcpy(&tmpBuffer[tmpBufferIndex], response->DataOut, response->LenOut); */
+/*			tmpBufferIndex += response->LenOut; */
+/*		} */
+/*	} while (autoAF && (response->SWB == 0xAF) && (tmpBufferIndex <= 512)); */
+/* */
+/*	if (tmpBufferIndex > 0) { */
+/*		memcpy(&response->DataOut[0], &tmpBuffer[0], tmpBufferIndex); */
+/*		response->LenOut = tmpBufferIndex; */
+/*	} */
+/*	ret = checkAPDU(response, expectedSW12); */
+/*	return ret; */
+/*} */
+/*unsigned char getAID(ResponseApdu* response) { */
+/*	unsigned char ret; */
+/*	CommandApdu apdu; */
+/*	int iRet = 0xFF; */
+/* */
+/*	apdu.Command[0] = 0x90; */
+/*	apdu.Command[1] = 0x6A; */
+/*	apdu.Command[2] = 0x00; */
+/*	apdu.Command[3] = 0x00; */
+/*	apdu.Lc = 0; */
+/*	apdu.Le = 0x0100; */
+/* */
+/*	//iRet = OsPiccIsoCommand(0, &apdu, response); */
+/*	iRet = piccReader_transmit(&apdu, response); */
+/*	ret = (iRet == 0x00) ? 1 : 0; */
+/*	return ret; */
+/*} */
+/*//============================================================================================================ */
 

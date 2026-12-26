@@ -55,7 +55,7 @@ iso8583_format_t iso8583_mti_get_format(const iso8583_mti_t *self)
 
 iso8583_mti_t *(iso8583_mti_default)(iso8583_mti_t *self)
 {
-    static const iso8583_mti_t empty = { 0 };
+    static const iso8583_mti_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -113,7 +113,7 @@ bool (iso8583_mti_equals)(const iso8583_mti_t *a, const iso8583_mti_t *b)
 
 bool (iso8583_mti_is_default)(const iso8583_mti_t *self)
 {
-    static const iso8583_mti_t empty = { 0 };
+    static const iso8583_mti_t empty;
     return iso8583_mti_equals(self, &empty);
 }
 

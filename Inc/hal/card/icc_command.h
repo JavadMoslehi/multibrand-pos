@@ -11,8 +11,8 @@ typedef struct {
 
 	unsigned char com_type;
 
-	unsigned short data_in_len;  // absolute data in len
-	unsigned short command_len; // absolute Command len
+	unsigned short data_in_len;  /* absolute data in len */
+	unsigned short command_len; /* absolute Command len */
 	unsigned short Lc;
 	unsigned short le;
 	unsigned short len_out;

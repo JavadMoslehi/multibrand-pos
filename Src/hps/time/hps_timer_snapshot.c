@@ -85,7 +85,7 @@ bool hps_timer_snapshot_get_expired(const hps_timer_snapshot_t *const self)
 
 hps_timer_snapshot_t *(hps_timer_snapshot_default)(hps_timer_snapshot_t *self)
 {
-    static const hps_timer_snapshot_t empty = { 0 };
+    static const hps_timer_snapshot_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -142,7 +142,7 @@ bool (hps_timer_snapshot_equals)(const hps_timer_snapshot_t *a, const hps_timer_
 
 bool (hps_timer_snapshot_is_default)(const hps_timer_snapshot_t *self)
 {
-    static const hps_timer_snapshot_t empty = { 0 };
+    static const hps_timer_snapshot_t empty;
     return hps_timer_snapshot_equals(self, &empty);
 }
 

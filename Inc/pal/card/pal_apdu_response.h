@@ -8,7 +8,7 @@ extern "C" {
 #endif
 
 #define RESPONSE_APDU_DATA_OUT_MAXIMUM_LENGTH 512
-//====================================================================================================================
+/*==================================================================================================================== */
 typedef struct {
     unsigned short LenOut;
     hps_vec_storage(DataOut, unsigned char, RESPONSE_APDU_DATA_OUT_MAXIMUM_LENGTH);

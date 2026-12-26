@@ -258,7 +258,7 @@ unsigned char pv_hexa_byte(unsigned char s[3]) {
 
 /**********************************************************************/
 
-int pv_transpose(unsigned char Data[64 + 1], unsigned char T[64 + 1], int n) {
+int pv_transpose(unsigned char *Data, unsigned char *T, int n) {
 	hps_vec_storage(X, unsigned char, 64 + 1);
 	int i;
 	hps_memcpy(X, Data, 64);
@@ -416,7 +416,7 @@ int pv_des_bin(int funct, unsigned char plain_text[64 + 1], unsigned char Key[64
 	unsigned char i;
 	unsigned char j;
 	hps_vec_storage(A, unsigned char, 64 + 1);
-	//unsigned char  B[64+1];
+	/*unsigned char  B[64+1]; */
 	hps_vec_storage(X, unsigned char, 64 + 1);
 	hps_vec_storage(buff, unsigned char, 32 + 1);
 
@@ -479,7 +479,7 @@ int pv_des_hex(int  funct, unsigned char plain_text[16 + 1], unsigned char Key[1
 
 /**********************************************************************/
 
-int pv_des(int funct, unsigned char Format, unsigned char plain_text[64 + 1], unsigned char Key[64 + 1], unsigned char cipher_text[64 + 1]) {
+int pv_des(int funct, unsigned char Format, unsigned char *plain_text, unsigned char *Key, unsigned char *cipher_text) {
 	/* ^ B = Binary      */
 	/*   H = Hexadecimal */
 	/*   C = Character   */
@@ -652,7 +652,7 @@ bool pv_calculate_mac(unsigned char* tak_lmk, int data_len, unsigned char* data,
 	int cpt;
 	bool ok = false;
 
-	//sprintf(detail, "Start CalculMac(%.16s, %d, %.40s)", tak_lmk, data_len, data);
+	/*sprintf(detail, "Start CalculMac(%.16s, %d, %.40s)", tak_lmk, data_len, data); */
 
 	if (!tak_lmk || !error_code || !mac || !expanded_data || !lmk || !tak ||
 	    !entree1 || !entree2 || !sortie1 || !sortie2 || data_len < 0 ||
@@ -730,13 +730,13 @@ cleanup:
 	(void)des_block_pool_free_ptr(sortie2);
 	return ok;
 }
-//ENCRYPT 8byte text//
-void des_encrypt_pf(unsigned char* plainText, unsigned char* key, unsigned char* cipherText_Hex, bool PAD) { //ASCII painText to HEX cipher
+/*ENCRYPT 8byte text// */
+void des_encrypt_pf(unsigned char* plainText, unsigned char* key, unsigned char* cipherText_Hex, bool PAD) { /*ASCII painText to HEX cipher */
 
 	int len;
 	hps_vec_storage(pt, unsigned char, 8 + 1);
 	hps_vec_storage(k, unsigned char, 8 + 1);
-	//unsigned char ct[8+1];
+	/*unsigned char ct[8+1]; */
 
 	hps_vec_storage(pt_hex, unsigned char, 16 + 1);
 	hps_vec_storage(k_hex, unsigned char, 16 + 1);
@@ -746,8 +746,8 @@ void des_encrypt_pf(unsigned char* plainText, unsigned char* key, unsigned char*
 	hps_memcpy(k, key, 8);
 	len = hps_cstr_length((char*)plainText);
 
-	pv_hexa_decimal(pt, pt_hex);  //source to Hex
-	pv_hexa_decimal(k, k_hex);	  //key to Hex
+	pv_hexa_decimal(pt, pt_hex);  /*source to Hex */
+	pv_hexa_decimal(k, k_hex);	  /*key to Hex */
 
 	if (PAD) {
 		switch (len) {
@@ -778,19 +778,19 @@ void des_encrypt_pf(unsigned char* plainText, unsigned char* key, unsigned char*
 		}
 	}
 
-	pv_des_hex(1, pt_hex, k_hex, ct_hex);  //ENCRYPTION
+	pv_des_hex(1, pt_hex, k_hex, ct_hex);  /*ENCRYPTION */
 
 	hps_memcpy(cipherText_Hex, ct_hex, 16);
 }
-//DECRYPT 16byte hex//
-void des_decrypt_pf(unsigned char* cipherText_Hex, unsigned char* key, unsigned char* plainText, bool PAD) { //HEX cipher to ASCII plainText
+/*DECRYPT 16byte hex// */
+void des_decrypt_pf(unsigned char* cipherText_Hex, unsigned char* key, unsigned char* plainText, bool PAD) { /*HEX cipher to ASCII plainText */
 	int len;
 	unsigned int i;
 	hps_cstr_field(padrmv, 2);
 
 	hps_vec_storage(pt, unsigned char, 8 + 1);
 	hps_vec_storage(k, unsigned char, 8 + 1);
-	//unsigned char ct[8+1];
+	/*unsigned char ct[8+1]; */
 
 	hps_vec_storage(pt_hex, unsigned char, 16 + 1);
 	hps_vec_storage(k_hex, unsigned char, 16 + 1);
@@ -801,12 +801,12 @@ void des_decrypt_pf(unsigned char* cipherText_Hex, unsigned char* key, unsigned 
 	hps_zero_obj(pt_hex);
 
 
-	for (i = 0; i < hps_cstr_length((char*)ct_hex); i++) //to uppercase
+	for (i = 0; i < hps_cstr_length((char*)ct_hex); i++) /*to uppercase */
 		ct_hex[i] = hps_ascii_toupper(ct_hex[i]);
 
-	pv_hexa_decimal(k, k_hex);	  //key to Hex
+	pv_hexa_decimal(k, k_hex);	  /*key to Hex */
 
-	pv_des_hex(-1, ct_hex, k_hex, pt_hex);  //DECRYPTION
+	pv_des_hex(-1, ct_hex, k_hex, pt_hex);  /*DECRYPTION */
 
 	if (PAD) {
 		hps_memcpy(&padrmv[0], &pt_hex[14], 2);
@@ -833,12 +833,12 @@ void des_decrypt_pf(unsigned char* cipherText_Hex, unsigned char* key, unsigned 
 	else
 		len = 8;
 
-	pv_hexa_decimal_1(pt_hex, pt);  //source to Ascii
+	pv_hexa_decimal_1(pt_hex, pt);  /*source to Ascii */
 
 	hps_memcpy(plainText, pt, len);
 }
-//FULL DECRYPTION//
-void des_decrypt_pf_full(char* _cipher, char* _key, char* _fulltext, bool PAD) {//HEX cipher to ASCII plainText
+/*FULL DECRYPTION// */
+void des_decrypt_pf_full(char* _cipher, char* _key, char* _fulltext, bool PAD) {/*HEX cipher to ASCII plainText */
 	int i = 0;
 	int len;
 	int n_pt;
@@ -846,10 +846,10 @@ void des_decrypt_pf_full(char* _cipher, char* _key, char* _fulltext, bool PAD) {
 	hps_cstr_define(ciphertext, 15);
 	char* p;
 
-	//for encryption
-	hps_cstr_define(fulltext, 4095); //1024
+	/*for encryption */
+	hps_cstr_define(fulltext, 4095); /*1024 */
 	hps_cstr_define(key, 8);
-	hps_cstr_define(cipher, 4095);  //1024
+	hps_cstr_define(cipher, 4095);  /*1024 */
 
 	hps_cstr_copy_unbounded(_fulltext, "");
 	len = hps_cstr_length(_cipher);
@@ -865,7 +865,7 @@ void des_decrypt_pf_full(char* _cipher, char* _key, char* _fulltext, bool PAD) {
 			for (i = 0; i < 16; i++)
 				ciphertext[i] = *p++;
 
-			//NOTE: array len must be declared before passing to function!
+			/*NOTE: array len must be declared before passing to function! */
 			hps_zero_obj(plaintext);
 			des_decrypt_pf((unsigned char *)ciphertext, (unsigned char *)key, (unsigned char *)plaintext, PAD);
 
@@ -888,15 +888,15 @@ void des_decrypt_pf_full(char* _cipher, char* _key, char* _fulltext, bool PAD) {
 	DEBUGDWORD(len);
 	hps_memcpy(_fulltext, fulltext, len);
 }
-//FULL ENCRYPTION//
-void des_encrypt_pf_full(char* _fulltext, char* _key, char* _cipher, bool PAD) {//ASCII painText to HEX cipher
+/*FULL ENCRYPTION// */
+void des_encrypt_pf_full(char* _fulltext, char* _key, char* _cipher, bool PAD) {/*ASCII painText to HEX cipher */
 	int i = 0;
 	int j = 0;
 	int len , clen;
 	int n_pt;
-	hps_cstr_define(fulltext, 4095); //1024
+	hps_cstr_define(fulltext, 4095); /*1024 */
 	hps_cstr_define(key, 8);
-	hps_cstr_define(cipher, 4095);//1024
+	hps_cstr_define(cipher, 4095);/*1024 */
 
 	hps_cstr_define(plaintext, 8);
 	hps_cstr_define(ciphertext, 16);

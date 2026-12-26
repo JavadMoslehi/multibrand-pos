@@ -15,7 +15,7 @@
 bool terminal_has_pending_transactions(void) {
 	return pal_storage_file_exists_status(FILE_NAME_OF_LAST_TRANSACTION) != -1;
 }
-//This function must be analyzed for sending reversal(confirmation or correction)
+/*This function must be analyzed for sending reversal(confirmation or correction) */
 connection_config get_connection_config(void) {
 
 	connection_config connectionConfig = {0};
@@ -70,12 +70,12 @@ void set_connection_config(connection_config connectionConfig) {
 		g_terminal_network_settings.lan.host_port = connectionConfig.netSetting.lan.host_port;
 	}
 	break;
-	//case CONNECTION_TYPE_WIFI:
-	//{
-	//	strcpy(g_terminal_network_settings.wifi.localIP, connectionConfig.netSetting.wifi.localIP);
-	//	g_terminal_network_settings.wifi.localPort = connectionConfig.netSetting.wifi.localPort;
-	//}
-	//break;
+	/*case CONNECTION_TYPE_WIFI: */
+	/*{ */
+	/*	strcpy(g_terminal_network_settings.wifi.localIP, connectionConfig.netSetting.wifi.localIP); */
+	/*	g_terminal_network_settings.wifi.localPort = connectionConfig.netSetting.wifi.localPort; */
+	/*} */
+	/*break; */
 	default: {}
 		   break;
 	}
@@ -192,4 +192,4 @@ unsigned char terminal_is_successful_sending_remain_transaction() {
 		return true;
 	}
 }
-//-----------------------------------------------------------------------------------------------------------------------------------------------
+/*----------------------------------------------------------------------------------------------------------------------------------------------- */

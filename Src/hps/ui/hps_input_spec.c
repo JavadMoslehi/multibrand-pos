@@ -156,7 +156,7 @@ hps_char_policy_fn hps_input_spec_get_char_policy(const hps_input_spec_t *const 
 
 hps_input_spec_t *(hps_input_spec_default)(hps_input_spec_t *self)
 {
-    static const hps_input_spec_t empty = { 0 };
+    static const hps_input_spec_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -218,7 +218,7 @@ bool (hps_input_spec_equals)(const hps_input_spec_t *a, const hps_input_spec_t *
 
 bool (hps_input_spec_is_default)(const hps_input_spec_t *self)
 {
-    static const hps_input_spec_t empty = { 0 };
+    static const hps_input_spec_t empty;
     return hps_input_spec_equals(self, &empty);
 }
 

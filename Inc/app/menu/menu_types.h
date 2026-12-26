@@ -39,7 +39,7 @@ struct menu_s;
     }
 
 
-//====================================================================
+/*==================================================================== */
 void menu_traverse_down(menu_t* menu);
 void menu_traverse_up(menu_t* menu);
 void menu_next_group(menu_t* menu);
@@ -48,6 +48,6 @@ bool menu_validate_guard(const menu_t* menu);
 bool menu_validate_gaurd(menu_t* menu);
 menu_result_t menu_action(menu_t* menu);
 menu_t* menu_get_submenu(menu_t* menu);
-//=====================================================================
+/*===================================================================== */
 
 #endif /* _MENU_TYPES_H */

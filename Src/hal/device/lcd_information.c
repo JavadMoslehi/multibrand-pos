@@ -47,7 +47,7 @@ unsigned int lcd_information_get_height(const lcd_information *const self)
 
 lcd_information *(lcd_information_default)(lcd_information *self)
 {
-    static const lcd_information empty = { 0 };
+    static const lcd_information empty;
     if (self) *self = empty;
     return self;
 }
@@ -98,7 +98,7 @@ bool (lcd_information_equals)(const lcd_information *a, const lcd_information *b
 
 bool (lcd_information_is_default)(const lcd_information *self)
 {
-    static const lcd_information empty = { 0 };
+    static const lcd_information empty;
     return lcd_information_equals(self, &empty);
 }
 

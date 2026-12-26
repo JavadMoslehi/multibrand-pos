@@ -98,7 +98,7 @@ bool pal_terminal_capabilities_get_has_contact(const pal_terminal_capabilities_t
 
 pal_terminal_capabilities_t *(pal_terminal_capabilities_default)(pal_terminal_capabilities_t *self)
 {
-    static const pal_terminal_capabilities_t empty = { 0 };
+    static const pal_terminal_capabilities_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -159,7 +159,7 @@ bool (pal_terminal_capabilities_equals)(
 
 bool (pal_terminal_capabilities_is_default)(const pal_terminal_capabilities_t *self)
 {
-    static const pal_terminal_capabilities_t empty = { 0 };
+    static const pal_terminal_capabilities_t empty;
     return pal_terminal_capabilities_equals(self, &empty);
 }
 

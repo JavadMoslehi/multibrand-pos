@@ -6,7 +6,7 @@
  * by the developer.
  **********************************************************************************************************************************/
 
- //#include <unicapt.h>
+ /*#include <unicapt.h> */
 #include "pal/device/pal_system.h"
 
 #include "app/startup/event_management.h"

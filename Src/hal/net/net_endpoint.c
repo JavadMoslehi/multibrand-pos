@@ -85,7 +85,7 @@ bool net_endpoint_get_init_ssl(const net_endpoint_t *const self)
 
 net_endpoint_t *(net_endpoint_default)(net_endpoint_t *self)
 {
-    static const net_endpoint_t empty = { 0 };
+    static const net_endpoint_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -139,7 +139,7 @@ bool (net_endpoint_equals)(const net_endpoint_t *a, const net_endpoint_t *b)
 
 bool (net_endpoint_is_default)(const net_endpoint_t *self)
 {
-    static const net_endpoint_t empty = { 0 };
+    static const net_endpoint_t empty;
     return net_endpoint_equals(self, &empty);
 }
 

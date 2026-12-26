@@ -19,18 +19,19 @@ void magnetic_card_reader_close(void) {
 	pal_magcard_close();
 }
 int magnetic_card_reader_read(char* outputTrack2) {
+	unsigned char u_ret;
 	Timer timer;
 	timer_start(timer_timer(&timer, 0, 15 SECONDS));
-	//magneticCardReader_reset();
-	while (pal_magcard_swiped() != 0) {// no swipe?
-		if (keyboard_is_pressed_cancle_key()) {// if cancel is pressed just return		
+	/*magneticCardReader_reset(); */
+	while (pal_magcard_swiped() != 0) {/* no swipe? */
+		if (keyboard_is_pressed_cancle_key()) {/* if cancel is pressed just return		 */
 			return 0;
 		}
-		if (timer_is_timed_out(&timer)) {// if timeout's been reached return BUGGY
+		if (timer_is_timed_out(&timer)) {/* if timeout's been reached return BUGGY */
 			return 0;
 		}
 	}
-	unsigned char u_ret = pal_magcard_read(0, (unsigned char*)outputTrack2, 0);
+	u_ret = pal_magcard_read(0, (unsigned char*)outputTrack2, 0);
 	if ((u_ret & 0x02u) == 0u) {
 		LOG_WARN(LOG_MOD_CARD, "Magstripe capture failed: sdk_rc=%u", (unsigned int)u_ret);
 	} else {
@@ -40,7 +41,7 @@ int magnetic_card_reader_read(char* outputTrack2) {
 }
 int magnetic_card_reader_try_read(char* outputTrack2) {
 	unsigned char u_ret;
-	if (pal_magcard_swiped() != 0) {// no swipe? just return
+	if (pal_magcard_swiped() != 0) {/* no swipe? just return */
 		return 0;
 	}
 

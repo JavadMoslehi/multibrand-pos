@@ -109,7 +109,7 @@ unsigned char wl_status_get_sample(const wl_status_t *const self)
 
 wl_status_t *(wl_status_default)(wl_status_t *self)
 {
-    static const wl_status_t empty = { 0 };
+    static const wl_status_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -165,7 +165,7 @@ bool (wl_status_equals)(const wl_status_t *a, const wl_status_t *b)
 
 bool (wl_status_is_default)(const wl_status_t *self)
 {
-    static const wl_status_t empty = { 0 };
+    static const wl_status_t empty;
     return wl_status_equals(self, &empty);
 }
 

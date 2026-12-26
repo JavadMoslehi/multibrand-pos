@@ -52,7 +52,7 @@ uint8_t terminal_sales_options_get_purchase_id_is_national_id(
 
 terminal_sales_options_t *(terminal_sales_options_default)(terminal_sales_options_t *self)
 {
-    static const terminal_sales_options_t empty = { 0 };
+    static const terminal_sales_options_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -109,7 +109,7 @@ bool (terminal_sales_options_equals)(
 
 bool (terminal_sales_options_is_default)(const terminal_sales_options_t *self)
 {
-    static const terminal_sales_options_t empty = { 0 };
+    static const terminal_sales_options_t empty;
     return terminal_sales_options_equals(self, &empty);
 }
 

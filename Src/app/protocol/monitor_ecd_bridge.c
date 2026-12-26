@@ -120,10 +120,10 @@ static txn_op_type_t map_monitor_op(const transaction_t *tr) {
         return TXN_OP_NONE;
     case isoDirectCharge:    return TXN_OP_TOPUP;
     case isoNormalCharge:    return TXN_OP_VOUCHER;
-    //case isoDirectCharge:
-    //                                ? TXN_OP_TOPUP_CONFIRM : TXN_OP_VOUCHER_CONFIRM;
-    //case isoNormalCharge:
-    //                                ? TXN_OP_TOPUP_REVERSAL : TXN_OP_VOUCHER_REVERSAL;
+    /*case isoDirectCharge: */
+    /*                                ? TXN_OP_TOPUP_CONFIRM : TXN_OP_VOUCHER_CONFIRM; */
+    /*case isoNormalCharge: */
+    /*                                ? TXN_OP_TOPUP_REVERSAL : TXN_OP_VOUCHER_REVERSAL; */
     case isoBillPayment:     return TXN_OP_BILL;
     default:                 return TXN_OP_NONE;
     }
@@ -409,7 +409,7 @@ int monitor_ecd_unpack_message(payment_exchange_t *exchange, const unsigned char
             hps_cstr_compare(tr->terminal_id, ecd_terminal_id_cstr(&dto.terminal_id)) != 0 ||
             (approved && op != TXN_OP_VENON_REGISTER && !ecd_amount_is_empty(&dto.amount) &&
              hps_cstr_compare(tr->amount, ecd_amount_cstr(&dto.amount)) != 0) ||
-            (approved && op == TXN_OP_VENON_INQUIRY &&
+            (approved && op == TXN_OP_VENON_INQUIRY && dto.venon.market == '2' &&
              !venon_paid_amount(&dto.venon, tr->amount, paid))) return -1;
         if (op == TXN_OP_VENON_INQUIRY) tr->service.venon = dto.venon;
     }

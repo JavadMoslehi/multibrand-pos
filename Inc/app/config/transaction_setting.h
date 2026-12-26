@@ -12,6 +12,6 @@ typedef struct {
 	transaction_tpdu_t tpdu;
 	unsigned char special_tpdu_status;
 	unsigned char sending_confirmation_before_paper_recipt_status;
-} transaction_settings_t;//is for terminalConfig
+} transaction_settings_t;/*is for terminalConfig */
 
 #endif /* APP_CONFIG_TRANSACTION_SETTING_H */

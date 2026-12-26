@@ -1,6 +1,6 @@
 # راهنمای Object API در HPS
 
-برای استفاده از نام‌های عددی، [hps_types.h](../Inc/hps/base/hps_types.h) یا [hps_base.h](../Inc/hps/base/hps_base.h) را وارد کنید. پیاده‌سازی متدهای جدید در فایل‌های C قرار دارد. فهرست نوع‌ها و هدرها در [راهنمای init](initializers.fa.md) آمده است.
+برای استفاده از نام‌های عددی، [types.h](../Inc/app/base/types.h) را با `#include "app/base/types.h"` وارد کنید. این هدر به HPS وابسته است و هدرهای HPS مستقل از آن می‌مانند. پیاده‌سازی متدهای جدید در فایل‌های C قرار دارد. فهرست نوع‌ها و هدرها در [راهنمای init](initializers.fa.md) آمده است.
 
 ## انتخاب روش ساخت
 
@@ -14,6 +14,7 @@
 تابع `value` همیشه به صورت مقداری برمی‌گردد. در C گرفتن آدرس مستقیم خروجی آن مجاز نیست. در C99 و بالاتر به کمک `&hps_size_make(5u, 10u)` می‌توان آدرس یک شیء محلی گرفت. اعتبار این آدرس با خروج از بلوک تمام می‌شود. از الگوی `init` برای کنترل صریح طول عمر در همهٔ نسخه‌ها استفاده کنید.
 
 ```c
+#include "app/base/types.h"
 #include "hps/geometry/size.h"
 #include "hps/geometry/coordinate.h"
 
@@ -65,11 +66,11 @@ int example(usize w, usize h)
 | --- | --- |
 | `i8`، `i16`، `i32`، `i64` | `int8_t` تا `int64_t` |
 | `u8`، `u16`، `u32`، `u64` | `uint8_t` تا `uint64_t` |
-| `isize`، `usize` | `ptrdiff_t` و `size_t` |
+| `isize`، `usize` | `intptr_t` و `size_t` |
 | `f32`، `f64` | `float` و `double` با بررسی اندازه در زمان کامپایل |
-| `i128`، `u128` | در صورت فعال بودن `HPS_HAS_INT128` |
+| `i128`، `u128` | در صورت فعال بودن `APP_HAS_INT128` |
 
-این نام‌ها با `typedef` تعریف شده‌اند. تبدیل عددی، سرریز و طول عمر همان قواعد C را دارند. برای جلوگیری از تداخل نام با SDK، گزینهٔ `-DHPS_ENABLE_SHORT_TYPES=0` را به ساخت اضافه کنید. نام‌هایی مانند `hps_u32` و `hps_usize` همچنان در دسترس خواهند بود.
+این نام‌ها با `typedef` تعریف شده‌اند. تبدیل عددی، سرریز و طول عمر همان قواعد C را دارند. برای جلوگیری از تداخل با نام‌های SDK، هدر نام‌های کوتاه را فقط در فایل‌هایی که به آن نیاز دارند وارد کنید. `isize` از نوع علامت‌دار هم‌اندازهٔ اشاره‌گر استفاده می‌کند و وابستگی به تعریف `ptrdiff_t` در هدرهای قدیمی PAX ندارد.
 
 ## ساخت و آزمون
 
@@ -82,3 +83,19 @@ sh tests/hps/check_freestanding.sh
 sh tests/architecture/check.sh
 sh tests/run_venon.sh
 ```
+
+## مستطیل صفحه
+
+نوع `hps_rectangle_t` در [rectangle.h](../Inc/hps/geometry/rectangle.h) و متدهای آن در [rectangle.c](../Src/hps/geometry/rectangle.c) قرار دارند. چهار ورودی به ترتیب مرز چپ، بالا، راست و پایین هستند. مرزهای معکوس رد می‌شوند. مختصات پیش از ارسال به SDK تغییر نمی‌کنند.
+
+```c
+#include "pal/ui/pal_screen_io.h"
+
+void clear_sample(void)
+{
+    hps_rectangle_t rect = hps_rectangle_make(0, 16, 320, 31);
+    pal_screen_clear_rect(rect);
+}
+```
+
+برای ابعاد، `pal_screen_size()` و `pal_screen_dimensions()` مقدار `hps_size_t` برمی‌گردانند. در صورت نیاز به وضعیت فراخوانی SDK از `pal_screen_query_dimensions(&size)` استفاده کنید.

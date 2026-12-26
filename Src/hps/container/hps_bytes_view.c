@@ -40,7 +40,7 @@ size_t hps_bytes_view_get_length(const hps_bytes_view *const self)
 
 hps_bytes_view *(hps_bytes_view_default)(hps_bytes_view *self)
 {
-    static const hps_bytes_view empty = { 0 };
+    static const hps_bytes_view empty;
     if (self) *self = empty;
     return self;
 }

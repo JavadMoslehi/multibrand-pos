@@ -89,10 +89,8 @@ static unsigned char monitor_device_model(const uint8_t terminal_info[32]) {
         return DEVICE_MODEL_UNKNOWN;
     }
     {
-        unsigned int width = 0u;
-        unsigned int height = 0u;
-        (void)pal_screen_dimensions(&width, &height);
-        color = height > 65u;
+        hps_size_t size = pal_screen_dimensions();
+        color = size.height > 65u;
     }
     switch (terminal_info[0]) {
     case TERMINAL_MODEL_S80:
@@ -121,8 +119,8 @@ unsigned char pal_system_get_model(void)
 
 pal_terminal_capabilities_t pal_system_get_capabilities(pal_terminal_capabilities_t* out) {
     hps_vec_storage(info, uint8_t, 32) = { 0 };
+    pal_terminal_capabilities_t result;
     (void)GetTermInfo(info);
-    pal_terminal_capabilities_t result = HPS_ZERO_INIT_;
     result.has_modem = info[2] != 0u;
     result.has_ethernet = info[8] != 0u;
     result.has_cellular = info[9] != 0u;

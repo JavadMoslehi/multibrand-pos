@@ -80,7 +80,7 @@ uint64_t hps_timeout_get_duration_ms(const hps_timeout_t *const self)
 
 hps_timeout_t *(hps_timeout_default)(hps_timeout_t *self)
 {
-    static const hps_timeout_t empty = { 0 };
+    static const hps_timeout_t empty;
     if (self) *self = empty;
     return self;
 }
@@ -131,7 +131,7 @@ bool (hps_timeout_equals)(const hps_timeout_t *a, const hps_timeout_t *b)
 
 bool (hps_timeout_is_default)(const hps_timeout_t *self)
 {
-    static const hps_timeout_t empty = { 0 };
+    static const hps_timeout_t empty;
     return hps_timeout_equals(self, &empty);
 }
 

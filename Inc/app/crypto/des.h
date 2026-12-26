@@ -43,7 +43,7 @@ int pv_byte_bin(unsigned char c,unsigned char s[9]);
 unsigned char pv_bin_byte(unsigned char s[9]);
 unsigned char pv_pos(unsigned char s[],unsigned char c);
 unsigned char pv_hexa_byte(unsigned char s[3]);
-int pv_transpose(unsigned char Data[64+1], unsigned char T[64+1],int n);
+int pv_transpose(unsigned char *Data, unsigned char *T,int n);
 int pv_rotate(unsigned char Key[64+1]);
 int pv_calcul_i_key(unsigned char x_key[64+1]);
 int pv_split(unsigned char rn[32+1], unsigned char Ln[32+1], unsigned char A[64+1]);
@@ -56,7 +56,7 @@ int pv_hexa_decimal_1(unsigned char var_hex_r[16+1]  , unsigned char var_dec_r[8
 int pv_des_bin(int funct , unsigned char plain_text[64+1] , unsigned char Key[64+1] , unsigned char cipher_text[64+1]);
 int pv_des_chr(int funct , unsigned char plain_text[8+1] , unsigned char Key[8+1] , unsigned char cipher_text[8+1]);
 int pv_des_hex(int funct,unsigned char plain_text[16+1],unsigned char Key[16+1],unsigned char cipher_text[16+1]);
-int pv_des(int funct,unsigned char Format,unsigned char plain_text[64+1],unsigned char Key[64+1],unsigned char cipher_text[64+1]);
+int pv_des(int funct,unsigned char Format,unsigned char *plain_text,unsigned char *Key,unsigned char *cipher_text);
 /* ^ B = Binary      */
 /*   H = Hexadecimal */
 /*   C = Character   */

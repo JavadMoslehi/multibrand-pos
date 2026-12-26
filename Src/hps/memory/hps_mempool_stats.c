@@ -72,7 +72,7 @@ size_t hps_mempool_stats_get_free_count(const hps_mempool_stats *const self)
 
 hps_mempool_stats *(hps_mempool_stats_default)(hps_mempool_stats *self)
 {
-    static const hps_mempool_stats empty = { 0 };
+    static const hps_mempool_stats empty;
     if (self) *self = empty;
     return self;
 }
@@ -126,7 +126,7 @@ bool (hps_mempool_stats_equals)(const hps_mempool_stats *a, const hps_mempool_st
 
 bool (hps_mempool_stats_is_default)(const hps_mempool_stats *self)
 {
-    static const hps_mempool_stats empty = { 0 };
+    static const hps_mempool_stats empty;
     return hps_mempool_stats_equals(self, &empty);
 }
 

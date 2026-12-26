@@ -8,12 +8,12 @@
 #include "pal/device/pal_system.h"
 #include "hps/memory/hps_mempool.h"
 #include "pal/device/pal_clock.h"
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 
 #include "service/payment_switch.h"
-//===============================================================================================================================================
+/*=============================================================================================================================================== */
 void merchant_format(void) {
-	//   baseinfo_WaitForInformation();
+	/*   baseinfo_WaitForInformation(); */
 }
 void terminal_terminal_config_change_hdlc_tel1(void) {
 	if (ui_net_setting_hdlc_change_tel_number(1)) {
@@ -181,11 +181,11 @@ void merchant_change_wifi_gat(void) {
 	if (ui_get_merchant_wifi_gat())
 		terminal_config_save_file();
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 void merchant_show_terminal_info(void) {
 	ui_show_terminal_info();
 }
-//=========================================================================================================================
+/*========================================================================================================================= */
 
 void merchant_change_manager_password(void) {
 	hps_cstr_define(sz_password, 4);
@@ -495,7 +495,7 @@ int merchant_change_connection_type(int connection_kind) {
 
 		net_init();
 		break;
-	//==============================================================================================================
+	/*============================================================================================================== */
 	case CONNECTION_TYPE_LAN:
 	{
 		int return_value;
@@ -508,7 +508,7 @@ int merchant_change_connection_type(int connection_kind) {
 		return_value = net_init();
 	}
 	break;
-	//==============================================================================================================
+	/*============================================================================================================== */
 	case CONNECTION_TYPE_WIFI:
 	case CONNECTION_TYPE_GPRS:
 	{
@@ -553,7 +553,7 @@ int merchant_change_connection_type(int connection_kind) {
 		case DEVICE_MODEL_S90_MONO:
 		case DEVICE_MODEL_S58_COLOR:
 		case DEVICE_MODEL_S58_MONO:
-			//ids = "Connection Type GPRS";
+			/*ids = "Connection Type GPRS"; */
 			if (terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS) {
 				return ret;
 			}
@@ -563,7 +563,7 @@ int merchant_change_connection_type(int connection_kind) {
 		case DEVICE_MODEL_S80_COLOR:
 		case DEVICE_MODEL_S80_MONO_GPRS:
 		case DEVICE_MODEL_S80_COLOR_GPRS:
-			//ids = "Connection Type LAN";
+			/*ids = "Connection Type LAN"; */
 			if (terminal_config_get_connection_type() == CONNECTION_TYPE_LAN) {
 				return ret;
 			}
@@ -571,7 +571,7 @@ int merchant_change_connection_type(int connection_kind) {
 			break;
 		}
 		break;
-	//==============================================================================================================
+	/*============================================================================================================== */
 	}
 	terminal_config_save_file();
 	return ret;
@@ -595,7 +595,7 @@ int merchant_change_pass(int flag_Type) {
 	screen_clear();
 
 	while (true) {
-		//get new pass
+		/*get new pass */
 		hps_zero_obj(lpsz_new_pin);
 		if (ui_get_new_pin_admin(lpsz_new_pin, 1) == 0)
 			return FAIL;
@@ -603,33 +603,33 @@ int merchant_change_pass(int flag_Type) {
 			g_terminal_merchant_password = hps_cstr_to_long(lpsz_new_pin);
 			terminal_config_save_file();
 			show_message_box(TXT(USER_PIN_CHANGED), NULL, MB_SUCCESSFULL, TOP, DIALOG_SHOW_SLEEP);
-			//keyboard_waitForPressingKey();
+			/*keyboard_waitForPressingKey(); */
 			return SUCCESSFULL;
 		}
 		else {
-			//get confirm pass
+			/*get confirm pass */
 			hps_zero_obj(lpsz_new_confirm_pin);
 			if (ui_get_new_pin_admin(lpsz_new_confirm_pin, 2) == 0)
 				return FAIL;
 
-			//check confirm pass
+			/*check confirm pass */
 			if (hps_cstr_compare(lpsz_new_pin, lpsz_new_confirm_pin) == 0) {
 				g_terminal_support_settings.static_password = hps_cstr_to_long(lpsz_new_confirm_pin);
 				terminal_config_save_file();
 
 				show_message_box(TXT(USER_PIN_CHANGED), NULL, MB_SUCCESSFULL, TOP, DIALOG_SHOW_SLEEP);
-				//keyboard_waitForPressingKey();
+				/*keyboard_waitForPressingKey(); */
 				return SUCCESSFULL;
 			}
 			else {
 				show_message_box(TXT(WARNING), TXT(INCORRECT_SHIFT_PIN), MB_ERROR, TOP, DIALOG_SHOW_SLEEP);
-				//keyboard_waitForPressingKey();
+				/*keyboard_waitForPressingKey(); */
 			}
 		}
 	}
 	return FAIL;
 }
-//-------------------------------------------------------------------------------------------------------------
+/*------------------------------------------------------------------------------------------------------------- */
 
 unsigned char unsigned_char_convert_from_integer_to_bcd(unsigned char input) {
 	unsigned char c1 = input / 10;
@@ -641,7 +641,7 @@ unsigned char unsigned_char_convert_from_bcd_to_integer(unsigned char input) {
 	unsigned char output = ((((input) >> 4) & 0xf) * 10 + ((input) & 0xf));
 	return output;
 }
-//-----------------------------------------------------------------------------------------------------------------------------------------------
+/*----------------------------------------------------------------------------------------------------------------------------------------------- */
 void terminal_get_date_time(hps_datetime_t* outputDateTime) {
 	hps_vec_storage(ar_date, uint8_t, 7) = { 0 };
 	pal_clock_read_bcd(ar_date);
@@ -677,10 +677,12 @@ int terminal_picc_detector() {
 	contactless_reader = has_contactless_reader();
 
 	switch (contactless_reader) {
+		Timer timer;
+		unsigned char  mode;
 	case true:
 		ui_show_approximate_smart_card_or_mobile();
-		unsigned char  mode = 0;
-		Timer timer;
+		mode = 0;
+
 		timer_set_timer_number(&timer, 0);
 		timer_set_time_out(&timer, 15 SECONDS);
 		timer_start(&timer);
@@ -691,7 +693,7 @@ int terminal_picc_detector() {
 				screen_clear();
 				pal_system_beep();
 				screen_show_string_on_center(1, TXT(CARD_DETECTED));
-				//for delying
+				/*for delying */
 				ui_get_confirm_from_user(time);
 				return PICC_OK;
 			}
@@ -701,8 +703,8 @@ int terminal_picc_detector() {
 				ui_get_confirm_from_user(time);
 				return PICC_NOT_OK;
 			}
-			else if (keyboard_is_pressed_cancle_key()) { //if cancel is pressed just return
-				//timer_createDelay(100 MILISECONDS);
+			else if (keyboard_is_pressed_cancle_key()) { /*if cancel is pressed just return */
+				/*timer_createDelay(100 MILISECONDS); */
 				screen_clear();
 				screen_show_string_on_center(1, TXT(TEST_CANCELED));
 				ui_get_confirm_from_user(time);

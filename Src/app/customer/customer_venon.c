@@ -78,22 +78,22 @@ static bool customer_venon_confirm(transaction_t *tx){
     venon_t *offer = &tx->service.venon;
     char paid[MAXIMUM_NUMBER_OF_AMOUNT + 1];
     char grouped[24] = {0};
+    char balance[24] = {0};
     char *digits;
     bool use_credit = false;
 
-    if (!venon_paid_amount(offer, tx->amount, paid)) {
-        return false;
-    }
-    if (offer->market == '2' && venon_total_valid(offer->credit)) {
-        char key;
+    if (venon_total_valid(offer->credit)) {
         digits = offer->credit;
         while (*digits == '0' && digits[1]) ++digits;
-        common_thousands_group(digits, grouped);
+        common_thousands_group(digits, balance);
+    }
+    if (offer->market == '2' && balance[0]) {
+        char key;
         keyboard_clear_buffer();
         ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 
             4, 
             TXT(VENON_CREDIT), 
-            grouped,
+            balance,
             TXT(VENON_WITH_CREDIT),
             TXT(VENON_NO_CREDIT));
         timer_start(&g_menu_timer);
@@ -108,6 +108,10 @@ static bool customer_venon_confirm(transaction_t *tx){
     digits = paid;
     while (*digits == '0' && digits[1]) ++digits;
     common_thousands_group(digits, grouped);
+    if (offer->market == '1' && balance[0]) {
+        return ui_show_dialog(DIALOG_CANCEL_OK, 4, TXT(VENON_BALANCE), balance,
+                              TXT(VENON_CONFIRM_FULL), grouped);
+    }
     return ui_show_dialog(DIALOG_CANCEL_OK, 2,
                           use_credit ? TXT(VENON_CONFIRM_PAID) : TXT(VENON_CONFIRM_FULL), grouped);
 }
