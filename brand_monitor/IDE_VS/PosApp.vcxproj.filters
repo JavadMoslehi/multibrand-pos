@@ -1263,6 +1263,9 @@
     <ClInclude Include="..\..\repo\inc\app\terminal\terminal.h">
       <Filter>app\terminal</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\repo\inc\app\terminal\terminal_management.h">
+      <Filter>app\terminal</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\repo\inc\app\time\date_time.h">
       <Filter>app\time</Filter>
     </ClInclude>

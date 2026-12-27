@@ -112,7 +112,7 @@ void terminal_config_debug_end(void);
 #include "app/config/dynamic_password.h"
 #include "app/config/support_setting.h"
 /*========================================================================================================================= */
-
+#include <base/types.h>
 
 /*========================================================================================================================= */
 
@@ -149,6 +149,7 @@ void terminal_get_management_endpoint(unsigned char connection,
 const char *terminal_get_management_telephone(void);
 bool terminal_config_has_working_keys(void);
 int terminal_config_management_stan(void);
+i32 terminal_config_get_stan(void);
 bool terminal_config_install_working_keys(const char *mac, const char *pin, const char *data);
 int terminal_config_next_stan(void);
 bool terminal_config_save_stan(void);

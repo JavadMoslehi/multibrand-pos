@@ -13,6 +13,8 @@
 #include "hps/memory/hps_mempool.h"
 
 #include "service/payment_switch.h"
+#include <base/types.h>
+#include <app/terminal/terminal_management.h>
 
 
 /* Legacy record used only to load existing TMS and dial-up settings. */
@@ -55,6 +57,14 @@ void terminal_get_management_endpoint(unsigned char connection,
     }
     *host = address[0] ? address : SERVER_IP_CSTR;
     *port = endpoint_port ? endpoint_port : SERVER_PORT_U16;
+}
+terminal_management_t (terminal_management_value)(u8 updating_mode, bool do_printing, bool force_disconnect, bool connect_to_management) {
+	terminal_management_t result = HPS_ZERO_INIT_;
+	result.updating_mode = updating_mode;
+	result.do_printing = do_printing;
+	result.force_disconnect = force_disconnect;
+	result.connect_to_management = connect_to_management;
+	return result;
 }
 
 const char *terminal_get_management_telephone(void)
@@ -128,11 +138,11 @@ bool terminal_connect_to_tms_and_downloading_and_installing(void) {
 	return result;
 }
 
-static bool terminal_exchange_management(transaction_t *transaction, unsigned function_code, const char *stage) {
+static bool terminal_management_exchange(transaction_t *transaction, unsigned function_code, const char *stage) {
 	const char *error;
 	const char *failure_phase;
 
-	transaction->reference.stan = terminal_config_management_stan();
+	transaction->reference.stan = terminal_config_get_stan();
 	if (transaction->reference.stan <= 0) {
 		transaction->result.communication_error = COMM_ERR_NOSETTING;
 		failure_phase = "save_stan";
@@ -202,15 +212,7 @@ bool terminal_management_auto_ready(void)
         return pal_net_ethernet_get(NULL, NULL, NULL, NULL, &state) == 0 && (state & 1L) != 0;
     return true;
 }
-
-static int terminal_run_management(unsigned char updating_mode, bool b_do_print) {
-    transaction_t terminal_information;
-	transaction_t terminal_key;
-	const bool keys_only = updating_mode == TERMINAL_CONFIG_GET_KEYS_ONLY;
-    if (keys_only && !terminal_has_business_id()) return false;
-	(void)b_do_print;
-	m_force_disconnect = true;
-	g_connect_to_management = 1;
+static bool (terminal_management_prepare_network)(const bool keys_only) {
 	if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
 		LOG_INFO(LOG_MOD_TERM_CHG, "Terminal configuration started: network=dialup");
 	}
@@ -230,71 +232,103 @@ static int terminal_run_management(unsigned char updating_mode, bool b_do_print)
 			(unsigned int)port);
 	}
 	ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1,
-	               terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS
-	                   ? TXT(PREPARING_MOBILE_DATA)
-	                   : TXT(PREPARING_NETWORK_CONNECTION));
+		terminal_config_get_connection_type() == CONNECTION_TYPE_GPRS
+		? TXT(PREPARING_MOBILE_DATA)
+		: TXT(PREPARING_NETWORK_CONNECTION));
 	if ((terminal_config_get_connection_type() == CONNECTION_TYPE_WIFI &&
-         pal_wifi_poll_saved_link() != SUCCESSFULL) || !net_preconnect(false)) {
-        preparation_failed = true;
+		pal_wifi_poll_saved_link() != SUCCESSFULL) || !net_preconnect(false)) {
+		preparation_failed = true;
 		LOG_ERR(LOG_MOD_TERM_CHG, "0800 stopped: function=%u stage=network_prepare network=%s",
-                keys_only ? 996u : 995u,
-		        net_connection_type_name(terminal_config_get_connection_type()));
+			keys_only ? 996u : 995u,
+			net_connection_type_name(terminal_config_get_connection_type()));
 		g_connect_to_management = 0;
 		net_post_disconnect();
 		ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(NETWORK_IS_NOT_READY));
 		return false;
 	}
-
-
+	return true;
+}
+static bool terminal_management_get_config_from_tabari(bool keys_only)
+{
+    transaction_t request;
+    const char *tid = terminal_config_get_main_terminal_id();
 
     if (!keys_only) {
-    	terminal_information = transaction_make(isoManagement, payment_switch.info_code);
-    	ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_INFORMATION));
-    	if (!terminal_exchange_management(&terminal_information, 995u, TXT(GET_TERMINAL_INFORMATION))) {
-    		LOG_ERR(LOG_MOD_TERM_CHG, "terminal_information not successfull");
-    		return false;
-    	}
-    	net_disconnect();
-
-    	if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC && !net_preconnect(false)) {
-    		LOG_ERR(LOG_MOD_TERM_CHG, "0800 stopped: function=996 stage=network_prepare network=dialup");
-    		g_connect_to_management = 0;
-    		net_post_disconnect();
-    		ui_show_dialog(DIALOG_SHOW_ANY_KEY, 2, TXT(GET_TERMINAL_KEYS),
-    		               TXT(COULD_NOT_DIAL_THE_SERVER));
-    		return false;
-    	}
-
+        transaction_init(&request, isoManagement, payment_switch.info_code);
+        if (hps_cstr_has_content(tid)) {
+            hps_cstr_copy_padded(request.terminal_id, tid, sizeof(request.terminal_id) - 1u);
+        }
+        ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_INFORMATION));
+        if (!terminal_management_exchange(&request, 995u, TXT(GET_TERMINAL_INFORMATION))) {
+            return false;
+        }
+        net_disconnect();
+        /* The response handler commits the assigned or updated TID before 996. */
+        tid = terminal_config_get_main_terminal_id();
     }
-	terminal_key = transaction_make(isoManagement, payment_switch.keys_code);
-	hps_cstr_copy_padded(terminal_key.terminal_id, keys_only ? terminal_config_get_main_terminal_id() : terminal_information.terminal_id, sizeof(terminal_key.terminal_id) - 1);
+    if (!tid || hps_cstr_length(tid) != 8u) {
+        LOG_ERR(LOG_MOD_TERM_CHG, "996 stopped: missing or invalid terminal ID");
+        if (keys_only) net_disconnect();
+        g_connect_to_management = 0;
+        net_post_disconnect();
+        ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(SERVER_MESSAGE_EXCHANGE_FAILED));
+        return false;
+    }
+    if (!keys_only && terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC &&
+        !net_preconnect(false)) {
+        g_connect_to_management = 0;
+        net_post_disconnect();
+        ui_show_dialog(DIALOG_SHOW_ANY_KEY, 2, TXT(GET_TERMINAL_KEYS), TXT(COULD_NOT_DIAL_THE_SERVER));
+        return false;
+    }
+    transaction_init(&request, isoManagement, payment_switch.keys_code);
+    hps_cstr_copy_padded(request.terminal_id, tid, sizeof(request.terminal_id) - 1u);
+    ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_KEYS));
+    return terminal_management_exchange(&request, 996u, TXT(GET_TERMINAL_KEYS));
+}
 
-	ui_show_dialog(DIALOG_SHOW_NO_SLEEP, 1, TXT(GET_TERMINAL_KEYS));
-	if (!terminal_exchange_management(&terminal_key, 996u, TXT(GET_TERMINAL_KEYS))) {
-		LOG_ERR(LOG_MOD_TERM_CHG, "Error in recieving get terminal keys");
+static int terminal_management_run(terminal_management_t f) {
+	const bool keys_only = (f.updating_mode == TERMINAL_CONFIG_GET_KEYS_ONLY);
+	if (keys_only && !terminal_has_business_id()) {
+		LOG_ERR(LOG_MOD_TERM_CHG, "Key refresh requires a configured business ID");
 		return false;
 	}
-
+	HPS_UNUSED(f.do_printing);
+	m_force_disconnect = true;
+	g_connect_to_management = 1;
+	if (!terminal_management_prepare_network(keys_only)) {
+		LOG_ERR(LOG_MOD_TERM_CHG, "Management network preparation failed");
+		return false;
+	}
+	if (!terminal_management_get_config_from_tabari(keys_only)) {
+		LOG_ERR(LOG_MOD_TERM_CHG, "Management exchange failed");
+		return false;
+	}
 	net_disconnect();
 	g_connect_to_management = 0;
 	net_post_disconnect();
 	if (!terminal_config_save_file()) {
-		LOG_ERR(LOG_MOD_TERM_CHG, "Terminal configuration stopped: stage=save_settings");
+		LOG_ERR(LOG_MOD_TERM_CHG, "Terminal configuration stopped: stage: save_settings");
 		ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1, TXT(COULD_NOT_SAVE_SETTINGS));
 		return false;
 	}
-	LOG_INFO(LOG_MOD_TERM_CHG, "Terminal configuration complete: keys_only=%d settings_saved=1", (int)keys_only);
+	LOG_INFO(LOG_MOD_TERM_CHG, "Terminal configuration complete: keys_only: %d settings_saved: 1", (int)keys_only);
 	show_message_box(TXT(TERMINAL_SETUP_COMPLETE), NULL, MB_SUCCESSFULL, TOP, DIALOG_SHOW_ANY_KEY);
 	return true;
+
 }
+
+
+
 
 int terminal_connect_to_management(unsigned char mode, bool print)
 {
-    const unsigned char network = terminal_config_get_connection_type();
-    int result;
-    preparation_failed = false;
-    result = terminal_run_management(mode, print);
-    management_failed = !result;
+
+    const u8 network = terminal_config_get_connection_type();
+    i32 result;
+	preparation_failed = false;
+	result = terminal_management_run(TERMINAL_MANAGEMENT_RVALUE(mode, print, true, true));
+   management_failed = !result;
     if (!result) {
         failed_network = network;
         management_failed_ms = pal_timer_get_count();

@@ -43,6 +43,7 @@
 #include "app/base/version.h"
 #include "service/payment_switch.h"
 
+
 static const wifi_config_ops_t k_tc_wifi_ops;
 
 static unsigned char g_terminal_multi_merchant_status;
@@ -884,9 +885,9 @@ static void terminal_config_set_initial_keys(void)
     }
     if (!complete || !terminal_config_has_working_keys()) {
         working_key_state = KEY_STATE_PENDING;
-        hps_secure_zero(g_terminal_transaction_settings.mac_key, 33u);
-        hps_secure_zero(g_terminal_transaction_settings.pin_block_key, 33u);
-        hps_secure_zero(g_terminal_transaction_settings.data_key, 33u);
+        hps_secure_zero(g_terminal_transaction_settings.mac_key, sizeof(g_terminal_transaction_settings.mac_key));
+        hps_secure_zero(g_terminal_transaction_settings.pin_block_key, sizeof(g_terminal_transaction_settings.pin_block_key));
+        hps_secure_zero(g_terminal_transaction_settings.data_key, sizeof(g_terminal_transaction_settings.data_key));
     }
     terminal_config_set_test_key(payment_switch.initial_mac_hex);
 }
@@ -897,7 +898,9 @@ int terminal_config_management_stan(void)
     (void)terminal_config_next_stan();
     return terminal_config_save_stan() ? g_terminal_stan : 0;
 }
-
+i32 (terminal_config_get_stan)(void) {
+	return terminal_config_management_stan();
+}
 /* Reopen the record so verification does not rely on the write cache. */
 static bool terminal_config_verify_key_record(void)
 {

@@ -2791,13 +2791,13 @@ menu_result menu2_get_multi_merchant(void *obj, size_t obj_size) {
 	}
 	return MENU_STAY;
 }
-menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) {
+menu_result menu_terminal_config_change_business_id(void* obj, size_t obj_size) {
 	unsigned char new_connection_type;
 	unsigned char connection_type;
 	bool b_res;
-    (void)obj; (void)obj_size;
+	(void)obj; (void)obj_size;
 	LOG_INFO(LOG_MOD_TERM_CHG, "Terminal configuration requested from menu");
-	
+
 	b_res = true;
 	/*bool res_ResetShift = false; */
 	connection_type = 0;
@@ -2805,118 +2805,118 @@ menu_result menu_terminal_config_change_business_id(void *obj, size_t obj_size) 
 
 	/*bool ret = false; */
 	{
-	int ret = false;
-	hps_cstr_define(merchant_id_text, BUSINESS_ID_MAXIMUM_MERCHANT_ID_LENGTH);
-	hps_cstr_define(terminal_id_text, BUSINESS_ID_MAXIMUM_TERMINAL_ID_LENGTH);
-	bool b_updated = false;
-	/*============================================================================================================================= */
-	connection_type = terminal_config_get_connection_type();
-	if (terminal_has_pending_transactions()) {
-		int i;
-		b_res = false;
-		if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
+		int ret = false;
+		hps_cstr_define(merchant_id_text, BUSINESS_ID_MAXIMUM_MERCHANT_ID_LENGTH);
+		hps_cstr_define(terminal_id_text, BUSINESS_ID_MAXIMUM_TERMINAL_ID_LENGTH);
+		bool b_updated = false;
+		/*============================================================================================================================= */
+		connection_type = terminal_config_get_connection_type();
+		if (terminal_has_pending_transactions()) {
+			int i;
+			b_res = false;
+			if (terminal_config_get_connection_type() == CONNECTION_TYPE_HDLC) {
+				net_post_disconnect_new();
+			}
+			/*else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) { */
+				/*net_cleanup(); */
+			/*} */
+			for (i = 0; i < 2; i++) {
+				if (terminal_send_the_remaining_transaction(true)) {
+					b_res = true;
+					break;
+				}
+			}
+		}
+
+		/*================================================================================================ */
+		hps_cstr_copy_unbounded(terminal_id_text, terminal_config_get_main_terminal_id());
+		hps_cstr_copy_unbounded(merchant_id_text, terminal_config_get_main_merchant_id());
+		/*================================================================================================ */
+		if (connection_type == CONNECTION_TYPE_HDLC) {
+			int counter = 1;
+			int ret = false;
+			do {
+				ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true);
+				if (ret == true) {
+					break;
+				}
+				counter++;
+
+			} while (counter < 1);
+			if (ret == false) {
+				g_connect_to_management = 0;
+				screen_clear();
+				return MENU_STAY;
+			}
+		}
+		else {
+			ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true);
+			if (!ret) {
+				g_connect_to_management = 0;/*danger */
+				screen_clear();
+				return MENU_STAY;
+			}
+			/*if (!(ret = terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true))) { */
+			/*	_netConnect2Management = 0;//danger */
+			/*	screen_clear(); */
+			/*	return MENU_STAY; */
+			/*} */
+		}
+		/*============================================================================================================================= */
+		if (ret == 0x02) {
+			b_updated = true;
+		}
+		/*============================================================================================================================= */
+		new_connection_type = terminal_config_get_connection_type();
+		terminal_config_set_connection_type(connection_type);
+		/*============================================================================================================================= */
+		if (terminal_config_get_sub_length_business_id() > 0) {
+
+			terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false);
+
+			terminal_config_save_file();/*V2.3.61 */
+		}
+		else {
+			terminal_config_reset_all_sub_business_id();
+		}
+		/*================================================================================================ */
+		printform_print_merchants_report(b_updated, merchant_id_text, terminal_id_text);
+		/*============================================================================================================================= */
+
+		{
+			hps_memset(g_terminal_sharings, 0, sizeof(sharing) * ARRAY_LENGTH(g_terminal_sharings));
+		}
+		{
+		}
+
+		if (g_terminal_menu_status[8] == MENU_STATUS_SHARING_ACTIVE) {
+
+			terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_SHARING, false);
+
+			terminal_config_save_file();/*V2.3.61 */
+			/*terminalConfig.menuStatus[8] = MENU_STATUS_SHARING_DEACTIVE; */
+		}
+		else {/*TODO: this else expression has been added by Moslehi for Noor Institute */
+		}
+		terminal_config_set_connection_type(new_connection_type);
+		terminal_config_save_file();
+		/*} */
+
+		if (new_connection_type == CONNECTION_TYPE_HDLC) {
 			net_post_disconnect_new();
 		}
 		/*else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) { */
 			/*net_cleanup(); */
 		/*} */
-		for (i = 0; i < 2; i++) {
-			if (terminal_send_the_remaining_transaction(true)) {
-				b_res = true;
-				break;
-			}
-		}
-	}
 
-	/*================================================================================================ */
-	hps_cstr_copy_unbounded(terminal_id_text, terminal_config_get_main_terminal_id());
-	hps_cstr_copy_unbounded(merchant_id_text, terminal_config_get_main_merchant_id());
-	/*================================================================================================ */
-	if (connection_type == CONNECTION_TYPE_HDLC) {
-		int counter = 1;
-		int ret = false;
-		do {			
-			ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true);
-			if (ret == true) {
-				break;
-			}
-			counter++;
 
-		} while (counter < 1);
-		if (ret == false) {
-			g_connect_to_management = 0;
-			screen_clear();
-			return MENU_STAY;
-		}
-	}
-	else {
-				ret = terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true);
-		if (!ret) {
-			g_connect_to_management = 0;/*danger */
-			screen_clear();
-			return MENU_STAY;
-		}
-		/*if (!(ret = terminal_connectToManagement(TERMINAL_CONFIG_GET_CONFIG_WITH_CHANGING_BUSINESS_ID, true))) { */
-		/*	_netConnect2Management = 0;//danger */
-		/*	screen_clear(); */
-		/*	return MENU_STAY; */
-		/*} */
-	}
-	/*============================================================================================================================= */
-	if (ret == 0x02) {
-		b_updated = true;
-	}
-	/*============================================================================================================================= */
-	new_connection_type = terminal_config_get_connection_type();
-	terminal_config_set_connection_type(connection_type);
-	/*============================================================================================================================= */
-	 if (terminal_config_get_sub_length_business_id() > 0) {
 
-		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_MULTI_BUSINESS_ID, false);
 
-		terminal_config_save_file();/*V2.3.61 */
-	}
-	else {
-		terminal_config_reset_all_sub_business_id();
-	}
-	/*================================================================================================ */
-	printform_print_merchants_report(b_updated, merchant_id_text, terminal_id_text);
-	/*============================================================================================================================= */
 
-	{
-		hps_memset(g_terminal_sharings, 0, sizeof(sharing) * ARRAY_LENGTH(g_terminal_sharings));
-	}
-	{
-	}
 
-	if (g_terminal_menu_status[8] == MENU_STATUS_SHARING_ACTIVE) {
-
-		terminal_connect_to_management(TERMINAL_CONFIG_GET_CONFIG_SHARING, false);
-
-		terminal_config_save_file();/*V2.3.61 */
-		/*terminalConfig.menuStatus[8] = MENU_STATUS_SHARING_DEACTIVE; */
-	}
-	else {/*TODO: this else expression has been added by Moslehi for Noor Institute */
-	}
-	terminal_config_set_connection_type(new_connection_type);
-	terminal_config_save_file();
-	/*} */
-
-	if (new_connection_type == CONNECTION_TYPE_HDLC) {
-		net_post_disconnect_new();
-	}
-	/*else if(terminalConfig.connectionType == CONNECTION_TYPE_LAN) { */
-		/*net_cleanup(); */
-	/*} */
-	
-	
-	
-	
-	
-
-	/*//TODO: Uncommnt or comment */
-	/*screen_clear(); */
-	return MENU_STAY;
+		/*//TODO: Uncommnt or comment */
+		/*screen_clear(); */
+		return MENU_STAY;
 	}
 }
 

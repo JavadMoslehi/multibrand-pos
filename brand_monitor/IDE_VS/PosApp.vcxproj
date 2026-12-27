@@ -395,6 +395,7 @@
     <ClInclude Include="..\..\repo\inc\app\startup\event_management.h" />
     <ClInclude Include="..\..\repo\inc\app\terminal\followup_queue.h" />
     <ClInclude Include="..\..\repo\inc\app\terminal\terminal.h" />
+    <ClInclude Include="..\..\repo\inc\app\terminal\terminal_management.h" />
     <ClInclude Include="..\..\repo\inc\app\time\date_time.h" />
     <ClInclude Include="..\..\repo\inc\app\time\interval_date_time.h" />
     <ClInclude Include="..\..\repo\inc\app\time\time_type.h" />

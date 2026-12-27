@@ -1,6 +1,8 @@
 /* Host-only test. Fake device, storage and switch replies, no external I/O. */
 #include "app/menu/menu.h"
 #include <assert.h>
+#include "app/crypto/des_block.h"
+#include "service/payment_switch.h"
 #include <stdio.h>
 #include <string.h>
 #include "app/tx/transaction.h"
@@ -31,12 +33,14 @@ hps_status_t pal_system_read_serial_number(char *s, size_t n) {
     assert(n >= 13); strcpy(s,"123456789012"); return HPS_OK;
 }
 unsigned char terminal_config_get_connection_type(void) { return CONNECTION_TYPE_LAN; }
-char *terminal_config_get_main_terminal_id(void) { return "12345678"; }
-bool terminal_config_has_working_keys(void) { return true; }
+static char *stored_tid = "12345678";
+static bool keys_ready = true;
+char *terminal_config_get_main_terminal_id(void) { return stored_tid; }
+bool terminal_config_has_working_keys(void) { return keys_ready; }
 int terminal_config_get_mac_key(char *s,int n) {
     assert(n >= 33); memset(s,'1',32); s[32]=0; return 0;
 }
-int terminal_config_management_stan(void) { assert(0); return 0; }
+int terminal_config_get_stan(void) { assert(0); return 0; }
 static int stan;
 int terminal_config_next_stan(void) { return ++stan; }
 bool terminal_config_save_file(void) { assert(0); return false; }
@@ -601,6 +605,33 @@ static void registration_protocol(void)
     puts("PASS Venon registration: fields, input, 00/02, receipt, cancellation, no financial replay");
 }
 
+static void check_management(int number, int keys, int valid)
+{
+    transaction_t t;
+    uint8_t bytes[1024];
+    hps_byte_buffer_t b = test_buffer(bytes,sizeof(bytes));
+    iso8583_dto_t msg;
+    char field[64], expected[16];
+    uint8_t expected_key[16], expected_mac[8];
+    assert(transaction_init(&t,isoManagement,keys ? payment_switch.keys_code : payment_switch.info_code));
+    t.reference.stan = number;
+    assert(!!transaction_flow_encode(&exchange,&t,&b) == valid);
+    if (!valid) return;
+    assert(b.length > 13u);
+    if (keys_ready) memset(expected_key,0x11,sizeof(expected_key));
+    else assert(iso_hex_to_bin(payment_switch.initial_mac_hex,32u,expected_key,16u)==16u);
+    assert(des_calculate_legacy_mac(expected_mac,bytes+5,b.length-13u,expected_key));
+    assert(!memcmp(expected_mac,bytes+b.length-8u,8u));
+    assert(iso8583_message_unpack(&msg,hps_bytes_view_make(bytes+5,b.length-5),
+                                 &ecd_iso8583_request_profile)==HPS_OK);
+    assert(iso8583_get_mti(&msg,field) && !strcmp(field,"0800"));
+    sprintf(expected,"%06d",number);
+    assert(iso8583_get_str(&msg,11,field,sizeof(field))==6 && !strcmp(field,expected));
+    assert(iso8583_get_str(&msg,62,field,sizeof(field))>=5 && !strncmp(field+2,keys?"996":"995",3));
+    if (!stored_tid[0]) assert(!iso8583_get_str(&msg,41,field,sizeof(field)));
+    else assert(iso8583_get_str(&msg,41,field,sizeof(field))==8 && !strcmp(field,stored_tid));
+}
+
 int main(void)
 {
     transaction_t t=sample();
@@ -610,6 +641,21 @@ int main(void)
     const char *bad[]={NULL,"1|0","2|30000","90022|","90033|5","90042|1x","90082|100001",
         "900F2|1234567890123","90042|-1","90041|xx","90052|1|0","91031|0",
         "90031|090031|0","90041|0","90031|0F","90GG1|0","90031;0"};
+    keys_ready=false;
+    stored_tid="";
+    check_management(1,0,1);
+    check_management(1,1,0);
+    stored_tid="12345678";
+    check_management(1,1,1);
+    keys_ready=true;
+    check_management(2,0,1);
+    check_management(3,1,1);
+    stored_tid="";
+    check_management(4,0,0);
+    stored_tid="12345678";
+    check_management(125,0,1);
+    check_management(126,1,1);
+    puts("PASS 0800 bootstrap and configured 995/996 DE11, DE41, DE62, DE64 initial/working");
     assert(venon_paid_amount(&max,"999999999999",paid) && !strcmp(paid,"000000000000"));
     assert(!venon_total_valid("") && !venon_total_valid("0") && !venon_total_valid("1000000000000"));
     {

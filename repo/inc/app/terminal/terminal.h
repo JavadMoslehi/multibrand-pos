@@ -3,7 +3,6 @@
 #include "hps/string/hps_fixed_str.h"
 /*==================================================================================================== */
 #include "app/base/primitive_types.h"
-#include "app/base/primitive_types.h"
 #include "hps/string/cstr.h"
 #include "app/time/date_time.h"
 #include "hal/device/hal_timer.h"
@@ -158,7 +157,7 @@ void merchant_change_hdlc_tone(void);
 
 /*bool terminal_connectToManagement(unsigned char, bool); */
 bool terminal_management_auto_ready(void);
-int terminal_connect_to_management(unsigned char, bool);
+int terminal_connect_to_management(unsigned char mode, bool print);
 
 bool terminal_load_management(void);
 void terminal_save_management(void);

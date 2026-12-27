@@ -17,6 +17,6 @@
 #include "hps_stddef.h"
 #include "hps_stdint.h"
 #include "hps_version.h"
-
+#define HPS_TODO(comment) do {} while(false)
 
 #endif /* HPS_BASE_H */

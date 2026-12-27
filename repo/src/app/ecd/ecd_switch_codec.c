@@ -471,11 +471,18 @@ bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
         ok = ok && iso8583_put_str(&msg, 37, ecd_rrn_cstr(&dto->rrn));
     }
 
-    if (dto->op == TXN_OP_GET_TERMINAL_KEYS && ecd_terminal_id_len(&dto->terminal_id) != 8u) {
+    if (is_config_op(dto->op) && (!dto->stan || dto->stan > ECD_STAN_MAX)) return false;
+    if (dto->op == TXN_OP_GET_TERMINAL_INFO &&
+        (dto->stan != 1u || !ecd_terminal_id_is_empty(&dto->terminal_id)) &&
+        ecd_terminal_id_len(&dto->terminal_id) != ECD_TERMINAL_ID_LEN) {
+        LOG_ERR(LOG_MOD_ECD, "0800/995 requires DE41 for an assigned terminal");
+        return false;
+    }
+    if (dto->op == TXN_OP_GET_TERMINAL_KEYS && ecd_terminal_id_len(&dto->terminal_id) != ECD_TERMINAL_ID_LEN) {
         LOG_ERR(LOG_MOD_ECD, "0800/996 requires a valid terminal ID from 0810/995");
         return false;
     }
-    if (dto->op != TXN_OP_GET_TERMINAL_INFO && !ecd_terminal_id_is_empty(&dto->terminal_id)) {
+    if (!ecd_terminal_id_is_empty(&dto->terminal_id)) {
         ok = ok && iso8583_put_str(&msg, 41, ecd_terminal_id_cstr(&dto->terminal_id));
     }
 
@@ -740,9 +747,6 @@ bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT in_wire, size_t in_len,
     const bool trace_keys = io_dto->op == TXN_OP_GET_TERMINAL_KEYS;
     if (trace_keys) {
         LOG_DBG(LOG_MOD_ECD, "996 DE48 bytes=%u", (unsigned int)n48);
-        if (n48 > 0u) {
-            LOG_HEX(LOG_MOD_ECD, "996 DE48 raw", de48_str, n48);
-        }
     }
     if (n48 > 0) {
         ecd_tlv_list_t tlv;

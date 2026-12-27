@@ -197,7 +197,7 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
         if (!terminal_config_has_working_keys()) {
             tr->reference.stan = 1;
         } else if (tr->reference.stan <= 0) {
-            tr->reference.stan = terminal_config_management_stan();
+            tr->reference.stan = terminal_config_get_stan();
             if (tr->reference.stan <= 0) return -1;
         }
     } else if (tr->reference.stan <= 0) {
@@ -491,7 +491,10 @@ int monitor_ecd_unpack_message(payment_exchange_t *exchange, const unsigned char
             }
         }
 #endif
-        terminal_config_save_file();
+        if (!terminal_config_save_file()) {
+            LOG_ERR(LOG_MOD_ECD, "995 settings save failed");
+            result = -1;
+        }
     } else if (tr->result.action_code == 0 && op == TXN_OP_GET_TERMINAL_KEYS) {
         if (monitor_ecd_is_matching_response(exchange) && monitor_ecd_install_working_keys(&dto)) {
             LOG_INFO(LOG_MOD_ECD, "0810/996 working keys verified, saved and read back");
@@ -537,8 +540,6 @@ void monitor_ecd_log_frame(const char *transport, bool receive, bool framed,
     }
     LOG_DBG(LOG_MOD_NET, "ECD %s transport=%s bytes=%u framing=%s",
             direction, transport, (unsigned int)length, framed ? "length+payload" : "payload");
-    /* Capture the exact wire bytes even if ISO or TLV decoding fails. */
-    LOG_HEX(LOG_MOD_NET, receive ? "ECD RX raw frame" : "ECD TX raw frame", frame, length);
     if (length < header_length || frame[prefix] != 0x60u ||
         (framed && ((size_t)frame[0] * 256u + frame[1]) != length - prefix)) {
         return;
@@ -554,7 +555,7 @@ void monitor_ecd_log_frame(const char *transport, bool receive, bool framed,
             iso8583_get_str(&message, 39u, response, sizeof(response));
             LOG_DBG(LOG_MOD_NET, "ECD RX STAN=%s DE39=%s", stan, response);
         } else {
-            LOG_DBG(LOG_MOD_NET, "ECD TX STAN=%s", stan);
+            LOG_DBG(LOG_MOD_NET, "ECD TX STAN=%s DE41_present=%d", stan, (int)iso8583_has_field(&message, 41u));
         }
     }
     hps_secure_zero(&message, sizeof(message));
