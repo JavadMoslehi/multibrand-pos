@@ -41,6 +41,10 @@ const hal_network_io_t hal_network_io = {
     pal_net_async_transfer
 };
 
+const hal_network_io_t* hal_network_io_get(void) {
+    return &hal_network_io;
+}
+
 #include "hal/net/hal_exchange_lock.h"
 #include "pal/net/pal_exchange_lock.h"
 

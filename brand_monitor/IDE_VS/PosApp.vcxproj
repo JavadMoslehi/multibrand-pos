@@ -1,4 +1,4 @@
-<?xml version="1.0" encoding="utf-8"?>
+﻿<?xml version="1.0" encoding="utf-8"?>
 <Project DefaultTargets="Build" ToolsVersion="14.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
   <ItemGroup Label="ProjectConfigurations">
     <ProjectConfiguration Include="Debug|Win32">
@@ -175,6 +175,10 @@
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_def.c" />
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_bitmap.c" />
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_dto.c" />
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_codec.c" />
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_dto.c" />
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_msg.c" />
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_profiles.c" />
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_engine.c" />
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_codec.c" />
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_content.c" />
@@ -550,6 +554,9 @@
     <ClInclude Include="..\..\repo\inc\hps\i18n\hps_i18n.h" />
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_bitmap.h" />
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_dto.h" />
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso8583.h" />
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso_profiles.h" />
+    <ClInclude Include="..\..\repo\src\hps\iso8583_msg\hps_iso_internal.h" />
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_engine.h" />
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field.h" />
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field_codec.h" />
@@ -723,7 +730,7 @@
     <None Include="..\..\repo\inc\hps\hps-framework-specification-v2.md" />
     <None Include="..\..\repo\inc\hps\manifesto-v2.md" />
     <None Include="..\..\repo\inc\hps\mermaid-diagram.png" />
-    <None Include="..\..\repo\inc\hps\منشور الزامات فنی و تضمین_پذیری فریمورک HPS_1797548991737.pdf" />
+    <None Include="..\..\repo\inc\hps\iso8583_msg\README.fa.md" />
     <None Include="..\..\repo\docs\i18n.fa.md" />
     <None Include="..\..\repo\docs\multibrand.md" />
     <None Include="..\..\repo\docs\raster.fa.md" />
@@ -732,9 +739,6 @@
     <None Include="..\monitor_platform\makefile" />
     <None Include="..\..\repo\switches\ecd\rules.mk" />
     <None Include="..\..\repo\switches\ecd\target.mk" />
-    <None Include="..\monitor_platform\link.mk" />
-    <None Include="..\monitor_platform\rules.mk" />
-    <None Include="..\monitor_platform\target.mk" />
     <None Include="..\..\repo\tests\architecture\check.sh" />
     <None Include="..\..\repo\tests\architecture\check_core.sh" />
     <None Include="..\..\repo\tests\architecture\check_cstr_migration.sh" />
@@ -768,7 +772,6 @@
     <None Include="..\..\repo\tests\ui\test_amount.c" />
     <None Include="..\..\repo\tests\ui\test_prompt.c" />
     <None Include="..\..\repo\tests\ui\test_tones.c" />
-    <None Include="..\monitor_platform\build.cmd" />
   </ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <ImportGroup Label="ExtensionTargets">

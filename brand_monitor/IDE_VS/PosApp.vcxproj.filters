@@ -127,6 +127,9 @@
     <Filter Include="hps\i18n">
       <UniqueIdentifier>{4E4D78A1-DAAA-51C0-B8E5-5255B64B0170}</UniqueIdentifier>
     </Filter>
+    <Filter Include="hps\iso8583_msg">
+      <UniqueIdentifier>{EA81AF05-E11E-41C8-A849-38329F9D9881}</UniqueIdentifier>
+    </Filter>
     <Filter Include="hps\iso8583">
       <UniqueIdentifier>{A34542FE-91D0-5BB1-8DDA-DD1CF596467B}</UniqueIdentifier>
     </Filter>
@@ -608,6 +611,18 @@
     </ClCompile>
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_dto.c">
       <Filter>hps\iso8583</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_codec.c">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_dto.c">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_msg.c">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_profiles.c">
+      <Filter>hps\iso8583_msg</Filter>
     </ClCompile>
     <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_engine.c">
       <Filter>hps\iso8583</Filter>
@@ -1728,6 +1743,15 @@
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_dto.h">
       <Filter>hps\iso8583</Filter>
     </ClInclude>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso8583.h">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso_profiles.h">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_msg\hps_iso_internal.h">
+      <Filter>hps\iso8583_msg</Filter>
+    </ClInclude>
     <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_engine.h">
       <Filter>hps\iso8583</Filter>
     </ClInclude>
@@ -2243,7 +2267,7 @@
     <None Include="..\..\repo\inc\hps\mermaid-diagram.png">
       <Filter>hps</Filter>
     </None>
-    <None Include="..\..\repo\inc\hps\منشور الزامات فنی و تضمین_پذیری فریمورک HPS_1797548991737.pdf">
+    <None Include="..\..\repo\inc\hps\iso8583_msg\README.fa.md">
       <Filter>hps</Filter>
     </None>
     <None Include="..\..\repo\docs\i18n.fa.md">

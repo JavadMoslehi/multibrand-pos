@@ -39,6 +39,8 @@ typedef struct hal_platform_ops_s {
     const hps_clock_ops_t *hps_clock;
 } hal_platform_ops_t;
 
+const hal_platform_ops_t* hal_platform_ops_get(void);
+
 hps_status                hal_register_platform(const hal_platform_ops_t *ops);
 const hal_platform_ops_t *hal_platform_ops_get(void);
 const char               *hal_platform_name(void);

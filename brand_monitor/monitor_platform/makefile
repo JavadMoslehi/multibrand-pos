@@ -35,6 +35,10 @@ ISO8583_HEADERS = "$(REPO)\inc\hps\iso8583\iso8583_format.h" "$(REPO)\inc\hps\is
 
 !INCLUDE "$(DEVICE_DIR)\target.mk"
 !INCLUDE "$(SWITCH_DIR)\target.mk"
+HPS_MSG_HEADERS = "$(REPO)\inc\hps\iso8583_msg\hps_iso8583.h" \
+    "$(REPO)\inc\hps\iso8583_msg\hps_iso_profiles.h" \
+    "$(REPO)\src\hps\iso8583_msg\hps_iso_internal.h" \
+    "$(REPO)\inc\hps\memory\hps_byte_buffer.h" "$(REPO)\inc\hps\memory\hps_mempool.h"
 COMMON_OBJ = $(LOCOBJ)\Src\app\config\business_setting.o \
     $(LOCOBJ)\Src\app\config\terminal_configuration_server.o \
     $(LOCOBJ)\Src\app\config\terminal_display_options.o \
@@ -144,6 +148,10 @@ COMMON_OBJ = $(LOCOBJ)\Src\app\config\business_setting.o \
     $(LOCOBJ)\Src\hps\iso8583\iso8583_dto.o \
     $(LOCOBJ)\Src\hps\iso8583\iso8583_wire.o \
     $(LOCOBJ)\Src\hps\iso8583\iso8583_engine.o \
+    $(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_codec.o \
+    $(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_dto.o \
+    $(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_msg.o \
+    $(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_profiles.o \
     $(LOCOBJ)\Src\app\iso8583\iso_transaction_mapper.o \
     $(LOCOBJ)\Src\app\iso8583\iso_dto.o \
     $(LOCOBJ)\Src\app\merchant\business_id.o \
@@ -244,6 +252,7 @@ $(LOCOBJ)\directories.stamp: .\makefile "$(DEVICE_DIR)\target.mk" "$(SWITCH_DIR)
 	@if not exist "$(LOCOBJ)\Src\hps\i18n" mkdir "$(LOCOBJ)\Src\hps\i18n"
 	@if not exist "$(LOCOBJ)\Src\hps\barcode" mkdir "$(LOCOBJ)\Src\hps\barcode"
 	@if not exist "$(LOCOBJ)\Src\hps\iso8583" mkdir "$(LOCOBJ)\Src\hps\iso8583"
+	@if not exist "$(LOCOBJ)\Src\hps\iso8583_msg" mkdir "$(LOCOBJ)\Src\hps\iso8583_msg"
 	@if not exist "$(LOCOBJ)\Src\hps\tlv" mkdir "$(LOCOBJ)\Src\hps\tlv"
 	@if not exist "$(LOCOBJ)\Src\app\iso8583" mkdir "$(LOCOBJ)\Src\app\iso8583"
 	@if not exist "$(LOCOBJ)\Src\app\merchant" mkdir "$(LOCOBJ)\Src\app\merchant"
@@ -456,6 +465,14 @@ $(LOCOBJ)\Src\hps\iso8583\iso8583_dto.o: "$(REPO)\src\hps\iso8583\iso8583_dto.c"
 	$(GCC_HPS) "$(REPO)\src\hps\iso8583\iso8583_dto.c" -o "$(LOCOBJ)\Src\hps\iso8583\iso8583_dto.o"
 $(LOCOBJ)\Src\hps\iso8583\iso8583_wire.o: "$(REPO)\src\hps\iso8583\iso8583_wire.c" "$(REPO)\src\hps\iso8583\iso8583_internal.h" $(ISO8583_HEADERS)
 	$(GCC_HPS) "$(REPO)\src\hps\iso8583\iso8583_wire.c" -o "$(LOCOBJ)\Src\hps\iso8583\iso8583_wire.o"
+$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_codec.o: "$(REPO)\src\hps\iso8583_msg\hps_iso_codec.c" $(HPS_MSG_HEADERS)
+	$(GCC_HPS) "$(REPO)\src\hps\iso8583_msg\hps_iso_codec.c" -o "$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_codec.o"
+$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_dto.o: "$(REPO)\src\hps\iso8583_msg\hps_iso_dto.c" $(HPS_MSG_HEADERS)
+	$(GCC_HPS) "$(REPO)\src\hps\iso8583_msg\hps_iso_dto.c" -o "$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_dto.o"
+$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_msg.o: "$(REPO)\src\hps\iso8583_msg\hps_iso_msg.c" $(HPS_MSG_HEADERS)
+	$(GCC_HPS) "$(REPO)\src\hps\iso8583_msg\hps_iso_msg.c" -o "$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_msg.o"
+$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_profiles.o: "$(REPO)\src\hps\iso8583_msg\hps_iso_profiles.c" $(HPS_MSG_HEADERS)
+	$(GCC_HPS) "$(REPO)\src\hps\iso8583_msg\hps_iso_profiles.c" -o "$(LOCOBJ)\Src\hps\iso8583_msg\hps_iso_profiles.o"
 $(LOCOBJ)\Src\hps\iso8583\iso8583_engine.o: "$(REPO)\src\hps\iso8583\iso8583_engine.c" "$(REPO)\src\hps\iso8583\iso8583_internal.h" $(ISO8583_HEADERS) "$(REPO)\inc\hps\encoding\hps_hex.h"
 	$(GCC_HPS) "$(REPO)\src\hps\iso8583\iso8583_engine.c" -o "$(LOCOBJ)\Src\hps\iso8583\iso8583_engine.o"
 $(LOCOBJ)\Src\app\iso8583\iso_transaction_mapper.o: "$(REPO)\src\app\iso8583\iso_transaction_mapper.c" "$(REPO)\inc\app\iso8583\iso_dto.h" "$(REPO)\inc\app\iso8583\iso_transaction_mapper.h"

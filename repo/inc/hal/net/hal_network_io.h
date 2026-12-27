@@ -42,5 +42,8 @@ typedef struct hal_network_io_s {
     int (*async_transfer)(int socket, unsigned char *data, int length, int sending);
 } hal_network_io_t;
 
+
 extern const hal_network_io_t hal_network_io;
+const hal_network_io_t* hal_network_io_get(void);
+
 #endif
