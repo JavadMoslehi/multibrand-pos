@@ -14,5 +14,5 @@ for mode in -DRELEASE=1 -DPOS_DEBUG_FOLLOWUP=1; do
         src/hps/memory/hps_mem.c src/hps/memory/hps_mempool.c \
         src/hps/sync/hps_sync.c src/hps/encoding/hps_hex.c -o "$d/iso"
     "$d/iso"
-    echo "PASS $mode: pool, profiles, ECD 264 bytes, 192 slots, malformed input, 4 x 2000 concurrent cycles"
+    echo "PASS $mode: pool, content, binary MTI, MAC callbacks, ECD 264 bytes, 192 slots, malformed input, 4 x 2000 concurrent cycles"
 done

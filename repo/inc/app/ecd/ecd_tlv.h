@@ -16,6 +16,21 @@ extern "C" {
 
 #include "app/ecd/ecd_tlv_list.h"
 
+/* Index borrowed values in a disposable, writable DE48 buffer. Parsing
+ * overwrites headers, terminates each value and never retains the buffer
+ * beyond the caller-owned index. Only use the index on success. */
+typedef struct {
+    const char *value;
+    uint8_t tag;
+    uint8_t length;
+} ecd_tlv_ref_t;
+typedef struct {
+    ecd_tlv_ref_t data[ECD_TLV_MAX_ITEMS];
+    size_t length;
+} ecd_tlv_index_t;
+bool ecd_tlv_index_build(ecd_tlv_index_t *index, char *field, size_t length);
+const ecd_tlv_ref_t *ecd_tlv_lookup(const ecd_tlv_index_t *index, uint8_t tag);
+
 void   ecd_tlv_init(ecd_tlv_list_t *list);
 bool   ecd_tlv_add_str(ecd_tlv_list_t *list, uint8_t tag, const char *val);
 /* One ECD item. Tag and length use two ASCII hex digits each.

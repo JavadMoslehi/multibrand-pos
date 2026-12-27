@@ -310,7 +310,7 @@ $(LOCOBJ)\Src\service\card_data.o: "$(REPO)\src\service\card_data.c" "$(REPO)\in
 
 $(LOCOBJ)\Src\app\startup\app_main.o: "$(REPO)\src\app\startup\app_main.c"
 	$(GCC) "$(REPO)\src\app\startup\app_main.c" -o "$(LOCOBJ)\Src\app\startup\app_main.o"
-$(LOCOBJ)\Src\app\menu\app_menu.o: "$(REPO)\src\app\menu\app_menu.c" "$(REPO)\inc\app\terminal\terminal.h" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h"
+$(LOCOBJ)\Src\app\menu\app_menu.o: "$(REPO)\src\app\menu\app_menu.c" "$(REPO)\inc\app\terminal\terminal.h" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h" "$(REPO)\inc\service\payment_switch.h"
 	$(GCC) "$(REPO)\src\app\menu\app_menu.c" -o "$(LOCOBJ)\Src\app\menu\app_menu.o"
 $(LOCOBJ)\Src\app\ui\app_ui.o: "$(REPO)\src\app\ui\app_ui.c" "$(REPO)\inc\app\ui\ui_dialog_lines.h" "$(REPO)\inc\app\terminal\terminal.h" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h"
 	$(GCC) "$(REPO)\src\app\ui\app_ui.c" -o "$(LOCOBJ)\Src\app\ui\app_ui.o"
@@ -352,7 +352,7 @@ $(LOCOBJ)\Src\app\emv\kahroba.o: "$(REPO)\src\app\emv\kahroba.c" "$(REPO)\inc\hp
 	$(GCC) "$(REPO)\src\app\emv\kahroba.c" -o "$(LOCOBJ)\Src\app\emv\kahroba.o"
 $(LOCOBJ)\Src\hal\platform\hal.o: "$(REPO)\src\hal\platform\hal.c"
 	$(GCC) "$(REPO)\src\hal\platform\hal.c" -o "$(LOCOBJ)\Src\hal\platform\hal.o"
-$(LOCOBJ)\Src\service\transaction_flow.o: "$(REPO)\src\service\transaction_flow.c" "$(REPO)\inc\service\transaction_flow.h"
+$(LOCOBJ)\Src\service\transaction_flow.o: "$(REPO)\src\service\transaction_flow.c" "$(REPO)\inc\service\transaction_flow.h" "$(REPO)\inc\service\payment_switch.h"
 	$(GCC) "$(REPO)\src\service\transaction_flow.c" -o "$(LOCOBJ)\Src\service\transaction_flow.o"
 
 $(LOCOBJ)\Src\service\payment_exchange.o: "$(REPO)\src\service\payment_exchange.c" "$(REPO)\inc\hal\net\hal_network_io.h" "$(REPO)\inc\service\payment_switch.h" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h"
@@ -493,7 +493,7 @@ $(LOCOBJ)\Src\app\receipt\receipt.o: "$(REPO)\src\app\receipt\receipt.c" "$(REPO
 	$(GCC) "$(REPO)\src\app\receipt\receipt.c" -o "$(LOCOBJ)\Src\app\receipt\receipt.o"
 $(LOCOBJ)\Src\app\terminal\terminal_management.o: "$(REPO)\src\app\terminal\terminal_management.c" "$(REPO)\inc\hps\encoding\hps_hex.h" "$(REPO)\inc\app\config\terminal_config.h" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h"
 	$(GCC) "$(REPO)\src\app\terminal\terminal_management.c" -o "$(LOCOBJ)\Src\app\terminal\terminal_management.o"
-$(LOCOBJ)\Src\app\terminal\followup_queue.o: "$(REPO)\src\app\terminal\followup_queue.c"
+$(LOCOBJ)\Src\app\terminal\followup_queue.o: "$(REPO)\src\app\terminal\followup_queue.c" "$(REPO)\inc\service\payment_switch.h"
 	$(GCC) "$(REPO)\src\app\terminal\followup_queue.c" -o "$(LOCOBJ)\Src\app\terminal\followup_queue.o"
 $(LOCOBJ)\Src\app\terminal\terminal_queue.o: "$(REPO)\src\app\terminal\terminal_queue.c" "$(REPO)\inc\app\i18n\text.h" "$(REPO)\inc\app\i18n\text_catalog.h"
 	$(GCC) "$(REPO)\src\app\terminal\terminal_queue.c" -o "$(LOCOBJ)\Src\app\terminal\terminal_queue.o"

@@ -3,7 +3,7 @@
 #include "app/ecd/ecd_tlv.h"
 #include "hps/memory/hps_memory.h"
 #include "hps/string/cstr.h"
-#include "hps/iso8583/iso8583_engine.h"
+#include "hps/encoding/hps_hex.h"
 
 void ecd_tlv_init(ecd_tlv_list_t *list) {
     if (list) hps_zero_obj(*list);
@@ -34,7 +34,7 @@ size_t ecd_tlv_serialize_item(uint8_t tag, const char *value, size_t length,
         capacity < 4u + length + 1u) return 0u;
     header[0] = tag;
     header[1] = (uint8_t)length;
-    if (iso_bin_to_hex(header, sizeof(header), out, capacity) != 4u) return 0u;
+    if (hps_hex_encode(header, sizeof(header), out, capacity) != HPS_OK) return 0u;
     if (length) hps_memcpy(out + 4u, value, length);
     out[4u + length] = '\0';
     return 4u + length;
@@ -57,40 +57,70 @@ size_t ecd_tlv_serialize(const ecd_tlv_list_t *HPS_RESTRICT list, char *HPS_REST
     return pos;
 }
 
-bool ecd_tlv_parse(const char *HPS_RESTRICT tlv_str, size_t tlv_len, ecd_tlv_list_t *HPS_RESTRICT out_list) {
-    size_t pos;
-    if (!tlv_str || !out_list) return false;
-    ecd_tlv_init(out_list);
+static bool read_header(const char *text, size_t remaining, uint8_t header[2])
+{
+    return remaining >= 4u &&
+        hps_hex_decode(text, 4u, header, 2u) == HPS_OK &&
+        (size_t)header[1] <= remaining - 4u;
+}
 
-    pos = 0u;
-    while (pos + 4u <= tlv_len) {
-        ecd_tlv_item_t *it;
-        hps_vec_storage(hdr, uint8_t, 2);
-        if (iso_hex_to_bin(&tlv_str[pos], 4u, hdr, sizeof(hdr)) != 2u) {
+bool ecd_tlv_index_build(ecd_tlv_index_t *index, char *field, size_t length)
+{
+    size_t pos = 0u;
+    if (!index) return false;
+    index->length = 0u;
+    if (!field) return false;
+    while (pos < length) {
+        uint8_t header[2];
+        ecd_tlv_ref_t *ref;
+        if (index->length >= ECD_TLV_MAX_ITEMS ||
+            !read_header(field + pos, length - pos, header)) {
+            index->length = 0u;
             return false;
         }
-        {
-        const uint8_t  tag  = hdr[0];
-        const uint16_t vlen = hdr[1];
-        pos += 4u;
-
-        if (pos + vlen > tlv_len) return false;
-        if (out_list->length >= ECD_TLV_MAX_ITEMS) return false;
-
-        it = &out_list->data[out_list->length++];
-        it->tag    = tag;
-        it->length = vlen;
-        if (vlen > 0) {
-            const size_t copy_n = (vlen < ECD_TLV_MAX_VAL_LEN - 1u) ? (size_t)vlen : (ECD_TLV_MAX_VAL_LEN - 1u);
-            hps_memcpy(it->value, &tlv_str[pos], copy_n);
-            it->value[copy_n] = '\0';
-        } else {
-            it->value[0] = '\0';
-        }
-        pos += vlen;
-        }
+        ref = &index->data[index->length++];
+        ref->tag = header[0];
+        ref->length = header[1];
+        ref->value = field + pos;
+        /* Reuse the four-byte header for a terminated value, even for
+         * a last item ending exactly at the end of the buffer. */
+        if (ref->length)
+            hps_memmove(field + pos, field + pos + 4u, ref->length);
+        field[pos + ref->length] = '\0';
+        pos += 4u + ref->length;
     }
-    return (pos == tlv_len);
+    return true;
+}
+
+const ecd_tlv_ref_t *ecd_tlv_lookup(const ecd_tlv_index_t *index, uint8_t tag)
+{
+    size_t i;
+    if (!index || index->length > ECD_TLV_MAX_ITEMS) return NULL;
+    for (i = 0u; i < index->length; ++i)
+        if (index->data[i].tag == tag) return &index->data[i];
+    return NULL;
+}
+
+bool ecd_tlv_parse(const char *HPS_RESTRICT tlv_str, size_t tlv_len, ecd_tlv_list_t *HPS_RESTRICT out_list) {
+    size_t pos = 0u;
+    if (!tlv_str || !out_list) return false;
+    ecd_tlv_init(out_list);
+    while (pos < tlv_len) {
+        uint8_t header[2];
+        ecd_tlv_item_t *it;
+        if (out_list->length >= ECD_TLV_MAX_ITEMS ||
+            !read_header(tlv_str + pos, tlv_len - pos, header)) return false;
+        it = &out_list->data[out_list->length++];
+#if ECD_TLV_MAX_VAL_LEN < 256
+        if ((size_t)header[1] >= sizeof(it->value)) return false;
+#endif
+        it->tag = header[0];
+        it->length = header[1];
+        if (it->length) hps_memcpy(it->value, tlv_str + pos + 4u, it->length);
+        it->value[it->length] = '\0';
+        pos += 4u + it->length;
+    }
+    return true;
 }
 
 const ecd_tlv_item_t *ecd_tlv_find(const ecd_tlv_list_t *list, uint8_t tag) {

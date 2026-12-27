@@ -3,6 +3,7 @@
 #include "app/ecd/ecd_switch_codec.h"
 #include "hps/container/hps_fixed_vec.h"
 #include "hps/string/cstr.h"
+#include "app/ecd/ecd_tlv.h"
 #include <assert.h>
 
 /* Synthetic 0210. DE35 is 37 digits long, with a spare low nibble at offset 92. */
@@ -108,5 +109,24 @@ int main(void)
     assert(ecd_switch_unpack_wire(frame, sizeof(frame), true, &dto));
     assert(hps_cstr_compare(ecd_response_code_cstr(&dto.response_code), "96") == 0);
     assert(!ecd_switch_unpack_wire(frame, sizeof(frame) - 1u, true, &dto));
+    {
+        ecd_tlv_index_t index;
+        char field[260];
+        char mixed[] = "71055012350007101Z";
+        char bad[] = "5001A5503ab";
+        size_t k;
+        assert(ecd_tlv_index_build(&index, mixed, sizeof(mixed)-1u));
+        assert(index.length == 3u && !ecd_tlv_lookup(&index, 0x46u));
+        assert(hps_cstr_compare(ecd_tlv_lookup(&index, 0x71u)->value, "50123") == 0);
+        assert(ecd_tlv_lookup(&index, 0x50u)->value[0] == '\0');
+        assert(!ecd_tlv_index_build(&index, bad, sizeof(bad)-1u) && !index.length);
+        hps_memcpy(field, "50FF", 4u);
+        hps_memset(field+4u, 'x', 255u);
+        field[259] = '!';
+        assert(ecd_tlv_index_build(&index, field, 259u));
+        assert(hps_cstr_length(index.data[0].value) == 255u && field[259] == '!');
+        for (k=0u; k<41u; ++k) hps_memcpy(field+4u*k, "4500", 4u);
+        assert(!ecd_tlv_index_build(&index, field, 164u) && !index.length);
+    }
     return 0;
 }

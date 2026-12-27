@@ -164,17 +164,17 @@ static void test_extended(hps_iso8583_dto_t *d)
     static const uint8_t header[] = {0x60, 0, 0x10};
     static const hps_iso8583_rule_t rules[] = {
         { 2,0,1,19,HPS_ISO_LL,HPS_ISO_BCD,HPS_ISO_BCD,HPS_ISO_SYMBOLS,
-          HPS_ISO_RIGHT_F,HPS_ISO_REQUIRED,NULL,NULL },
+          HPS_ISO_RIGHT_F,HPS_ISO_REQUIRED,NULL,NULL, HPS_ISO_C_ANY },
         { 48,0,1,999,HPS_ISO_LLL,HPS_ISO_BINARY,HPS_ISO_CUSTOM,HPS_ISO_OCTETS,
-          HPS_ISO_EXACT,HPS_ISO_CONDITIONAL,need_private,&pair },
+          HPS_ISO_EXACT,HPS_ISO_CONDITIONAL,need_private,&pair, HPS_ISO_C_ANY },
         { 70,0,0,99,HPS_ISO_LL,HPS_ISO_BINARY,HPS_ISO_BCD,HPS_ISO_OCTETS,
-          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL },
+          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL, HPS_ISO_C_ANY },
         { 128,0,0,99,HPS_ISO_LL,HPS_ISO_BCD,HPS_ISO_BINARY,HPS_ISO_OCTETS,
-          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL },
+          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL, HPS_ISO_C_ANY },
         { 129,0,1,9,HPS_ISO_FIXED,HPS_ISO_BINARY,HPS_ISO_BCD,HPS_ISO_SYMBOLS,
-          HPS_ISO_LEFT_ZERO,HPS_ISO_OPTIONAL,NULL,NULL },
+          HPS_ISO_LEFT_ZERO,HPS_ISO_OPTIONAL,NULL,NULL, HPS_ISO_C_ANY },
         { 192,0,1,99,HPS_ISO_LL,HPS_ISO_ASCII,HPS_ISO_BINARY,HPS_ISO_OCTETS,
-          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL }
+          HPS_ISO_EXACT,HPS_ISO_OPTIONAL,NULL,NULL, HPS_ISO_C_ANY }
     };
     static const hps_iso8583_profile_t p = {
         rules,COUNT(rules),HPS_ISO_BCD,HPS_ISO_BINARY,3u,BYTES("0200"),header,3u,true
@@ -309,6 +309,117 @@ static void test_parallel(hps_iso8583_dto_t *d)
     }
 }
 
+/* No cryptography here. A fake device checks exact bounds and invocation. */
+static bool sign_stub(const uint8_t *body, size_t n, uint8_t tag[8], void *user)
+{
+    size_t i;
+    if (!user || n != 13u || body[0] != 2u || body[1] != 0u) return false;
+    for (i=0u;i<8u;++i) tag[i]=(uint8_t)(i+1u);
+    return true;
+}
+
+static bool verify_stub(const uint8_t *body, size_t n, const uint8_t tag[8], void *user)
+{
+    uint8_t expected[8];
+    return sign_stub(body,n,expected,user) && !hps_memcmp(expected,tag,8u);
+}
+
+static void test_mac(hps_iso8583_dto_t *d)
+{
+    static const uint8_t header[5]={0x60,1,0x29,1,0x29};
+    static const uint8_t zeros[8]={0};
+    uint8_t wire[64];
+    bool has;
+    hps_iso8583_ctx_t c;
+    hps_iso8583_profile_t p=hps_iso8583_ecd_request;
+    hps_iso8583_msg_t m;
+    hps_iso8583_mac_t mac={64u,sign_stub,verify_stub,NULL};
+    hps_byte_buffer_t buf;
+    size_t n;
+    p.frame_be16=true;
+    p.header=header;
+    p.header_len=5u;
+    c.prf=&p;
+    c.dto=d;
+    OK(hps_iso8583_dto_clear(d));
+    OK(hps_iso8583_dto_set_mti(d,BYTES("0200")));
+    SET(d,3,"000000");
+    OK(hps_iso8583_dto_has(d,64,&has));
+    assert(!has);
+    assert(hps_iso8583_msg_pack_mac(wire,sizeof(wire),&c,&m,&mac)!=HPS_OK);
+    OK(hps_iso8583_dto_set(d,64,zeros,8));
+    assert(hps_iso8583_msg_pack_mac(wire,sizeof(wire),&c,&m,&mac)!=HPS_OK);
+    assert(!m.length && m.failed_field==64u);
+    mac.user=&has;
+    OK(hps_iso8583_msg_pack_mac(wire,sizeof(wire),&c,&m,&mac));
+    n=m.length;
+    assert(n==28u && wire[1]==26u && wire[n-1u]==8u);
+    expect(d,64,zeros,8);
+    OK(hps_iso8583_msg_unpack_mac(&c,wire,n,&m,&mac));
+    wire[n-1u]^=1u;
+    assert(hps_iso8583_msg_unpack_mac(&c,wire,n,&m,&mac)==HPS_ERR_POLICY_VIOLATION);
+    OK(hps_iso8583_dto_has(d,64,&has));
+    assert(!has && !m.length);
+    fill(d);
+    OK(hps_byte_buffer_init(&buf,wire,sizeof(wire)));
+    OK(hps_byte_buffer_append_fill(&buf,0xa5u,3u));
+    OK(hps_iso8583_msg_append(&buf,&c,&m));
+    n=buf.length;
+    assert(n==3u+m.length && wire[2]==0xa5u);
+    buf.capacity=n+1u;
+    assert(hps_iso8583_msg_append(&buf,&c,&m)==HPS_ERR_OVERFLOW);
+    assert(buf.length==n && wire[2]==0xa5u);
+}
+
+static void test_formats(hps_iso8583_dto_t *d)
+{
+    static const hps_iso8583_rule_t definitions[]={
+        {2,0,1,9,HPS_ISO_L,HPS_ISO_BCD,HPS_ISO_ASCII,HPS_ISO_SYMBOLS,
+         HPS_ISO_EXACT,HPS_ISO_REQUIRED,NULL,NULL,HPS_ISO_C_AN},
+        {3,0,1,255,HPS_ISO_LL,HPS_ISO_U8,HPS_ISO_BCD,HPS_ISO_SYMBOLS,
+         HPS_ISO_EXACT,HPS_ISO_REQUIRED,NULL,NULL,HPS_ISO_C_XN},
+        {4,0,1,1500,HPS_ISO_LLL,HPS_ISO_U16_BE,HPS_ISO_BINARY,HPS_ISO_OCTETS,
+         HPS_ISO_EXACT,HPS_ISO_REQUIRED,NULL,NULL,HPS_ISO_C_B},
+        {5,0,1,9,HPS_ISO_L,HPS_ISO_ASCII,HPS_ISO_BCD_HEX,HPS_ISO_SYMBOLS,
+         HPS_ISO_RIGHT_F,HPS_ISO_REQUIRED,NULL,NULL,HPS_ISO_C_ANY}
+    };
+    static const hps_iso8583_profile_t p={
+        definitions,COUNT(definitions),HPS_ISO_U16_BE,HPS_ISO_BINARY,1,NULL,NULL,0,false
+    };
+    uint8_t frame[1400],data[1100];
+    hps_iso8583_ctx_t c;
+    hps_iso8583_msg_t m;
+    size_t n;
+    hps_memset(data,0x7e,sizeof(data));
+    c.dto=d;
+    c.prf=&p;
+    OK(hps_iso8583_dto_clear(d));
+    OK(hps_iso8583_dto_set_mti(d,BYTES("0200")));
+    SET(d,2,"A1");
+    SET(d,3,"C12345");
+    OK(hps_iso8583_dto_set(d,4,data,sizeof(data)));
+    SET(d,5,"A9F");
+    OK(hps_iso8583_msg_pack_ex(frame,sizeof(frame),&c,&m));
+    n=m.length;
+    assert(frame[0]==0u && frame[1]==200u && frame[10]==2 && frame[13]==6);
+    assert(frame[14]==0xc1u && frame[17]==4u && frame[18]==0x4cu);
+    assert(frame[n-3u]=='3' && frame[n-2u]==0xa9 && frame[n-1u]==0xff);
+    OK(hps_iso8583_msg_unpack_ex(&c,frame,n,&m));
+    expect(d,3,BYTES("C12345"),6);
+    expect(d,5,BYTES("A9F"),3);
+    frame[11]='!';
+    assert(hps_iso8583_msg_unpack_ex(&c,frame,n,&m)==HPS_ERR_POLICY_VIOLATION);
+    assert(!m.length && m.failed_field==2u);
+    frame[11]='A';
+    frame[0]=0xff;
+    assert(!hps_iso8583_msg_unpack(&c,frame,n));
+    frame[0]=0;
+    OK(hps_iso8583_msg_unpack_ex(&c,frame,n,&m));
+    SET(d,3,"A12345");
+    assert(hps_iso8583_msg_pack_ex(frame,sizeof(frame),&c,&m)==HPS_ERR_POLICY_VIOLATION);
+    assert(m.failed_field==3u);
+}
+
 int main(void)
 {
     hps_iso8583_dto_t d;
@@ -319,6 +430,8 @@ int main(void)
     test_binary(&d);
     test_extended(&d);
     test_ecd(&d);
+    test_mac(&d);
+    test_formats(&d);
     test_parallel(&d);
     OK(hps_iso8583_dto_release(&d));
     assert(!messages_stats().used);

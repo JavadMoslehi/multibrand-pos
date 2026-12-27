@@ -2,7 +2,9 @@
 
 #define ECD_DE(de_, lo_, hi_, len_, fmt_, pad_) \
     { de_, 0u, lo_, hi_, len_, HPS_ISO_BCD, fmt_, HPS_ISO_SYMBOLS, pad_, \
-      HPS_ISO_OPTIONAL, NULL, NULL }
+      HPS_ISO_OPTIONAL, NULL, NULL, \
+      ((fmt_) == HPS_ISO_BCD ? HPS_ISO_C_N : \
+       ((fmt_) == HPS_ISO_BINARY ? HPS_ISO_C_B : HPS_ISO_C_ANY)) }
 
 #define ECD_LAYOUT(track_pad_) \
     ECD_DE(  2, 0,  19, HPS_ISO_LL, HPS_ISO_BCD, HPS_ISO_RIGHT_F), \
@@ -51,11 +53,11 @@ const hps_iso8583_profile_t hps_iso8583_ecd_response_zero = ECD_BODY(ecd_zero);
 /* Synthetic switch. The same terminal identifier in slot 41 travels in DE 42. */
 static const hps_iso8583_rule_t example[] = {
     { 3u, 0u, 1u, 6u, HPS_ISO_FIXED, HPS_ISO_ASCII, HPS_ISO_DIGITS,
-      HPS_ISO_SYMBOLS, HPS_ISO_LEFT_ZERO, HPS_ISO_REQUIRED, NULL, NULL },
+      HPS_ISO_SYMBOLS, HPS_ISO_LEFT_ZERO, HPS_ISO_REQUIRED, NULL, NULL, HPS_ISO_C_ANY },
     { 4u, 0u, 1u, 12u, HPS_ISO_FIXED, HPS_ISO_ASCII, HPS_ISO_DIGITS,
-      HPS_ISO_SYMBOLS, HPS_ISO_LEFT_ZERO, HPS_ISO_OPTIONAL, NULL, NULL },
+      HPS_ISO_SYMBOLS, HPS_ISO_LEFT_ZERO, HPS_ISO_OPTIONAL, NULL, NULL, HPS_ISO_C_ANY },
     { 42u, 41u, 1u, 16u, HPS_ISO_LL, HPS_ISO_ASCII, HPS_ISO_ASCII,
-      HPS_ISO_OCTETS, HPS_ISO_EXACT, HPS_ISO_REQUIRED, NULL, NULL }
+      HPS_ISO_OCTETS, HPS_ISO_EXACT, HPS_ISO_REQUIRED, NULL, NULL, HPS_ISO_C_ANY }
 };
 const hps_iso8583_profile_t hps_iso8583_example_ascii = {
     example, sizeof(example) / sizeof(example[0]), HPS_ISO_ASCII, HPS_ISO_ASCII,

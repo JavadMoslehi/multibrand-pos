@@ -37,5 +37,3 @@ const network_ops_t   *hal_network_ops_get(void)   { return s_hal_registered ? s
 const hps_net_ops_t   *hal_hps_net_ops_get(void)   { return s_hal_registered ? s_hal_platform.hps_net   : pal_net_ops_get(); }
 const hps_ui_ops_t    *hal_hps_ui_ops_get(void)    { return s_hal_registered ? s_hal_platform.hps_ui    : (const hps_ui_ops_t *)0; }
 const hps_clock_ops_t *hal_hps_clock_ops_get(void) { return s_hal_registered ? s_hal_platform.hps_clock : (const hps_clock_ops_t *)0; }
-
-

@@ -30,9 +30,10 @@ typedef struct hps_iso8583_dto_s {
 
 typedef enum {
     HPS_ISO_ASCII, HPS_ISO_BCD, HPS_ISO_BINARY, HPS_ISO_TRACK2,
-    HPS_ISO_DIGITS, HPS_ISO_CUSTOM
+    HPS_ISO_DIGITS, HPS_ISO_CUSTOM, HPS_ISO_U8, HPS_ISO_U16_BE,
+    HPS_ISO_BCD_HEX
 } hps_iso8583_format_t;
-typedef enum { HPS_ISO_FIXED = 0, HPS_ISO_LL = 2, HPS_ISO_LLL = 3 } hps_iso8583_length_t;
+typedef enum { HPS_ISO_FIXED = 0, HPS_ISO_L = 1, HPS_ISO_LL = 2, HPS_ISO_LLL = 3 } hps_iso8583_length_t;
 typedef enum { HPS_ISO_SYMBOLS, HPS_ISO_OCTETS } hps_iso8583_unit_t;
 typedef enum {
     HPS_ISO_EXACT, HPS_ISO_LEFT_ZERO, HPS_ISO_RIGHT_ZERO,
@@ -54,6 +55,13 @@ typedef struct {
     hps_iso8583_transform_fn decode;
 } hps_iso8583_transform_t;
 
+/* Content constraints apply to the logical symbols, not to the prefix. */
+typedef enum {
+    HPS_ISO_C_ANY, HPS_ISO_C_A, HPS_ISO_C_N, HPS_ISO_C_XN, HPS_ISO_C_S,
+    HPS_ISO_C_AN, HPS_ISO_C_AS, HPS_ISO_C_NS, HPS_ISO_C_ANS,
+    HPS_ISO_C_ANP, HPS_ISO_C_B, HPS_ISO_C_P, HPS_ISO_C_Z
+} hps_iso8583_content_t;
+
 typedef struct hps_iso8583_rule_s {
     uint16_t de;             /* Wire number. 1 and 65 are extension flags. */
     uint16_t slot;           /* Raw DTO slot. Zero selects de. */
@@ -67,6 +75,7 @@ typedef struct hps_iso8583_rule_s {
     hps_iso8583_presence_t presence;
     hps_iso8583_condition_fn condition;
     const hps_iso8583_transform_t *transform;
+    hps_iso8583_content_t content;
 } hps_iso8583_rule_t;
 
 typedef struct hps_iso8583_profile_s {
@@ -85,6 +94,17 @@ typedef struct hps_iso8583_ctx_s {
     hps_iso8583_dto_t *dto;
     const hps_iso8583_profile_t *prf;
 } hps_iso8583_ctx_t;
+
+/* A final fixed 8-byte binary MAC is supplied by the device provider.
+ * Coverage begins at MTI and ends immediately before the final field. */
+typedef bool (*hps_iso8583_mac_fn)(const uint8_t *, size_t, uint8_t [8], void *);
+typedef bool (*hps_iso8583_verify_fn)(const uint8_t *, size_t, const uint8_t [8], void *);
+typedef struct {
+    uint16_t de;
+    hps_iso8583_mac_fn sign;
+    hps_iso8583_verify_fn verify;
+    void *user;
+} hps_iso8583_mac_t;
 
 /* Per-call wire metadata. No retained pointers into the packet. */
 typedef struct hps_iso8583_msg_s {
@@ -118,6 +138,15 @@ hps_status_t hps_iso8583_msg_pack_ex(uint8_t *out, size_t capacity,
     const hps_iso8583_ctx_t *ctx, hps_iso8583_msg_t *msg);
 hps_status_t hps_iso8583_msg_unpack_ex(const hps_iso8583_ctx_t *ctx,
     const uint8_t *input, size_t length, hps_iso8583_msg_t *msg);
+/* MAC variants require an explicit final MAC rule and a present 8-byte
+ * placeholder on TX. The original DTO is never patched. */
+hps_status_t hps_iso8583_msg_pack_mac(uint8_t *out, size_t capacity,
+    const hps_iso8583_ctx_t *ctx, hps_iso8583_msg_t *msg, const hps_iso8583_mac_t *mac);
+hps_status_t hps_iso8583_msg_unpack_mac(const hps_iso8583_ctx_t *ctx,
+    const uint8_t *input, size_t length, hps_iso8583_msg_t *msg, const hps_iso8583_mac_t *mac);
+hps_status_t hps_iso8583_msg_append(hps_byte_buffer_t *out, const hps_iso8583_ctx_t *ctx,
+    hps_iso8583_msg_t *msg);
+hps_status_t hps_iso8583_dto_has(const hps_iso8583_dto_t *dto, uint16_t slot, bool *present);
 size_t hps_iso8583_msg_pack(uint8_t *out, size_t capacity, const hps_iso8583_ctx_t *ctx);
 size_t hps_iso8583_msg_unpack(const hps_iso8583_ctx_t *ctx, const uint8_t *input, size_t length);
 

@@ -92,3 +92,27 @@ bool transaction_flow_decode(payment_exchange_t *exchange, transaction_t *tx,
     }
     return true;
 }
+
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+/* Runtime preference only. GCC 4.1 Monitor runs the support menu, foreground
+ * and asynchronous queue on the same event loop. Threaded GCC/Clang hosts
+ * publish a single atomic flag. No network operation is retried on a change. */
+static unsigned int legacy_iso;
+bool payment_debug_legacy_iso(void)
+{
+#if defined(__ATOMIC_RELAXED)
+    return __atomic_load_n(&legacy_iso, __ATOMIC_RELAXED) != 0u;
+#else
+    return legacy_iso != 0u;
+#endif
+}
+
+void payment_debug_select_iso(bool legacy)
+{
+#if defined(__ATOMIC_RELAXED)
+    __atomic_store_n(&legacy_iso, legacy ? 1u : 0u, __ATOMIC_RELAXED);
+#else
+    legacy_iso = legacy ? 1u : 0u;
+#endif
+}
+#endif

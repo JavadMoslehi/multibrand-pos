@@ -10,10 +10,9 @@
 #include "app/crypto/des_block.h"
 #include "hal/device/hal_hw_spec.h"
 #include "hps/container/hps_containers.h"
-#include "hps/iso8583/iso8583_engine.h"
+#include "hps/encoding/hps_hex.h"
 #include "app/ecd/ecd_transaction_dto.h"
 #include "app/ecd/ecd_switch_codec.h"
-#include "app/ecd/ecd_iso8583_profile.h"
 
 
 
@@ -40,15 +39,15 @@ void monitor_ecd_3des_decrypt_hex32(const char *enc_hex32, const char *key_hex32
     hps_memset(out_plain_hex32, 0, 33u);
     if (enc_hex32 && key_hex32 &&
         hps_cstr_length(enc_hex32) == 32u && hps_cstr_length(key_hex32) == 32u &&
-        iso_hex_to_bin(enc_hex32, 32u, blocks, sizeof(blocks)) == sizeof(blocks) &&
-        iso_hex_to_bin(key_hex32, 32u, key, sizeof(key)) == sizeof(key)) {
+        hps_hex_decode(enc_hex32, 32u, blocks, sizeof(blocks)) == HPS_OK &&
+        hps_hex_decode(key_hex32, 32u, key, sizeof(key)) == HPS_OK) {
         for (i = 0u; i < sizeof(blocks); i += DES_BLOCK_BYTES) {
             uint8_t *block = blocks + i;
             des_decrypt_block(block, block, key);
             des_encrypt_block(block, block, key + DES_BLOCK_BYTES);
             des_decrypt_block(block, block, key);
         }
-        (void)iso_bin_to_hex(blocks, sizeof(blocks), out_plain_hex32, 33u);
+        (void)hps_hex_encode(blocks, sizeof(blocks), out_plain_hex32, 33u);
     }
     hps_secure_zero(key, sizeof(key));
     hps_secure_zero(blocks, sizeof(blocks));
@@ -77,7 +76,7 @@ static bool monitor_ecd_mac_cb(const uint8_t *data, size_t data_len, uint8_t out
         LOG_ERR(LOG_MOD_ECD, "Working MAC key is missing or invalid");
         return false;
     }
-    if (iso_hex_to_bin(key_hex, 32, key_bin, 16) != 16) {
+    if (hps_hex_decode(key_hex, 32, key_bin, 16) != HPS_OK) {
         hps_secure_zero(key_hex, sizeof(key_hex));
         hps_secure_zero(key_bin, sizeof(key_bin));
         return false;
@@ -150,6 +149,7 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
     char *tid_cfg = NULL;
 
     if (!exchange) return -1;
+    exchange->legacy_iso = payment_debug_legacy_iso();
     exchange->request_ready = false;
     exchange->response_ready = false;
     if (!msg || !hps_byte_buffer_data(msg) || !tr) {
@@ -231,7 +231,7 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
     }
 
     if (hps_cstr_length(tr->card.encrypted_pin) == 16) {
-        if (iso_hex_to_bin(tr->card.encrypted_pin, 16, pin_bin, 8) == 8) {
+        if (hps_hex_decode(tr->card.encrypted_pin, 16, pin_bin, 8) == HPS_OK) {
             if (ecd_pin_block_set_exact(&dto.pin_block, pin_bin, 8) == HPS_OK) {
                 dto.has_pin_block = true;
             }
@@ -266,7 +266,11 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
         ecd_operator_code_set(&dto.operator_code, map_operator_code(tr->service.recharge.operator_type));
 
     if (op == TXN_OP_VENON_REGISTER) dto.venon_registration = tr->service.venon_registration;
-    if (!ecd_switch_pack_wire(&dto, monitor_ecd_mac_cb, &op, wire_buf, sizeof(wire_buf), &wire_len)) {
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    LOG_DBG(LOG_MOD_ISO, "ECD pack op=%d engine=%s", (int)op,
+            exchange->legacy_iso ? "legacy" : "hps");
+#endif
+    if (!ecd_pack_selected(exchange->legacy_iso, &dto, monitor_ecd_mac_cb, &op, wire_buf, sizeof(wire_buf), &wire_len)) {
         LOG_ERR(LOG_MOD_ECD, "ECD request encoding failed: op=%d stan=%lu", (int)op, (unsigned long)dto.stan);
         hps_secure_zero(wire_buf, sizeof(wire_buf));
         txndto_clear_sensitive(&dto);
@@ -343,13 +347,13 @@ static bool monitor_ecd_validate_working_key(const ecd_key_hex *wrapped, const e
     bool valid = false;
 
     if (ecd_key_hex_len(wrapped) != 32u || (kcv_len != 6u && kcv_len != 16u && kcv_len != ECD_KCV_HEX_LEN) ||
-        iso_hex_to_bin(ecd_kcv_hex_cstr(kcv), kcv_len, expected, sizeof(expected)) != kcv_len / 2u) {
+        hps_hex_decode(ecd_kcv_hex_cstr(kcv), kcv_len, expected, sizeof(expected)) != HPS_OK) {
         LOG_WARN(LOG_MOD_ECD, "0810/996 invalid key field: tag=%02X key_chars=%u kcv_chars=%u",
                  tag, (unsigned int)ecd_key_hex_len(wrapped), (unsigned int)kcv_len);
         return false;
     }
     monitor_ecd_3des_decrypt_hex32(ecd_key_hex_cstr(wrapped), ECD_DEFAULT_MASTER_KEY, plain);
-    if (iso_hex_to_bin(plain, 32u, key, sizeof(key)) == sizeof(key)) {
+    if (hps_hex_decode(plain, 32u, key, sizeof(key)) == HPS_OK) {
         valid = monitor_ecd_kcv_matches(key, expected, kcv_len / 2u);
     }
     hps_secure_zero(key, sizeof(key));
@@ -396,7 +400,10 @@ int monitor_ecd_unpack_message(payment_exchange_t *exchange, const unsigned char
     op = map_monitor_op(tr);
     txndto_init(&dto, op);
 
-    if (!ecd_switch_unpack_wire(res, (size_t)len, false, &dto)) {
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    LOG_DBG(LOG_MOD_ISO, "ECD unpack engine=%s", exchange->legacy_iso ? "legacy" : "hps");
+#endif
+    if (!ecd_unpack_selected(exchange->legacy_iso, res, (size_t)len, false, &dto)) {
         LOG_ERR(LOG_MOD_ECD, "ECD response decoding failed: op=%d payload_bytes=%d", (int)op, len);
         return -1;
     }
@@ -530,7 +537,7 @@ void monitor_ecd_log_frame(const char *transport, bool receive, bool framed,
     const size_t body_offset = prefix + 5u;
     const size_t header_length = body_offset + 10u;
     const char *direction = receive ? "RX" : "TX";
-    iso8583_dto_t message;
+    bool has_tid = false;
     const uint8_t *body;
     hps_cstr_define(stan, 6);
     hps_cstr_define(response, 2);
@@ -548,17 +555,14 @@ void monitor_ecd_log_frame(const char *transport, bool receive, bool framed,
     if (body[0] != 0x08u || body[1] != (receive ? 0x10u : 0x00u)) {
         return;
     }
-    if (iso8583_message_unpack(&message, hps_bytes_view_make(body, length - body_offset),
-                              receive ? &ecd_iso8583_response_profile : &ecd_iso8583_request_profile) == HPS_OK) {
-        iso8583_get_str(&message, 11u, stan, sizeof(stan));
+    if (ecd_trace_fields(payment_debug_legacy_iso(), body, length - body_offset,
+                         stan, response, &has_tid)) {
         if (receive) {
-            iso8583_get_str(&message, 39u, response, sizeof(response));
             LOG_DBG(LOG_MOD_NET, "ECD RX STAN=%s DE39=%s", stan, response);
         } else {
-            LOG_DBG(LOG_MOD_NET, "ECD TX STAN=%s DE41_present=%d", stan, (int)iso8583_has_field(&message, 41u));
+            LOG_DBG(LOG_MOD_NET, "ECD TX STAN=%s DE41_present=%d", stan, (int)has_tid);
         }
     }
-    hps_secure_zero(&message, sizeof(message));
 #else
     (void)transport;
     (void)receive;

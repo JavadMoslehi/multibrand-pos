@@ -277,6 +277,9 @@ menu_result_t ui_show_menu(menu_t *menu) {
     return menu_action(menu_get_submenu(menu));
 }
 bool ui_show_dialog(int type,int count,...) {
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    if(type==DIALOG_CANCEL_OK && count==3) return confirm;
+#endif
     if (registering && type == DIALOG_SHOW_SLEEP) {
         va_list args;
         assert(count == 1);
@@ -632,7 +635,115 @@ static void check_management(int number, int keys, int valid)
     else assert(iso8583_get_str(&msg,41,field,sizeof(field))==8 && !strcmp(field,stored_tid));
 }
 
-int main(void)
+/* Synthetic switch responses. No socket, payment or key installation. */
+#include "build/venon_config.h"
+
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+extern int test_iso_choice(unsigned int choice);
+static int queued_confirms, queued_reversals;
+int followup_count(bool ok) { return ok ? queued_confirms : queued_reversals; }
+const i18n_text_t *text_item(text_id_t id)
+{
+    static const i18n_text_t all[] = {
+#define APP_TEXT_ROW(name, fa, en) {{ fa, en }},
+#include "app/i18n/text_catalog.h"
+#undef APP_TEXT_ROW
+    };
+    return &all[id];
+}
+const char *lang_resolve(const i18n_text_t *item) { return item->text[LANG_EN]; }
+
+static void check_selector(void)
+{
+    assert(!payment_debug_legacy_iso());
+    confirm=0;
+    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
+    confirm=1;
+    has_file=1;
+    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
+    has_file=0;
+    queued_confirms=1;
+    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
+    queued_confirms=0;
+    queued_reversals=1;
+    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
+    queued_reversals=0;
+    assert(test_iso_choice(2) && payment_debug_legacy_iso());
+    assert(test_iso_choice(1) && !payment_debug_legacy_iso());
+    assert(!test_menu_usage());
+    puts("PASS support menu, cancellation, pending/queue guard, both choices and pool release");
+}
+#endif
+
+static void check_all_routes(void)
+{
+    static const struct { char kind; const char *reply_mti; const char *code; } cases[]={
+        {isoManagement,"0810","990000"}, {isoManagement,"0810","990000"},
+        {isoBalanceInquiry,"0110","310000"},
+        {isoSale,"0210","000000"}, {isoSalewID,"0210","000000"},
+        {isoPurchaseConfirm,"0230","000000"}, {isoPurchaseReversal,"0430","000000"},
+        {isoDirectCharge,"0210","500000"}, {isoTopupConfirm,"0230","500000"},
+        {isoTopupReversal,"0430","500000"}, {isoNormalCharge,"0210","500000"},
+        {isoVoucherConfirm,"0230","500000"}, {isoVoucherReversal,"0430","500000"},
+        {isoBillPayment,"0210","500000"}, {isoBillConfirm,"0230","500000"},
+        {isoBillReversal,"0430","500000"}, {isoVenonRegister,"0110","100110"},
+        {isoVenonInquiry,"0110",VENON_INQUIRY_CODE}, {isoVenonPurchase,"0210","100112"},
+        {isoVenonConfirm,"0230","100112"}, {isoVenonReversal,"0430","100112"}
+    };
+    size_t i;
+    for (i=0;i<sizeof(cases)/sizeof(cases[0]);++i) {
+        transaction_t base=sample();
+        uint8_t bytes[1024], reference[1024];
+        size_t used=0;
+        int pass;
+        base.c_iso_msg_type=cases[i].kind;
+        if(i<2u) base.process_code=i ? payment_switch.keys_code : payment_switch.info_code;
+        strcpy(base.reference.rrn,"123456789012");
+        if(base.c_iso_msg_type==isoSalewID) strcpy(base.service.purchase.sale_id,"123456");
+        if(i>=7 && i<=9) strcpy(base.service.recharge.mobile_number,"09123456789");
+        if(i>=13 && i<=15) {
+            strcpy(base.service.bill.bill_id,"12345678901");
+            strcpy(base.service.bill.payment_id,"123456789");
+        }
+        if(i==16) strcpy(base.service.venon_registration.mobile,"09123456789");
+        if(i>=18) {
+            base.service.venon.market='2';
+            strcpy(base.service.venon.credit,"000000030000");
+        }
+        for(pass=0;pass<2;++pass) {
+            transaction_t t=base;
+            hps_byte_buffer_t buf=test_buffer(bytes,sizeof(bytes));
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+            payment_debug_select_iso(pass!=0);
+#else
+            if (pass) break;
+#endif
+            if(!transaction_flow_encode(&exchange,&t,&buf)) {
+                fprintf(stderr,"Unexpected failure on route %u pass %d\n",(unsigned)i,pass);
+                assert(0);
+            }
+            assert(exchange.legacy_iso==(pass!=0));
+            if(!pass) {
+                used=buf.length;
+                memcpy(reference,bytes,used);
+            } else assert(buf.length==used && !memcmp(reference,bytes,used));
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+            /* A preference change must not change this response's decoder. */
+            payment_debug_select_iso(!pass);
+#endif
+            assert(reply(&t,cases[i].reply_mti,cases[i].code,"000123","12345678","05",NULL,NULL));
+            assert(exchange.legacy_iso==(pass!=0) && t.result.action_code==5);
+        }
+    }
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    payment_debug_select_iso(false);
+    puts("PASS 21 routes: identical new/legacy bytes incl MAC and matching synthetic declines");
+#else
+    puts("PASS 21 routes: new engine and matching synthetic declines");
+#endif
+}
+
+int main(int argc, char **argv)
 {
     transaction_t t=sample();
     venon_t max={'2',"999999999999"};
@@ -641,6 +752,13 @@ int main(void)
     const char *bad[]={NULL,"1|0","2|30000","90022|","90033|5","90042|1x","90082|100001",
         "900F2|1234567890123","90042|-1","90041|xx","90052|1|0","91031|0",
         "90031|090031|0","90041|0","90031|0F","90GG1|0","90031;0"};
+    (void)argv;
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    check_selector();
+    payment_debug_select_iso(argc>1);
+#else
+    (void)argc;
+#endif
     keys_ready=false;
     stored_tid="";
     check_management(1,0,1);
@@ -655,6 +773,10 @@ int main(void)
     stored_tid="12345678";
     check_management(125,0,1);
     check_management(126,1,1);
+    check_all_routes();
+#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
+    payment_debug_select_iso(argc>1);
+#endif
     puts("PASS 0800 bootstrap and configured 995/996 DE11, DE41, DE62, DE64 initial/working");
     assert(venon_paid_amount(&max,"999999999999",paid) && !strcmp(paid,"000000000000"));
     assert(!venon_total_valid("") && !venon_total_valid("0") && !venon_total_valid("1000000000000"));

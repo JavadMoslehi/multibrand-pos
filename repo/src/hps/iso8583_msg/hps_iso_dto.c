@@ -166,3 +166,15 @@ hps_status_t hps_iso8583_dto_get(const hps_iso8583_dto_t *dto, uint16_t slot,
     else if (f->len) hps_memcpy(out, f->value, f->len);
     return hps_iso_leave(dto, st);
 }
+
+hps_status_t hps_iso8583_dto_has(const hps_iso8583_dto_t *dto, uint16_t slot, bool *present)
+{
+    hps_status_t st;
+    if (!present) return HPS_ERR_NULL_ARG;
+    *present = false;
+    if (!slot || slot > HPS_ISO8583_FIELDS) return HPS_ERR_OUT_OF_RANGE;
+    st = hps_iso_enter(dto);
+    if (st != HPS_OK) return st;
+    *present = dto->field[slot - 1u].value != NULL;
+    return hps_iso_leave(dto, HPS_OK);
+}
