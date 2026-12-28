@@ -1,6 +1,6 @@
 # Shared POS builds
 
-From the checkout root run brand_monitor/monitor_platform/build.cmd Debug
+From the checkout root run brand_monitor/build_system/make/build.cmd Debug
 or Release in a Visual Studio developer shell. The default SDK is C:\PaxPayPro2014.
 Run tests from repo. Keep brand output directories separate.
 

@@ -4,7 +4,7 @@ cd "$(dirname "$0")/../.."
 d=$(mktemp -d)
 trap 'rm -rf "$d"' EXIT
 cc=${CC:-gcc}
-grep -F ' -idirafter $(SDKDIRECTORY)\include' ../brand_monitor/monitor_platform/target.mk >/dev/null
+grep -F ' -idirafter "$(SDKDIRECTORY)\include"' ../brand_monitor/build_system/common/toolchain.mk >/dev/null
 echo '#error SDK_stddef_shadowed_GCC' > "$d/stddef.h"
 echo '#include <stddef.h>' > "$d/posapi.h"
 src=src/pal/monitor/pal_terminal_capabilities.c

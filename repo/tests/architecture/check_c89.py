@@ -6,8 +6,8 @@ import subprocess
 import tempfile
 
 os.chdir(Path(__file__).resolve().parents[2])
-monitor = Path("../brand_monitor/monitor_platform")
-rules = "\n".join(p.read_text() for p in [monitor/"makefile", *monitor.glob("*.mk"), *Path(".").glob("*/*/*.mk")])
+monitor = Path("../brand_monitor/build_system/common")
+rules = "\n".join(p.read_text() for p in [monitor/"compile.mk", Path("switches/ecd/rules.mk")])
 rules = rules.replace("$(REPO)", ".")
 commands = re.findall(r'\$\((GCC(?:_\w+)?)\)[^\n]*?"\.\\([^"]+\.c)"', rules)
 portable_pal = {"pal_model.c", "pal_terminal_capabilities.c"}

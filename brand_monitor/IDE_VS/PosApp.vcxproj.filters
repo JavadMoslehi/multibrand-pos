@@ -4,6 +4,30 @@
     <Filter Include="brand_monitor">
       <UniqueIdentifier>{B78C96EA-A3C5-597C-8A10-5B660DC18A71}</UniqueIdentifier>
     </Filter>
+    <Filter Include="brand_monitor\build_system">
+      <UniqueIdentifier>{67D7B57A-C3A5-52DF-8046-ED7D19EAFC64}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\cmake">
+      <UniqueIdentifier>{555284C5-B44A-5498-A5D5-4C7FC294E64F}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\common">
+      <UniqueIdentifier>{E0F0168E-1E46-51EF-AA31-679D76DDF166}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\common\devices">
+      <UniqueIdentifier>{AEF0ED74-2B9F-5042-A211-5AC5A17E0AA5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\make">
+      <UniqueIdentifier>{FF0390B4-430F-561A-ACF6-7992BC73B9D7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\meson">
+      <UniqueIdentifier>{603C524C-E882-5051-B952-AB8415F636C2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\build_system\meson\sdk89">
+      <UniqueIdentifier>{09F8C733-7407-5BAF-B2C9-0CC5F325E406}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="brand_monitor\IDE_VSCODE">
+      <UniqueIdentifier>{1DDC2C5B-8CC2-5737-93C3-DC119A6DCAA7}</UniqueIdentifier>
+    </Filter>
     <Filter Include="brand_monitor\monitor_platform">
       <UniqueIdentifier>{EA8D3437-FC8E-579C-B108-06F41F64C2EA}</UniqueIdentifier>
     </Filter>
@@ -2444,22 +2468,76 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\.gitignore" />
+    <None Include="..\build_system\cmake\build.cmd">
+      <Filter>brand_monitor\build_system\cmake</Filter>
+    </None>
+    <None Include="..\build_system\cmake\CMakeLists.txt">
+      <Filter>brand_monitor\build_system\cmake</Filter>
+    </None>
+    <None Include="..\build_system\cmake\CMakePresets.json">
+      <Filter>brand_monitor\build_system\cmake</Filter>
+    </None>
+    <None Include="..\build_system\cmake\toolchain.cmake">
+      <Filter>brand_monitor\build_system\cmake</Filter>
+    </None>
+    <None Include="..\build_system\common\build.cmd">
+      <Filter>brand_monitor\build_system\common</Filter>
+    </None>
+    <None Include="..\build_system\common\compile.mk">
+      <Filter>brand_monitor\build_system\common</Filter>
+    </None>
+    <None Include="..\build_system\common\devices\pax_monitor.mk">
+      <Filter>brand_monitor\build_system\common\devices</Filter>
+    </None>
+    <None Include="..\build_system\common\objects.mk">
+      <Filter>brand_monitor\build_system\common</Filter>
+    </None>
+    <None Include="..\build_system\common\plan.py">
+      <Filter>brand_monitor\build_system\common</Filter>
+    </None>
+    <None Include="..\build_system\common\toolchain.mk">
+      <Filter>brand_monitor\build_system\common</Filter>
+    </None>
+    <None Include="..\build_system\make\build.cmd">
+      <Filter>brand_monitor\build_system\make</Filter>
+    </None>
+    <None Include="..\build_system\make\link.mk">
+      <Filter>brand_monitor\build_system\make</Filter>
+    </None>
+    <None Include="..\build_system\make\Makefile">
+      <Filter>brand_monitor\build_system\make</Filter>
+    </None>
+    <None Include="..\build_system\make\rules.mk">
+      <Filter>brand_monitor\build_system\make</Filter>
+    </None>
+    <None Include="..\build_system\make\target.mk">
+      <Filter>brand_monitor\build_system\make</Filter>
+    </None>
+    <None Include="..\build_system\meson\build.cmd">
+      <Filter>brand_monitor\build_system\meson</Filter>
+    </None>
+    <None Include="..\build_system\meson\cross-file.ini">
+      <Filter>brand_monitor\build_system\meson</Filter>
+    </None>
+    <None Include="..\build_system\meson\meson.build">
+      <Filter>brand_monitor\build_system\meson</Filter>
+    </None>
+    <None Include="..\build_system\meson\meson.options">
+      <Filter>brand_monitor\build_system\meson</Filter>
+    </None>
+    <None Include="..\build_system\meson\sdk89\meson.build">
+      <Filter>brand_monitor\build_system\meson\sdk89</Filter>
+    </None>
+    <None Include="..\build_system\README.fa.md">
+      <Filter>brand_monitor\build_system</Filter>
+    </None>
+    <None Include="..\IDE_VSCODE\IDE_VSCODE.code-workspace">
+      <Filter>brand_monitor\IDE_VSCODE</Filter>
+    </None>
     <None Include="..\monitor_platform\build.cmd">
       <Filter>brand_monitor\monitor_platform</Filter>
     </None>
-    <None Include="..\monitor_platform\link.mk">
-      <Filter>brand_monitor\monitor_platform</Filter>
-    </None>
-    <None Include="..\monitor_platform\makefile">
-      <Filter>brand_monitor\monitor_platform</Filter>
-    </None>
     <None Include="..\monitor_platform\prepare_cppinit.js">
-      <Filter>brand_monitor\monitor_platform</Filter>
-    </None>
-    <None Include="..\monitor_platform\rules.mk">
-      <Filter>brand_monitor\monitor_platform</Filter>
-    </None>
-    <None Include="..\monitor_platform\target.mk">
       <Filter>brand_monitor\monitor_platform</Filter>
     </None>
     <None Include="..\monitor_resource\font\DSPFONT.FONT">
@@ -2671,6 +2749,9 @@
       <Filter>repo\tests\architecture</Filter>
     </None>
     <None Include="..\..\repo\tests\architecture\check_management_flow.sh">
+      <Filter>repo\tests\architecture</Filter>
+    </None>
+    <None Include="..\..\repo\tests\architecture\check_monitor_builds.sh">
       <Filter>repo\tests\architecture</Filter>
     </None>
     <None Include="..\..\repo\tests\architecture\check_sdk_headers.sh">

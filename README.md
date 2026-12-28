@@ -17,10 +17,16 @@
 
 در Developer Command Prompt از ریشهٔ پروژه هم می‌توانید این فرمان‌ها را اجرا کنید.
 
-    brand_monitor\monitor_platform\build.cmd Debug
-    brand_monitor\monitor_platform\build.cmd Release
+    brand_monitor\build_system\make\build.cmd Debug
+    brand_monitor\build_system\make\build.cmd Release
 
-خروجی هر پیکربندی داخل پوشهٔ همان برند در monitor_platform قرار می‌گیرد.
+برای CMake و Meson یکی از این دو دستور را اجرا کنید.
+
+    brand_monitor\build_system\cmake\build.cmd Debug
+    brand_monitor\build_system\meson\build.cmd Debug
+
+هر روش پوشهٔ خروجی مستقل دارد. [راهنمای ساخت مانیتور](brand_monitor/build_system/README.fa.md) شامل پیش‌نیازها، مسیر خروجی، تنظیمات Visual Studio و آزمون بدون SDK است.
+
 برای تست‌های میزبان از داخل repo اجرا کنید.
 
     python3 tests/architecture/check_layers.py

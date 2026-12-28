@@ -11,12 +11,12 @@
 ```bat
 set POS_SWITCH=ecd
 set POS_CONFIGURATION=Debug
-call brand_monitor\monitor_platform\build.cmd
+call brand_monitor\build_system\make\build.cmd
 set POS_CONFIGURATION=Release
-call brand_monitor\monitor_platform\build.cmd
+call brand_monitor\build_system\make\build.cmd
 ```
 
-خروجی‌ها در `obj_Sxx_Debug` و `obj_Sxx_Release` قرار می‌گیرند. فعال بودن ونون به تعریف ماکروی اضافه وابسته نیست. TP50 کد فعال استعلام `100111` را آزمایشی معرفی کرده و `100113` در توضیحات کد آمده است. پیش از اتصال عملیاتی، کد استعلام را با سوئیچ تطبیق دهید. در صورت تغییر کد، رشتهٔ شش‌رقمی `VENON_APPROVED_INQUIRY_CODE` را در `Inc/build/venon_config.h` پیش از شرط مربوطه تعریف و پروژه را مجدد بسازید.
+خروجی‌ها در `make/out/Debug` و `make/out/Release` قرار می‌گیرند. فعال بودن ونون به تعریف ماکروی اضافه وابسته نیست. TP50 کد فعال استعلام `100111` را آزمایشی معرفی کرده و `100113` در توضیحات کد آمده است. پیش از اتصال عملیاتی، کد استعلام را با سوئیچ تطبیق دهید. در صورت تغییر کد، رشتهٔ شش‌رقمی `VENON_APPROVED_INQUIRY_CODE` را در `Inc/build/venon_config.h` پیش از شرط مربوطه تعریف و پروژه را مجدد بسازید.
 
 ## رفتار ثبت‌نام
 

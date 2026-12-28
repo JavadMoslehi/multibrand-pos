@@ -1,0 +1,4 @@
+option('sdk', type : 'string', value : 'auto', description : 'PaxPayPro2014 path, or auto for SDKDIRECTORY')
+option('pos_device', type : 'string', value : 'pax_monitor')
+option('pos_switch', type : 'string', value : 'ecd')
+option('host_check', type : 'boolean', value : false, description : 'Partial host link only')

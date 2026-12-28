@@ -25,8 +25,8 @@ for root in ('inc', 'src'):
             if layer == 'hps':
                 assert not re.search(r'(?<![.>])\b(malloc|calloc|realloc|free)\s*\(', text), p
 
-paths = ['../brand_monitor/monitor_platform/makefile','../brand_monitor/monitor_platform/target.mk','switches/ecd/target.mk',
-         '../brand_monitor/monitor_platform/rules.mk','switches/ecd/rules.mk']
+common = Path('../brand_monitor/build_system/common')
+paths = [common/'objects.mk', common/'compile.mk', 'switches/ecd/target.mk', 'switches/ecd/rules.mk']
 data = '\n'.join(Path(p).read_text() for p in paths).replace('\\\n',' ')
 data = data.replace('$(REPO)', '.')
 objects = []

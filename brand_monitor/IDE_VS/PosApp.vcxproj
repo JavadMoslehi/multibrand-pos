@@ -31,16 +31,18 @@
     <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
   </ImportGroup>
   <PropertyGroup Label="UserMacros" />
-  <!-- NMAKE owns the ARM build; Visual Studio is the editor and build launcher. -->
+  <!-- The Makefile project launches the selected Monitor backend. -->
   <PropertyGroup>
-    <OutDir>$(ProjectDir)..\monitor_platform\obj_Sxx_$(Configuration)\</OutDir>
+    <MonitorBuildSystem Condition="'$(MonitorBuildSystem)'==''">make</MonitorBuildSystem>
+    <SDKDIRECTORY Condition="'$(SDKDIRECTORY)'==''">C:\PaxPayPro2014</SDKDIRECTORY>
+    <OutDir>$(ProjectDir)..\build_system\$(MonitorBuildSystem)\out\$(Configuration)\</OutDir>
     <IntDir>$(ProjectDir)$(Configuration)\</IntDir>
-    <NMakeBuildCommandLine>call "$(ProjectDir)..\monitor_platform\build.cmd" $(Configuration) build</NMakeBuildCommandLine>
-    <NMakeReBuildCommandLine>$(NMakeBuildCommandLine)</NMakeReBuildCommandLine>
-    <NMakeCleanCommandLine>call "$(ProjectDir)..\monitor_platform\build.cmd" $(Configuration) clean</NMakeCleanCommandLine>
-    <NMakeOutput>$(ProjectDir)..\monitor_platform\obj_Sxx_$(Configuration)\PaxMonitor.elf</NMakeOutput>
+    <NMakeBuildCommandLine>call "$(ProjectDir)..\build_system\$(MonitorBuildSystem)\build.cmd" $(Configuration) build</NMakeBuildCommandLine>
+    <NMakeReBuildCommandLine>call "$(ProjectDir)..\build_system\$(MonitorBuildSystem)\build.cmd" $(Configuration) rebuild</NMakeReBuildCommandLine>
+    <NMakeCleanCommandLine>call "$(ProjectDir)..\build_system\$(MonitorBuildSystem)\build.cmd" $(Configuration) clean</NMakeCleanCommandLine>
+    <NMakeOutput>$(ProjectDir)..\build_system\$(MonitorBuildSystem)\out\$(Configuration)\PaxMonitor.elf</NMakeOutput>
     <NMakePreprocessorDefinitions>_S80_POS;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
-    <NMakeIncludeSearchPath>$(ProjectDir)..\..\repo\inc;$(ProjectDir)..\..\repo\src;$(ProjectDir)..\..\repo\src\pal\sdk;$(ProjectDir);C:\PaxPayPro2014\include;C:\PaxPayPro2014\build\gcc410\lib\gcc\arm-elf\4.1.0\include;C:\PaxPayPro2014\build\gcc410\include;C:\PaxPayPro2014\build\gcc410\arm-elf\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
+    <NMakeIncludeSearchPath>$(ProjectDir)..\..\repo\inc;$(ProjectDir)..\..\repo\src;$(ProjectDir)..\..\repo\src\pal\sdk;$(ProjectDir);$(SDKDIRECTORY)\include;$(SDKDIRECTORY)\build\gcc410\lib\gcc\arm-elf\4.1.0\include;$(SDKDIRECTORY)\build\gcc410\include;$(SDKDIRECTORY)\build\gcc410\arm-elf\include;$(NMakeIncludeSearchPath)</NMakeIncludeSearchPath>
   </PropertyGroup>
   <PropertyGroup Condition="'$(Configuration)'=='Release'">
     <NMakePreprocessorDefinitions>RELEASE=1;$(NMakePreprocessorDefinitions)</NMakePreprocessorDefinitions>
@@ -727,12 +729,30 @@
   </ItemGroup>
   <ItemGroup>
     <None Include="..\..\.gitignore" />
+    <None Include="..\build_system\cmake\build.cmd" />
+    <None Include="..\build_system\cmake\CMakeLists.txt" />
+    <None Include="..\build_system\cmake\CMakePresets.json" />
+    <None Include="..\build_system\cmake\toolchain.cmake" />
+    <None Include="..\build_system\common\build.cmd" />
+    <None Include="..\build_system\common\compile.mk" />
+    <None Include="..\build_system\common\devices\pax_monitor.mk" />
+    <None Include="..\build_system\common\objects.mk" />
+    <None Include="..\build_system\common\plan.py" />
+    <None Include="..\build_system\common\toolchain.mk" />
+    <None Include="..\build_system\make\build.cmd" />
+    <None Include="..\build_system\make\link.mk" />
+    <None Include="..\build_system\make\Makefile" />
+    <None Include="..\build_system\make\rules.mk" />
+    <None Include="..\build_system\make\target.mk" />
+    <None Include="..\build_system\meson\build.cmd" />
+    <None Include="..\build_system\meson\cross-file.ini" />
+    <None Include="..\build_system\meson\meson.build" />
+    <None Include="..\build_system\meson\meson.options" />
+    <None Include="..\build_system\meson\sdk89\meson.build" />
+    <None Include="..\build_system\README.fa.md" />
+    <None Include="..\IDE_VSCODE\IDE_VSCODE.code-workspace" />
     <None Include="..\monitor_platform\build.cmd" />
-    <None Include="..\monitor_platform\link.mk" />
-    <None Include="..\monitor_platform\makefile" />
     <None Include="..\monitor_platform\prepare_cppinit.js" />
-    <None Include="..\monitor_platform\rules.mk" />
-    <None Include="..\monitor_platform\target.mk" />
     <None Include="..\monitor_resource\font\DSPFONT.FONT" />
     <None Include="..\monitor_resource\font\PRNBOLD.FONT" />
     <None Include="..\monitor_resource\images\Basket.jpg" />
@@ -804,6 +824,7 @@
     <None Include="..\..\repo\tests\architecture\check_cstr_migration.sh" />
     <None Include="..\..\repo\tests\architecture\check_layers.py" />
     <None Include="..\..\repo\tests\architecture\check_management_flow.sh" />
+    <None Include="..\..\repo\tests\architecture\check_monitor_builds.sh" />
     <None Include="..\..\repo\tests\architecture\check_sdk_headers.sh" />
     <None Include="..\..\repo\tests\architecture\check_sdk_order.sh" />
     <None Include="..\..\repo\tests\architecture\test_apdu.c" />

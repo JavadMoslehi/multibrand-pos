@@ -1,7 +1,7 @@
 # Monitor C build
 
 Run Rebuild All for Debug and Release after changing compiler modes. All C
-recipes in brand_monitor/monitor_platform/target.mk use -std=c89 -pedantic-errors.
+recipes in brand_monitor/build_system/common/toolchain.mk use -std=c89 -pedantic-errors.
 The optional C99 and C++ compatibility tests do not select the firmware dialect.
 The platform integer provider still relies on compiler support for widths
 unavailable in ISO C90, including 64-bit values on 32-bit ARM.
