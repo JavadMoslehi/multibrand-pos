@@ -8,7 +8,7 @@
 #ifdef __cplusplus
 extern "C" {
 #endif
-
+    
 /**
  * Fixed-capacity byte buffer over caller-owned, writable storage.
  * Access the members through this API after initialization.

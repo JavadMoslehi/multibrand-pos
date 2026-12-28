@@ -78,8 +78,7 @@ hps_status_t hps_iso8583_msg_unpack_ex(const hps_iso8583_ctx_t *ctx,
 }
 
 hps_status_t hps_iso8583_msg_append(hps_byte_buffer_t *out, const hps_iso8583_ctx_t *ctx,
-    hps_iso8583_msg_t *msg)
-{
+    hps_iso8583_msg_t *msg){
     hps_status_t st;
     if (!out || !out->data || !msg) return HPS_ERR_NULL_ARG;
     if (out->length > out->capacity) return HPS_ERR_CORRUPT_STATE;
