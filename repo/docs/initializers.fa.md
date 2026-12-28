@@ -44,9 +44,6 @@ int example(size_t x, size_t y)
 | `hps_net_endpoint_t` | `hps_net_endpoint_init` | [`hps_net_endpoint.h`](../Inc/hps/net/hps_net_endpoint.h) |
 | `hps_input_spec_t` | `hps_input_spec_init` | [`hps_input_spec.h`](../Inc/hps/ui/hps_input_spec.h) |
 | `hps_i18n_language_t` | `hps_i18n_language_init` | [`hps_i18n.h`](../Inc/hps/i18n/hps_i18n.h) |
-| `iso8583_length_t` | `iso8583_length_init` | [`iso8583_length.h`](../Inc/hps/iso8583/iso8583_length.h) |
-| `iso8583_field_codec_t` | `iso8583_field_codec_init` | [`iso8583_field_codec.h`](../Inc/hps/iso8583/iso8583_field_codec.h) |
-| `iso8583_field_def_t` | `iso8583_field_def_init` | [`iso8583_field_def.h`](../Inc/hps/iso8583/iso8583_field_def.h) |
 | `interval_date_time` | `interval_date_time_init` | [`interval_date_time.h`](../Inc/app/time/interval_date_time.h) |
 | `terminal_display_options_t` | `terminal_display_options_init` | [`terminal_display_options.h`](../Inc/app/config/terminal_display_options.h) |
 | `terminal_receipts_options_t` | `terminal_receipts_options_init` | [`terminal_receipts_options.h`](../Inc/app/config/terminal_receipts_options.h) |
@@ -66,10 +63,11 @@ int example(size_t x, size_t y)
 | `pal_model_features_t` | `pal_model_features_init` | [`pal_model.h`](../Inc/pal/device/pal_model.h) |
 | `hps_str_view` | `hps_str_view_init` | [`hps_str_view.h`](../Inc/hps/container/hps_str_view.h) |
 | `hps_bytes_view` | `hps_bytes_view_init` | [`hps_bytes_view.h`](../Inc/hps/container/hps_bytes_view.h) |
-| `iso8583_mti_t` | `iso8583_mti_init` | [`iso8583_mti.h`](../Inc/hps/iso8583/iso8583_mti.h) |
 | `transaction_t` | `transaction_init` | [`transaction.h`](../Inc/app/tx/transaction.h) |
 | `ui_dialog_lines_t` | `ui_dialog_lines_init` | [`ui_dialog_lines.h`](../Inc/app/ui/ui_dialog_lines.h) |
 
 ## نوع‌های جنریک
 
 ماکروهای تولیدکنندهٔ بازه، نمای آرایه، جفت کلید و مقدار، وکتور و مپ با ظرفیت ثابت یا حافظهٔ بیرونی، تابع مقداردهی را برای هر نوع تولید می‌کنند. برای نمونه اگر نام وکتور `sample_vector` باشد، تابع آن `sample_vector_init(&v, buffer, capacity)` است. تست‌های اجرایی در [test_values.c](../tests/values/test_values.c) نمونه‌های بیشتری دارند.
+
+برای قواعد پیام، انواع شمارشی و نحوهٔ مقداردهی DTO به [راهنمای ISO 8583](../inc/hps/iso8583_engine/README.fa.md) مراجعه کنید.

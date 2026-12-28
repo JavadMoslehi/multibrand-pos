@@ -20,10 +20,6 @@ for source in \
     src/hps/net/hps_net_endpoint.c \
     src/hps/ui/hps_input_spec.c \
     src/hps/i18n/hps_i18n_language.c \
-    src/hps/iso8583/iso8583_bitmap.c \
-    src/hps/iso8583/iso8583_length.c \
-    src/hps/iso8583/iso8583_field_codec.c \
-    src/hps/iso8583/iso8583_field_def.c \
     src/app/time/interval_date_time.c \
     src/app/config/terminal_display_options.c \
     src/app/config/terminal_receipts_options.c \
@@ -40,7 +36,6 @@ for source in \
     src/hal/net/net_endpoint.c \
     src/pal/monitor/pal_terminal_capabilities.c \
     src/pal/monitor/pal_model.c \
-    src/hps/iso8583/iso8583_mti.c \
     src/hps/container/hps_str_view.c \
     src/hps/container/hps_bytes_view.c \
     src/app/time/date_time.c \

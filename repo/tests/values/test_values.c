@@ -29,9 +29,6 @@ HPS_RANGE_IMPLEMENT(test_int, int)
 #include "hps/net/hps_net_endpoint.h"
 #include "hps/ui/hps_input_spec.h"
 #include "hps/i18n/hps_i18n.h"
-#include "hps/iso8583/iso8583_length.h"
-#include "hps/iso8583/iso8583_field_codec.h"
-#include "hps/iso8583/iso8583_field_def.h"
 #include "app/time/interval_date_time.h"
 #include "app/config/terminal_display_options.h"
 #include "app/config/terminal_receipts_options.h"
@@ -48,7 +45,6 @@ HPS_RANGE_IMPLEMENT(test_int, int)
 #include "hal/net/net_endpoint.h"
 #include "pal/device/pal_terminal_capabilities.h"
 #include "pal/device/pal_model.h"
-#include "hps/iso8583/iso8583_mti.h"
 #include "hps/container/hps_str_view.h"
 #include "hps/container/hps_bytes_view.h"
 #include "app/time/date_time.h"
@@ -95,7 +91,6 @@ static void check_object_api(void)
     hps_str_view sv = hps_str_view_value(str, 3u);
     hps_str_view sv2 = hps_str_view_value(similar, 3u);
     hps_bytes_view bv = hps_bytes_view_value((const uint8_t *)str, 3u);
-    iso8583_mti_t mti = iso8583_mti_value('0','2','0','0', ISO_FMT_ASCII);
     hps_datetime_t date = hps_datetime_value(2026u, 12u, 20u, 14u, 0u, 0u, 0u);
     hps_timeout_t timeout = hps_timeout_value((uint64_t)-1, 0u);
     pal_model_features_t model = pal_model_features_value(DEVICE_MODEL_S80_COLOR);
@@ -147,24 +142,8 @@ static void check_object_api(void)
     assert(hps_datetime_is_valid(&date));
     date.month = 13u;
     assert(!hps_datetime_is_valid(&date));
-    {
-        iso8583_length_t len = iso8583_length_value(false, true, ISO_LEN_FIXED, ISO_LENGTH_ASCII);
-        iso8583_field_codec_t codec = iso8583_field_codec_value(ISO_FMT_ASCII, ISO_CONTENT_N, ISO_PAD_NONE);
-        iso8583_field_def_t def = iso8583_field_def_value(3u, 6u, 6u, len, codec, false, true);
-        assert(iso8583_field_def_is_valid(&def));
-        def.number = 65u;
-        assert(!iso8583_field_def_is_valid(&def));
-        len.fixed_width = false;
-        assert(!iso8583_length_is_valid(&len));
-        codec.content = ISO_CONTENT_B;
-        assert(!iso8583_field_codec_is_valid(&codec));
-    }
-    assert(iso8583_mti_is_valid(&mti));
-    mti.digits[2] = 'x';
-    assert(!iso8583_mti_is_valid(&mti));
     CHECK_OBJECT(hps_str_view, hps_str_view, sv);
     CHECK_OBJECT(hps_bytes_view, hps_bytes_view, bv);
-    CHECK_OBJECT(iso8583_mti_t, iso8583_mti, mti);
 }
 
 static void check_hps_coordinate(void)
@@ -610,143 +589,6 @@ static void check_hps_i18n_language(void)
     assert(hps_i18n_language_get_direction(&obj) == (hps_i18n_direction_t)1);
     hps_i18n_language_set_direction(NULL, initial.direction);
     assert(hps_i18n_language_get_direction(NULL) == 0);
-}
-
-static void check_iso8583_length(void)
-{
-    static const iso8583_length_t initial = ISO8583_LENGTH_INIT(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1);
-    iso8583_length_t obj = iso8583_length_make(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1);
-    iso8583_length_t by_function = (iso8583_length_make)(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1);
-    iso8583_length_t by_value = iso8583_length_value(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1);
-    iso8583_length_t dest;
-    assert(iso8583_length_equals(&by_value, &initial));
-    CHECK_OBJECT(iso8583_length_t, iso8583_length, initial);
-    assert(iso8583_length_init(NULL, initial.has_prefix, initial.fixed_width, initial.type, initial.encoding) == NULL);
-    assert(iso8583_length_init(&dest, initial.has_prefix, initial.fixed_width, initial.type, initial.encoding) == &dest);
-    assert(dest.has_prefix == initial.has_prefix);
-    assert(dest.fixed_width == initial.fixed_width);
-    assert(dest.type == initial.type);
-    assert(dest.encoding == initial.encoding);
-    assert(obj.has_prefix == initial.has_prefix);
-    assert(by_function.has_prefix == initial.has_prefix);
-    iso8583_length_set_has_prefix(&obj, true);
-    assert(iso8583_length_get_has_prefix(&obj) == true);
-    iso8583_length_set_has_prefix(NULL, initial.has_prefix);
-    assert(iso8583_length_get_has_prefix(NULL) == 0);
-    assert(obj.fixed_width == initial.fixed_width);
-    assert(by_function.fixed_width == initial.fixed_width);
-    iso8583_length_set_fixed_width(&obj, false);
-    assert(iso8583_length_get_fixed_width(&obj) == false);
-    iso8583_length_set_fixed_width(NULL, initial.fixed_width);
-    assert(iso8583_length_get_fixed_width(NULL) == 0);
-    assert(obj.type == initial.type);
-    assert(by_function.type == initial.type);
-    iso8583_length_set_type(&obj, (iso8583_len_type_t)1);
-    assert(iso8583_length_get_type(&obj) == (iso8583_len_type_t)1);
-    iso8583_length_set_type(NULL, initial.type);
-    assert(iso8583_length_get_type(NULL) == 0);
-    assert(obj.encoding == initial.encoding);
-    assert(by_function.encoding == initial.encoding);
-    iso8583_length_set_encoding(&obj, (iso8583_length_encoding_t)0);
-    assert(iso8583_length_get_encoding(&obj) == (iso8583_length_encoding_t)0);
-    iso8583_length_set_encoding(NULL, initial.encoding);
-    assert(iso8583_length_get_encoding(NULL) == 0);
-}
-
-static void check_iso8583_field_codec(void)
-{
-    static const iso8583_field_codec_t initial = ISO8583_FIELD_CODEC_INIT((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0);
-    iso8583_field_codec_t obj = iso8583_field_codec_make((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0);
-    iso8583_field_codec_t by_function = (iso8583_field_codec_make)((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0);
-    iso8583_field_codec_t by_value = iso8583_field_codec_value((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0);
-    iso8583_field_codec_t dest;
-    assert(iso8583_field_codec_equals(&by_value, &initial));
-    CHECK_OBJECT(iso8583_field_codec_t, iso8583_field_codec, initial);
-    assert(iso8583_field_codec_init(NULL, initial.encoding, initial.content, initial.padding) == NULL);
-    assert(iso8583_field_codec_init(&dest, initial.encoding, initial.content, initial.padding) == &dest);
-    assert(dest.encoding == initial.encoding);
-    assert(dest.content == initial.content);
-    assert(dest.padding == initial.padding);
-    assert(obj.encoding == initial.encoding);
-    assert(by_function.encoding == initial.encoding);
-    iso8583_field_codec_set_encoding(&obj, (iso8583_format_t)1);
-    assert(iso8583_field_codec_get_encoding(&obj) == (iso8583_format_t)1);
-    iso8583_field_codec_set_encoding(NULL, initial.encoding);
-    assert(iso8583_field_codec_get_encoding(NULL) == 0);
-    assert(obj.content == initial.content);
-    assert(by_function.content == initial.content);
-    iso8583_field_codec_set_content(&obj, (iso8583_field_content_t)0);
-    assert(iso8583_field_codec_get_content(&obj) == (iso8583_field_content_t)0);
-    iso8583_field_codec_set_content(NULL, initial.content);
-    assert(iso8583_field_codec_get_content(NULL) == 0);
-    assert(obj.padding == initial.padding);
-    assert(by_function.padding == initial.padding);
-    iso8583_field_codec_set_padding(&obj, (iso8583_pad_t)1);
-    assert(iso8583_field_codec_get_padding(&obj) == (iso8583_pad_t)1);
-    iso8583_field_codec_set_padding(NULL, initial.padding);
-    assert(iso8583_field_codec_get_padding(NULL) == 0);
-}
-
-static void check_iso8583_field_def(void)
-{
-    static const iso8583_field_def_t initial = ISO8583_FIELD_DEF_INIT((uint16_t)1, (uint16_t)2, (uint16_t)3, ISO8583_LENGTH_INIT(true, false, (iso8583_len_type_t)1, (iso8583_length_encoding_t)0), ISO8583_FIELD_CODEC_INIT((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0), true, false);
-    iso8583_field_def_t obj = iso8583_field_def_make((uint16_t)1, (uint16_t)2, (uint16_t)3, iso8583_length_make(true, false, (iso8583_len_type_t)1, (iso8583_length_encoding_t)0), iso8583_field_codec_make((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0), true, false);
-    iso8583_field_def_t by_function = (iso8583_field_def_make)((uint16_t)1, (uint16_t)2, (uint16_t)3, iso8583_length_make(true, false, (iso8583_len_type_t)1, (iso8583_length_encoding_t)0), iso8583_field_codec_make((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0), true, false);
-    iso8583_field_def_t by_value = iso8583_field_def_value((uint16_t)1, (uint16_t)2, (uint16_t)3, iso8583_length_make(true, false, (iso8583_len_type_t)1, (iso8583_length_encoding_t)0), iso8583_field_codec_make((iso8583_format_t)0, (iso8583_field_content_t)1, (iso8583_pad_t)0), true, false);
-    iso8583_field_def_t dest;
-    assert(iso8583_field_def_equals(&by_value, &initial));
-    CHECK_OBJECT(iso8583_field_def_t, iso8583_field_def, initial);
-    assert(iso8583_field_def_init(NULL, initial.number, initial.min_len, initial.max_len, initial.length, initial.codec, initial.allow_empty, initial.required) == NULL);
-    assert(iso8583_field_def_init(&dest, initial.number, initial.min_len, initial.max_len, initial.length, initial.codec, initial.allow_empty, initial.required) == &dest);
-    assert(dest.number == initial.number);
-    assert(dest.min_len == initial.min_len);
-    assert(dest.max_len == initial.max_len);
-    assert(dest.length.has_prefix == initial.length.has_prefix);
-    assert(dest.codec.encoding == initial.codec.encoding);
-    assert(dest.allow_empty == initial.allow_empty);
-    assert(dest.required == initial.required);
-    assert(obj.number == initial.number);
-    assert(by_function.number == initial.number);
-    iso8583_field_def_set_number(&obj, (uint16_t)2);
-    assert(iso8583_field_def_get_number(&obj) == (uint16_t)2);
-    iso8583_field_def_set_number(NULL, initial.number);
-    assert(iso8583_field_def_get_number(NULL) == 0);
-    assert(obj.min_len == initial.min_len);
-    assert(by_function.min_len == initial.min_len);
-    iso8583_field_def_set_min_len(&obj, (uint16_t)3);
-    assert(iso8583_field_def_get_min_len(&obj) == (uint16_t)3);
-    iso8583_field_def_set_min_len(NULL, initial.min_len);
-    assert(iso8583_field_def_get_min_len(NULL) == 0);
-    assert(obj.max_len == initial.max_len);
-    assert(by_function.max_len == initial.max_len);
-    iso8583_field_def_set_max_len(&obj, (uint16_t)4);
-    assert(iso8583_field_def_get_max_len(&obj) == (uint16_t)4);
-    iso8583_field_def_set_max_len(NULL, initial.max_len);
-    assert(iso8583_field_def_get_max_len(NULL) == 0);
-    assert(obj.length.has_prefix == initial.length.has_prefix);
-    assert(by_function.length.has_prefix == initial.length.has_prefix);
-    iso8583_field_def_set_length(&obj, iso8583_length_make(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1));
-    assert(iso8583_field_def_get_length(&obj).has_prefix == iso8583_length_make(false, true, (iso8583_len_type_t)0, (iso8583_length_encoding_t)1).has_prefix);
-    iso8583_field_def_set_length(NULL, initial.length);
-    assert(iso8583_field_def_get_length(NULL).has_prefix == 0);
-    assert(obj.codec.encoding == initial.codec.encoding);
-    assert(by_function.codec.encoding == initial.codec.encoding);
-    iso8583_field_def_set_codec(&obj, iso8583_field_codec_make((iso8583_format_t)1, (iso8583_field_content_t)0, (iso8583_pad_t)1));
-    assert(iso8583_field_def_get_codec(&obj).encoding == iso8583_field_codec_make((iso8583_format_t)1, (iso8583_field_content_t)0, (iso8583_pad_t)1).encoding);
-    iso8583_field_def_set_codec(NULL, initial.codec);
-    assert(iso8583_field_def_get_codec(NULL).encoding == 0);
-    assert(obj.allow_empty == initial.allow_empty);
-    assert(by_function.allow_empty == initial.allow_empty);
-    iso8583_field_def_set_allow_empty(&obj, false);
-    assert(iso8583_field_def_get_allow_empty(&obj) == false);
-    iso8583_field_def_set_allow_empty(NULL, initial.allow_empty);
-    assert(iso8583_field_def_get_allow_empty(NULL) == 0);
-    assert(obj.required == initial.required);
-    assert(by_function.required == initial.required);
-    iso8583_field_def_set_required(&obj, true);
-    assert(iso8583_field_def_get_required(&obj) == true);
-    iso8583_field_def_set_required(NULL, initial.required);
-    assert(iso8583_field_def_get_required(NULL) == 0);
 }
 
 static void check_interval_date_time(void)
@@ -1317,7 +1159,6 @@ static void check_special_cases(void)
     hps_coordinate_t pt = HPS_COORDINATE_INIT(0u, 0u);
     hps_bytes_view bv = hps_bytes_view_make(NULL, 5u);
     hps_str_view sv = hps_str_view_make(NULL, 5u);
-    iso8583_mti_t mti = iso8583_mti_make('0', '2', '0', '0', ISO_FMT_BCD);
     interval_date_time iv;
     merchant_t shop;
     static const uint8_t bytes[] = {1u, 2u};
@@ -1340,12 +1181,6 @@ static void check_special_cases(void)
     hps_bytes_view_set(&bv, bytes, 2u);
     assert(hps_bytes_view_get_data(&bv) == bytes && hps_bytes_view_get_length(&bv) == 2u);
     assert(hps_str_view_get_data(&sv) == label && hps_str_view_get_length(&sv) == 4u);
-    assert(!iso8583_mti_set_digit(&mti, 4u, '1'));
-    assert(!iso8583_mti_set_digit(&mti, 0u, 'X'));
-    assert(iso8583_mti_set_digit(&mti, 1u, '1'));
-    assert(iso8583_mti_get_digit(&mti, 1u) == '1' && iso8583_mti_get_digit(&mti, 4u) == 0u);
-    iso8583_mti_set_format(&mti, ISO_FMT_ASCII);
-    assert(iso8583_mti_get_format(&mti) == ISO_FMT_ASCII);
     interval_date_time_set_start(&iv, 2026, 12, 1, 9, 0, 0, 2);
     assert(iv.start.year == 2026u && iv.start.month == 12u);
     interval_date_time_set_end_value(&iv, iv.start);
@@ -1361,7 +1196,6 @@ static void check_in_place(void)
     hps_coordinate_t point;
     size_t x = 5u, y = 10u;
     hps_coordinate_t *g = hps_coordinate_init(&point, x++, y++);
-    iso8583_mti_t mti;
     pal_model_features_t model;
     hps_str_view sv;
     hps_bytes_view bv;
@@ -1388,9 +1222,6 @@ static void check_in_place(void)
     }
     assert(hps_coordinate_init(g, (size_t)UINT32_MAX, 0u) == g);
     assert(g->x == (uint32_t)(size_t)UINT32_MAX && g->y == 0u);
-    assert(!iso8583_mti_init(NULL, '0', '1', '0', '0', ISO_FMT_ASCII));
-    assert(iso8583_mti_init(&mti, '0', '1', '0', '0', ISO_FMT_ASCII) == &mti);
-    assert(mti.digits[1] == '1' && mti.format == ISO_FMT_ASCII);
     assert(!pal_model_features_init(NULL, DEVICE_MODEL_S80_COLOR));
     assert(pal_model_features_init(&model, DEVICE_MODEL_S80_COLOR) == &model);
     assert(model.color && !model.fixed_link);
@@ -1429,9 +1260,6 @@ int main(void)
     check_hps_net_endpoint();
     check_hps_input_spec();
     check_hps_i18n_language();
-    check_iso8583_length();
-    check_iso8583_field_codec();
-    check_iso8583_field_def();
     check_interval_date_time();
     check_terminal_display_options();
     check_terminal_receipts_options();

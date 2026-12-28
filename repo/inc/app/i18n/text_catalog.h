@@ -890,11 +890,3 @@ APP_TEXT_ROW(VENON_STORAGE_ERROR, "خطا در ذخیره پیگیری", "Cannot
 APP_TEXT_ROW(VENON_OPTIONAL_ID, "کد ملی (اختیاری)", "National ID (optional)")
 APP_TEXT_ROW(VENON_INVALID_ID, "کد ملی معتبر نیست", "Invalid national ID")
 APP_TEXT_ROW(VENON_BALANCE, "موجودی ونون (ریال)", "Venon balance (IRR)")
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-APP_TEXT_ROW(ISO_ENGINE, "انتخاب موتور ایزو", "ISO 8583 engine")
-APP_TEXT_ROW(ISO_ENGINE_NEW, "موتور جدید", "New HPS engine")
-APP_TEXT_ROW(ISO_ENGINE_OLD, "موتور قدیمی", "Legacy engine")
-APP_TEXT_ROW(ISO_ACTIVE_NEW, "موتور فعال جدید", "Active engine is HPS")
-APP_TEXT_ROW(ISO_ACTIVE_OLD, "موتور فعال قدیمی", "Legacy engine active")
-APP_TEXT_ROW(ISO_CHOOSE, "تغییر موتور تراکنش؟", "Change engine?")
-#endif

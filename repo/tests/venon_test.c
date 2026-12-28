@@ -10,9 +10,10 @@
 #include "app/ecd/ecd_switch_codec.h"
 #include "app/ecd/ecd_tlv.h"
 #include "hps/ui/hps_menu.h"
-#include "app/ecd/ecd_iso8583_profile.h"
+#include "hps/iso8583_engine/hps_iso8583_ecd_profile.h"
 #include "service/transaction_flow.h"
-#include "hps/iso8583/iso8583_engine.h"
+#include "hps/iso8583_engine/hps_iso8583_engine.h"
+#include "hps/encoding/hps_hex.h"
 #include "pal/device/pal_system.h"
 
 network_settings_t g_terminal_network_settings;
@@ -62,35 +63,101 @@ static hps_byte_buffer_t test_buffer(uint8_t *bytes, size_t capacity)
     return out;
 }
 
+/* One test DTO at a time. A missing release makes the next init fail. */
+HPS_BUFFER_POOL_DEFINE(test_pool, 2048u, 1u)
+
+static void start_dto(hps_iso8583_dto_t *dto)
+{
+    assert(hps_iso8583_dto_init(dto, test_pool_raw(), hps_lock_single_owner()) == HPS_OK);
+}
+
+static void read_request(hps_iso8583_dto_t *dto, const uint8_t *bytes, size_t length)
+{
+    hps_iso8583_ctx_t ctx;
+    start_dto(dto);
+    ctx.dto = dto;
+    ctx.prf = &hps_iso8583_ecd_request;
+    assert(hps_iso8583_msg_unpack(&ctx, bytes, length) == length);
+}
+
+static void write_response(hps_byte_buffer_t *out, hps_iso8583_dto_t *dto)
+{
+    hps_iso8583_ctx_t ctx;
+    hps_iso8583_msg_t meta;
+    ctx.dto = dto;
+    ctx.prf = &hps_iso8583_ecd_response;
+    assert(hps_iso8583_msg_append(out, &ctx, &meta) == HPS_OK);
+    assert(hps_iso8583_dto_release(dto) == HPS_OK);
+}
+
+static bool put_text(hps_iso8583_dto_t *dto, uint16_t de, const char *s)
+{
+    return hps_iso8583_dto_set(dto, de, (const uint8_t *)s, strlen(s)) == HPS_OK;
+}
+
+static size_t read_text(const hps_iso8583_dto_t *dto, uint16_t de, char *out, size_t cap)
+{
+    size_t n;
+    hps_status_t st;
+    assert(cap);
+    st = hps_iso8583_dto_get(dto, de, (uint8_t *)out, cap-1u, &n);
+    if (st == HPS_ERR_OUT_OF_RANGE) return 0u;
+    assert(st == HPS_OK);
+    out[n] = '\0';
+    return n;
+}
+
+static bool read_mti(const hps_iso8583_dto_t *dto, char *out)
+{
+    out[4] = '\0';
+    return hps_iso8583_dto_get_mti(dto, (uint8_t *)out) == HPS_OK;
+}
+
+static bool has_field(const hps_iso8583_dto_t *dto, uint16_t de)
+{
+    bool present;
+    assert(hps_iso8583_dto_has(dto, de, &present) == HPS_OK);
+    return present;
+}
+
+static unsigned field_count(const hps_iso8583_dto_t *dto)
+{
+    uint16_t i;
+    unsigned n = 0u;
+    for (i = 1u; i <= HPS_ISO8583_FIELDS; ++i)
+        if (has_field(dto, i)) ++n;
+    return n;
+}
+
 static void check_request(transaction_t *t, const char *mti, const char *proc,
                           const char *func, const char *de48)
 {
     uint8_t bytes[1024];
     hps_byte_buffer_t b = test_buffer(bytes, sizeof(bytes));
-    iso8583_dto_t msg;
+    hps_iso8583_dto_t msg;
     char field[64];
     bool initial = !strcmp(mti,"0100") || !strcmp(mti,"0200");
     assert(transaction_flow_encode(&exchange,t,&b));
     assert(b.length > 5 && bytes[0]==0x60);
-    assert(iso8583_message_unpack(&msg,hps_bytes_view_make(bytes+5,b.length-5),
-                                  &ecd_iso8583_request_profile)==HPS_OK);
-    assert(iso8583_get_mti(&msg,field) && !strcmp(field,mti));
-    assert(iso8583_get_str(&msg,3,field,sizeof(field))==6 && !strcmp(field,proc));
-    if (t->c_iso_msg_type==isoVenonRegister) assert(!iso8583_has_field(&msg,4));
-    else assert(iso8583_get_str(&msg,4,field,sizeof(field))==12 && !strcmp(field,t->amount));
-    assert(iso8583_get_str(&msg,62,field,sizeof(field))>=5 && !strncmp(field+2,func,3));
-    assert(iso8583_has_field(&msg,48)==(de48!=NULL));
-    if (de48) assert(iso8583_get_str(&msg,48,field,sizeof(field))==strlen(de48) && !strcmp(field,de48));
-    assert(iso8583_has_field(&msg,2) && iso8583_has_field(&msg,64));
-    assert(iso8583_has_field(&msg,35)==initial && iso8583_has_field(&msg,52)==initial);
-    assert(iso8583_has_field(&msg,37)==(!strcmp(mti,"0220")));
+    read_request(&msg,bytes+5,b.length-5);
+    assert(read_mti(&msg,field) && !strcmp(field,mti));
+    assert(read_text(&msg,3,field,sizeof(field))==6 && !strcmp(field,proc));
+    if (t->c_iso_msg_type==isoVenonRegister) assert(!has_field(&msg,4));
+    else assert(read_text(&msg,4,field,sizeof(field))==12 && !strcmp(field,t->amount));
+    assert(read_text(&msg,62,field,sizeof(field))>=5 && !strncmp(field+2,func,3));
+    assert(has_field(&msg,48)==(de48!=NULL));
+    if (de48) assert(read_text(&msg,48,field,sizeof(field))==strlen(de48) && !strcmp(field,de48));
+    assert(has_field(&msg,2) && has_field(&msg,64));
+    assert(has_field(&msg,35)==initial && has_field(&msg,52)==initial);
+    assert(has_field(&msg,37)==(!strcmp(mti,"0220")));
     if (t->c_iso_msg_type==isoVenonRegister) {
         static const unsigned fields[]={2,3,11,12,13,22,24,25,35,41,48,49,52,62,64};
         size_t i;
         for (i=0;i<sizeof(fields)/sizeof(fields[0]);++i)
-            assert(iso8583_has_field(&msg,fields[i]));
+            assert(has_field(&msg,fields[i]));
     }
-    assert(msg.count == (initial ? (de48 && t->c_iso_msg_type!=isoVenonRegister ? 16 : 15) : (!strcmp(mti,"0220") ? 15 : 14)));
+    assert(field_count(&msg) == (initial ? (de48 && t->c_iso_msg_type!=isoVenonRegister ? 16 : 15) : (!strcmp(mti,"0220") ? 15 : 14)));
+    assert(hps_iso8583_dto_release(&msg) == HPS_OK);
 }
 
 static bool reply(transaction_t *t, const char *mti, const char *proc, const char *stan,
@@ -98,14 +165,14 @@ static bool reply(transaction_t *t, const char *mti, const char *proc, const cha
 {
     uint8_t bytes[1024] = {0x60,1,0x29,1,0x29};
     hps_byte_buffer_t out = test_buffer(bytes+5, sizeof(bytes)-5);
-    iso8583_dto_t m;
-    iso8583_init(&m);
-    assert(iso8583_message_set_mti(&m,mti));
-    assert(iso8583_put_str(&m,3,proc) && iso8583_put_str(&m,4,"000000100000"));
-    assert(iso8583_put_str(&m,11,stan) && iso8583_put_str(&m,39,rc) && iso8583_put_str(&m,41,tid));
-    if (rrn) assert(iso8583_put_str(&m,37,rrn));
-    if (offer) assert(iso8583_put_str(&m,48,offer));
-    assert(iso8583_message_pack(&out,&m,&ecd_iso8583_response_profile)==HPS_OK);
+    hps_iso8583_dto_t m;
+    start_dto(&m);
+    assert(hps_iso8583_dto_set_mti(&m,(const uint8_t *)(mti)) == HPS_OK);
+    assert(put_text(&m,3,proc) && put_text(&m,4,"000000100000"));
+    assert(put_text(&m,11,stan) && put_text(&m,39,rc) && put_text(&m,41,tid));
+    if (rrn) assert(put_text(&m,37,rrn));
+    if (offer) assert(put_text(&m,48,offer));
+    write_response(&out, &m);
     return transaction_flow_decode(&exchange,t,bytes,(int)out.length+5);
 }
 
@@ -278,7 +345,6 @@ menu_result_t ui_show_menu(menu_t *menu) {
 }
 bool ui_show_dialog(int type,int count,...) {
 #if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    if(type==DIALOG_CANCEL_OK && count==3) return confirm;
 #endif
     if (registering && type == DIALOG_SHOW_SLEEP) {
         va_list args;
@@ -427,54 +493,55 @@ bool hal_net_temporary_dial(void) { return false; }
 int mdm_send(unsigned char *p,int n) { (void)p;(void)n;assert(0);return 0; }
 int mdm_recv(unsigned char *p,unsigned short *n) { (void)p;(void)n;assert(0);return 0; }
 int net_send_raw(int sock,net_transport_proto proto,const unsigned char *data,int n) {
-    iso8583_dto_t m;
+    hps_iso8583_dto_t m;
     char mti[5];
     (void)sock;(void)proto;
     assert(n>7);
-    assert(iso8583_message_unpack(&m,hps_bytes_view_make(data+7,n-7),&ecd_iso8583_request_profile)==HPS_OK);
-    assert(iso8583_get_mti(&m,mti));
+    read_request(&m,data+7,n-7);
+    assert(read_mti(&m,mti));
     if(registering) {
         char field[32];
         assert(!strcmp(mti,"0100") && !has_file && !debits && !inquiries && ++registrations==1);
-        assert(!iso8583_has_field(&m,4) && iso8583_has_field(&m,52));
-        assert(iso8583_get_str(&m,3,field,sizeof(field))==6 && !strcmp(field,"100110"));
+        assert(!has_field(&m,4) && has_field(&m,52));
+        assert(read_text(&m,3,field,sizeof(field))==6 && !strcmp(field,"100110"));
         {
             ecd_tlv_list_t list;
             const bool skipped = fault == SKIP_ID || fault == CLEAR_ID || fault == RETRY_SKIP;
             const char *expected = skipped ? "09123456789|1111111111" : "09123456789|0012345679";
-            assert(iso8583_get_str(&m,48,field,sizeof(field)) == 26u);
+            assert(read_text(&m,48,field,sizeof(field)) == 26u);
             assert(!memcmp(field, "9116", 4u) && !strcmp(field + 4, expected));
             assert(ecd_tlv_parse(field, 26u, &list));
             assert(list.length == 1u && list.data[0].tag == 0x91u && list.data[0].length == 22u);
             assert(!strcmp(list.data[0].value, expected));
         }
+        assert(hps_iso8583_dto_release(&m) == HPS_OK);
         return fault==SHORT_WRITE ? n-1 : n;
     }
     if(!strcmp(mti,"0100")) {
-        assert(!has_file && !debits && !iso8583_has_field(&m,48));
+        assert(!has_file && !debits && !has_field(&m,48));
         ++inquiries;
     } else {
         assert(!strcmp(mti,"0200") && has_file && inquiries==1);
-        assert(iso8583_get_str(&m,48,selected,sizeof(selected)));
+        assert(read_text(&m,48,selected,sizeof(selected)));
         ++debits;
-        if(fault==SHORT_WRITE) return n-1;
     }
-    return n;
+    assert(hps_iso8583_dto_release(&m) == HPS_OK);
+    return debits && fault==SHORT_WRITE ? n-1 : n;
 }
 int net_recv_framed(int sock,net_transport_proto proto,unsigned char *bytes,int cap) {
-    iso8583_dto_t m;
+    hps_iso8583_dto_t m;
     hps_byte_buffer_t b = test_buffer(bytes+7, (size_t)cap-7);
     (void)sock;(void)proto;
     if((debits || registering) && fault==TIMEOUT) return -13;
-    iso8583_init(&m);
-    assert(iso8583_message_set_mti(&m,debits?"0210":"0110"));
-    assert(iso8583_put_str(&m,3,registering?"100110":debits?"100112":"100111"));
-    assert(iso8583_put_str(&m,11,debits?"000124":"000123"));
-    assert(iso8583_put_str(&m,37,debits?"100000000002":"100000000001"));
-    assert(iso8583_put_str(&m,39,fault==DUPLICATE?"02":fault==DECLINED?"51":"00"));
-    assert(iso8583_put_str(&m,41,"12345678"));
-    if(!debits && !registering) assert(iso8583_put_str(&m,48,fault==BAD_OFFER?"90052|bad":quote));
-    assert(iso8583_message_pack(&b,&m,&ecd_iso8583_response_profile)==HPS_OK);
+    start_dto(&m);
+    assert(hps_iso8583_dto_set_mti(&m,(const uint8_t *)(debits?"0210":"0110")) == HPS_OK);
+    assert(put_text(&m,3,registering?"100110":debits?"100112":"100111"));
+    assert(put_text(&m,11,debits?"000124":"000123"));
+    assert(put_text(&m,37,debits?"100000000002":"100000000001"));
+    assert(put_text(&m,39,fault==DUPLICATE?"02":fault==DECLINED?"51":"00"));
+    assert(put_text(&m,41,"12345678"));
+    if(!debits && !registering) assert(put_text(&m,48,fault==BAD_OFFER?"90052|bad":quote));
+    write_response(&b, &m);
     bytes[0]=(unsigned char)((b.length+5)>>8);
     bytes[1]=(unsigned char)(b.length+5);
     bytes[2]=0x60;
@@ -613,7 +680,7 @@ static void check_management(int number, int keys, int valid)
     transaction_t t;
     uint8_t bytes[1024];
     hps_byte_buffer_t b = test_buffer(bytes,sizeof(bytes));
-    iso8583_dto_t msg;
+    hps_iso8583_dto_t msg;
     char field[64], expected[16];
     uint8_t expected_key[16], expected_mac[8];
     assert(transaction_init(&t,isoManagement,keys ? payment_switch.keys_code : payment_switch.info_code));
@@ -622,60 +689,23 @@ static void check_management(int number, int keys, int valid)
     if (!valid) return;
     assert(b.length > 13u);
     if (keys_ready) memset(expected_key,0x11,sizeof(expected_key));
-    else assert(iso_hex_to_bin(payment_switch.initial_mac_hex,32u,expected_key,16u)==16u);
+    else assert(hps_hex_decode(payment_switch.initial_mac_hex,32u,expected_key,16u)==HPS_OK);
     assert(des_calculate_legacy_mac(expected_mac,bytes+5,b.length-13u,expected_key));
     assert(!memcmp(expected_mac,bytes+b.length-8u,8u));
-    assert(iso8583_message_unpack(&msg,hps_bytes_view_make(bytes+5,b.length-5),
-                                 &ecd_iso8583_request_profile)==HPS_OK);
-    assert(iso8583_get_mti(&msg,field) && !strcmp(field,"0800"));
+    read_request(&msg,bytes+5,b.length-5);
+    assert(read_mti(&msg,field) && !strcmp(field,"0800"));
     sprintf(expected,"%06d",number);
-    assert(iso8583_get_str(&msg,11,field,sizeof(field))==6 && !strcmp(field,expected));
-    assert(iso8583_get_str(&msg,62,field,sizeof(field))>=5 && !strncmp(field+2,keys?"996":"995",3));
-    if (!stored_tid[0]) assert(!iso8583_get_str(&msg,41,field,sizeof(field)));
-    else assert(iso8583_get_str(&msg,41,field,sizeof(field))==8 && !strcmp(field,stored_tid));
+    assert(read_text(&msg,11,field,sizeof(field))==6 && !strcmp(field,expected));
+    assert(read_text(&msg,62,field,sizeof(field))>=5 && !strncmp(field+2,keys?"996":"995",3));
+    if (!stored_tid[0]) assert(!read_text(&msg,41,field,sizeof(field)));
+    else assert(read_text(&msg,41,field,sizeof(field))==8 && !strcmp(field,stored_tid));
+    assert(hps_iso8583_dto_release(&msg) == HPS_OK);
 }
 
 /* Synthetic switch responses. No socket, payment or key installation. */
 #include "build/venon_config.h"
 
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-extern int test_iso_choice(unsigned int choice);
-static int queued_confirms, queued_reversals;
-int followup_count(bool ok) { return ok ? queued_confirms : queued_reversals; }
-const i18n_text_t *text_item(text_id_t id)
-{
-    static const i18n_text_t all[] = {
-#define APP_TEXT_ROW(name, fa, en) {{ fa, en }},
-#include "app/i18n/text_catalog.h"
-#undef APP_TEXT_ROW
-    };
-    return &all[id];
-}
-const char *lang_resolve(const i18n_text_t *item) { return item->text[LANG_EN]; }
-
-static void check_selector(void)
-{
-    assert(!payment_debug_legacy_iso());
-    confirm=0;
-    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
-    confirm=1;
-    has_file=1;
-    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
-    has_file=0;
-    queued_confirms=1;
-    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
-    queued_confirms=0;
-    queued_reversals=1;
-    assert(test_iso_choice(2) && !payment_debug_legacy_iso());
-    queued_reversals=0;
-    assert(test_iso_choice(2) && payment_debug_legacy_iso());
-    assert(test_iso_choice(1) && !payment_debug_legacy_iso());
-    assert(!test_menu_usage());
-    puts("PASS support menu, cancellation, pending/queue guard, both choices and pool release");
-}
-#endif
-
-static void check_all_routes(void)
+static void check_all_routes(FILE *packets)
 {
     static const struct { char kind; const char *reply_mti; const char *code; } cases[]={
         {isoManagement,"0810","990000"}, {isoManagement,"0810","990000"},
@@ -693,9 +723,7 @@ static void check_all_routes(void)
     size_t i;
     for (i=0;i<sizeof(cases)/sizeof(cases[0]);++i) {
         transaction_t base=sample();
-        uint8_t bytes[1024], reference[1024];
-        size_t used=0;
-        int pass;
+        uint8_t bytes[1024];
         base.c_iso_msg_type=cases[i].kind;
         if(i<2u) base.process_code=i ? payment_switch.keys_code : payment_switch.info_code;
         strcpy(base.reference.rrn,"123456789012");
@@ -710,37 +738,20 @@ static void check_all_routes(void)
             base.service.venon.market='2';
             strcpy(base.service.venon.credit,"000000030000");
         }
-        for(pass=0;pass<2;++pass) {
-            transaction_t t=base;
+        {
             hps_byte_buffer_t buf=test_buffer(bytes,sizeof(bytes));
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-            payment_debug_select_iso(pass!=0);
-#else
-            if (pass) break;
-#endif
-            if(!transaction_flow_encode(&exchange,&t,&buf)) {
-                fprintf(stderr,"Unexpected failure on route %u pass %d\n",(unsigned)i,pass);
-                assert(0);
+            size_t j;
+            assert(transaction_flow_encode(&exchange,&base,&buf));
+            if (packets) {
+                for (j=0; j<buf.length; ++j)
+                    fprintf(packets,"%02x",(unsigned)bytes[j]);
+                fputc('\n', packets);
             }
-            assert(exchange.legacy_iso==(pass!=0));
-            if(!pass) {
-                used=buf.length;
-                memcpy(reference,bytes,used);
-            } else assert(buf.length==used && !memcmp(reference,bytes,used));
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-            /* A preference change must not change this response's decoder. */
-            payment_debug_select_iso(!pass);
-#endif
-            assert(reply(&t,cases[i].reply_mti,cases[i].code,"000123","12345678","05",NULL,NULL));
-            assert(exchange.legacy_iso==(pass!=0) && t.result.action_code==5);
+            assert(reply(&base,cases[i].reply_mti,cases[i].code,"000123","12345678","05",NULL,NULL));
+            assert(base.result.action_code==5);
         }
     }
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    payment_debug_select_iso(false);
-    puts("PASS 21 routes: identical new/legacy bytes incl MAC and matching synthetic declines");
-#else
-    puts("PASS 21 routes: new engine and matching synthetic declines");
-#endif
+    puts("PASS 21 routes and matching synthetic declines");
 }
 
 int main(int argc, char **argv)
@@ -752,13 +763,9 @@ int main(int argc, char **argv)
     const char *bad[]={NULL,"1|0","2|30000","90022|","90033|5","90042|1x","90082|100001",
         "900F2|1234567890123","90042|-1","90041|xx","90052|1|0","91031|0",
         "90031|090031|0","90041|0","90031|0F","90GG1|0","90031;0"};
-    (void)argv;
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    check_selector();
-    payment_debug_select_iso(argc>1);
-#else
-    (void)argc;
-#endif
+    FILE *packets = argc > 1 ? fopen(argv[1],"wb") : NULL;
+    assert(argc == 1 || packets);
+    assert(test_pool_init(hps_lock_single_owner()) == HPS_OK);
     keys_ready=false;
     stored_tid="";
     check_management(1,0,1);
@@ -773,10 +780,8 @@ int main(int argc, char **argv)
     stored_tid="12345678";
     check_management(125,0,1);
     check_management(126,1,1);
-    check_all_routes();
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    payment_debug_select_iso(argc>1);
-#endif
+    check_all_routes(packets);
+    if (packets) assert(fclose(packets) == 0);
     puts("PASS 0800 bootstrap and configured 995/996 DE11, DE41, DE62, DE64 initial/working");
     assert(venon_paid_amount(&max,"999999999999",paid) && !strcmp(paid,"000000000000"));
     assert(!venon_total_valid("") && !venon_total_valid("0") && !venon_total_valid("1000000000000"));

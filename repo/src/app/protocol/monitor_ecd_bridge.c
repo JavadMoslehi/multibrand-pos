@@ -149,7 +149,6 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
     char *tid_cfg = NULL;
 
     if (!exchange) return -1;
-    exchange->legacy_iso = payment_debug_legacy_iso();
     exchange->request_ready = false;
     exchange->response_ready = false;
     if (!msg || !hps_byte_buffer_data(msg) || !tr) {
@@ -266,11 +265,7 @@ int monitor_ecd_pack_message(payment_exchange_t *exchange, hps_byte_buffer_t *ms
         ecd_operator_code_set(&dto.operator_code, map_operator_code(tr->service.recharge.operator_type));
 
     if (op == TXN_OP_VENON_REGISTER) dto.venon_registration = tr->service.venon_registration;
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    LOG_DBG(LOG_MOD_ISO, "ECD pack op=%d engine=%s", (int)op,
-            exchange->legacy_iso ? "legacy" : "hps");
-#endif
-    if (!ecd_pack_selected(exchange->legacy_iso, &dto, monitor_ecd_mac_cb, &op, wire_buf, sizeof(wire_buf), &wire_len)) {
+    if (!ecd_switch_pack_wire(&dto, monitor_ecd_mac_cb, &op, wire_buf, sizeof(wire_buf), &wire_len)) {
         LOG_ERR(LOG_MOD_ECD, "ECD request encoding failed: op=%d stan=%lu", (int)op, (unsigned long)dto.stan);
         hps_secure_zero(wire_buf, sizeof(wire_buf));
         txndto_clear_sensitive(&dto);
@@ -400,10 +395,7 @@ int monitor_ecd_unpack_message(payment_exchange_t *exchange, const unsigned char
     op = map_monitor_op(tr);
     txndto_init(&dto, op);
 
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    LOG_DBG(LOG_MOD_ISO, "ECD unpack engine=%s", exchange->legacy_iso ? "legacy" : "hps");
-#endif
-    if (!ecd_unpack_selected(exchange->legacy_iso, res, (size_t)len, false, &dto)) {
+    if (!ecd_switch_unpack_wire(res, (size_t)len, false, &dto)) {
         LOG_ERR(LOG_MOD_ECD, "ECD response decoding failed: op=%d payload_bytes=%d", (int)op, len);
         return -1;
     }
@@ -555,7 +547,7 @@ void monitor_ecd_log_frame(const char *transport, bool receive, bool framed,
     if (body[0] != 0x08u || body[1] != (receive ? 0x10u : 0x00u)) {
         return;
     }
-    if (ecd_trace_fields(payment_debug_legacy_iso(), body, length - body_offset,
+    if (ecd_trace_fields(body, length - body_offset,
                          stan, response, &has_tid)) {
         if (receive) {
             LOG_DBG(LOG_MOD_NET, "ECD RX STAN=%s DE39=%s", stan, response);

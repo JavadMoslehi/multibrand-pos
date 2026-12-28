@@ -43,9 +43,6 @@ hps_size_t example(size_t w, size_t h)
 | `hps_net_endpoint_t` | `hps_net_endpoint_make` | `Inc/hps/net/hps_net_endpoint.h` | `Src/hps/net/hps_net_endpoint.c` |
 | `hps_input_spec_t` | `hps_input_spec_make` | `Inc/hps/ui/hps_input_spec.h` | `Src/hps/ui/hps_input_spec.c` |
 | `hps_i18n_language_t` | `hps_i18n_language_make` | `Inc/hps/i18n/hps_i18n.h` | `Src/hps/i18n/hps_i18n_language.c` |
-| `iso8583_length_t` | `iso8583_length_make` | `Inc/hps/iso8583/iso8583_length.h` | `Src/hps/iso8583/iso8583_length.c` |
-| `iso8583_field_codec_t` | `iso8583_field_codec_make` | `Inc/hps/iso8583/iso8583_field_codec.h` | `Src/hps/iso8583/iso8583_field_codec.c` |
-| `iso8583_field_def_t` | `iso8583_field_def_make` | `Inc/hps/iso8583/iso8583_field_def.h` | `Src/hps/iso8583/iso8583_field_def.c` |
 | `interval_date_time` | `interval_date_time_make` | `Inc/app/time/interval_date_time.h` | `Src/app/time/interval_date_time.c` |
 | `terminal_display_options_t` | `terminal_display_options_make` | `Inc/app/config/terminal_display_options.h` | `Src/app/config/terminal_display_options.c` |
 | `terminal_receipts_options_t` | `terminal_receipts_options_make` | `Inc/app/config/terminal_receipts_options.h` | `Src/app/config/terminal_receipts_options.c` |
@@ -73,7 +70,6 @@ hps_size_t example(size_t w, size_t h)
 - `timer_make(timeout, timer_number)` به ترتیب فیلدهای ساختار عمل می‌کند. ترتیب آرگومان‌های `timer_timer(self, timer_number, timeout)` و نام‌های قدیمی `timer_get_time_out` و `timer_set_time_out` حفظ شده‌اند.
 - آدرس‌های شبکه و متن زبان به دادهٔ فراخواننده اشاره دارند. فراخواننده باید تا پایان استفاده از ساختار آن داده را معتبر نگه دارد.
 - برای دو نمای `hps_bytes_view` و `hps_str_view`، تابع make و setter مشترک داده و طول در سورس قرار گرفته‌اند تا هر آرگومان یک بار ارزیابی شود و طول برای NULL صفر شود. از INIT فقط با محدودهٔ معتبر استفاده کنید.
-- `iso8583_mti_make` چهار کاراکتر و قالب را می‌گیرد. `iso8583_mti_set_digit` فقط اندیس ۰ تا ۳ و کاراکترهای '0' تا '9' را می‌پذیرد. از تغییر مستقیم دادهٔ تراکنش در حال ارسال خودداری کنید.
 - برای بازه‌های عددی، `HPS_RANGE_DECLARE` در هدر و `HPS_RANGE_IMPLEMENT` در فایل سورس تعریف نوع را کامل می‌کنند. `HPS_RANGE_INIT`، `hps_range_make` و دسترسی به دو سر بازه در تست مقادیر نمونه دارند.
 - بافرهای دارای ظرفیت و مالکیت، رکوردهای مالی، رمزها، قفل‌ها، وضعیت زندهٔ تایمر، جدول‌های callback، انواع خصوصی پیاده‌سازی و هدرهای SDK سازنده و setter عمومی جدید نگرفته‌اند. نوع و ترتیب فیلدهای ساختارهای قبلی عوض نشده است.
 
@@ -91,3 +87,5 @@ sh tests/run_venon.sh
 ```
 
 تست اول مقداردهی ثابت و زمان اجرا، تابع و ماکرو، دسترسی اعضا، NULL، ارزیابی یک‌باره، بازه‌ها و تفاوت C89 و C99 را می‌آزماید. تست ونون از شبکه و کارت شبیه‌سازی‌شده استفاده می‌کند. ساخت نهایی ARM با SDK اختصاصی و تست فیزیکی پایانه در این محیط انجام نشده‌اند.
+
+برای قواعد پیام، انواع شمارشی و نحوهٔ مقداردهی DTO به [راهنمای ISO 8583](../inc/hps/iso8583_engine/README.fa.md) مراجعه کنید.

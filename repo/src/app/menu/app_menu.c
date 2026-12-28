@@ -3247,47 +3247,6 @@ static menu_result menu_support_run_tcp_test(void *obj, size_t obj_size) {
 
 #if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
 #include "app/config/terminal_config.h"
-#include "service/payment_switch.h"
-
-/* Temporary diagnostic selector, owned by the support event loop. */
-static menu_result menu_select_iso(bool legacy)
-{
-    if (legacy != payment_debug_legacy_iso()) {
-        if (terminal_has_pending_transactions() || followup_count(true) != 0 ||
-            followup_count(false) != 0) {
-            ui_show_dialog(DIALOG_SHOW_ANY_KEY, 2, TXT(MODE_UNCHANGED), TXT(PENDING_TRANSACTION));
-            return MENU_STAY;
-        }
-        if (!ui_show_dialog(DIALOG_CANCEL_OK, 3,
-                payment_debug_legacy_iso() ? TXT(ISO_ACTIVE_OLD) : TXT(ISO_ACTIVE_NEW),
-                TXT(ISO_CHOOSE), legacy ? TXT(ISO_ENGINE_OLD) : TXT(ISO_ENGINE_NEW)))
-            return MENU_STAY;
-        payment_debug_select_iso(legacy);
-    }
-    ui_show_dialog(DIALOG_SHOW_ANY_KEY, 1,
-                   payment_debug_legacy_iso() ? TXT(ISO_ACTIVE_OLD) : TXT(ISO_ACTIVE_NEW));
-    return MENU_STAY;
-}
-
-static menu_result menu_iso_new(void *obj, size_t size)
-{
-    (void)obj; (void)size;
-    return menu_select_iso(false);
-}
-
-static menu_result menu_iso_old(void *obj, size_t size)
-{
-    (void)obj; (void)size;
-    return menu_select_iso(true);
-}
-
-static bool menu_attach_iso(Menu *parent)
-{
-    Menu *engines = menu_add_sub_i18n(parent, TXT_ITEM(ISO_ENGINE), NULL, NULL, 0u, NULL, NULL, 0u);
-    return engines &&
-        menu_add_sub_i18n(engines, TXT_ITEM(ISO_ENGINE_NEW), menu_iso_new, NULL, 0u, NULL, NULL, 0u) &&
-        menu_add_sub_i18n(engines, TXT_ITEM(ISO_ENGINE_OLD), menu_iso_old, NULL, 0u, NULL, NULL, 0u);
-}
 
 static menu_result menu_debug_followup(enum terminal_debug_followup selected)
 {
@@ -3406,7 +3365,7 @@ menu_result menu_support(void *obj, size_t obj_size) {
 	managerMenu = menu_create_i18n(TXT_ITEM(SUPPORT), NULL, NULL, 0u, NULL, NULL, 0u);
 	if (!managerMenu) return MENU_STAY;
 #if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-    if (!menu_attach_iso(managerMenu) || !menu_attach_followup_tests(managerMenu, obj, obj_size)) {
+    if (!menu_attach_followup_tests(managerMenu, obj, obj_size)) {
         LOG_ERR(LOG_MOD_APP, "Failed to allocate transaction test menu");
         menu_destroy_menu(managerMenu);
         return MENU_STAY;

@@ -52,7 +52,7 @@ for std in ${HPS_CXX_STANDARDS-c++98 c++11 c++14 c++17 c++20 c++23}; do
     printf 'PASS %s: HPS public headers\n' "$std"
 done
 
-for header in src/hps/cache/cache_internal.h src/hps/iso8583/iso8583_internal.h src/hps/memory/hps_region_internal.h; do
+for header in src/hps/cache/cache_internal.h src/hps/iso8583_engine/*.h src/hps/memory/hps_region_internal.h; do
     printf '#include "%s"\nint hps_header_probe;\n' "$header" |
         "$cc" -x c -std=c89 $c_flags -I. -Iinc -fsyntax-only -
 done

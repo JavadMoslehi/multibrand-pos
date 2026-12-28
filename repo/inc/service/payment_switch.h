@@ -13,7 +13,6 @@ typedef struct payment_exchange_s {
     bool tx_is_info;
     bool request_ready;
     bool response_ready;
-    bool legacy_iso; /* Snapshot for this exchange only, never persisted. */
 } payment_exchange_t;
 
 typedef struct payment_switch_s {
@@ -26,13 +25,6 @@ typedef struct payment_switch_s {
     void (*trace)(const char *, bool, bool, const uint8_t *, size_t);
     bool (*merchant_utf8)(const char *, char *, size_t);
 } payment_switch_t;
-
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-bool payment_debug_legacy_iso(void);
-void payment_debug_select_iso(bool legacy);
-#else
-#define payment_debug_legacy_iso() false
-#endif
 
 /* Exactly one provider is linked by the target. */
 extern const payment_switch_t payment_switch;

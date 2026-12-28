@@ -5,11 +5,8 @@
 #include "app/log/debug.h"
 #include "hps/string/cstr.h"
 
-#if defined(POS_DEBUG_FOLLOWUP) && !defined(RELEASE)
-#define ECD_COMPARE_ENGINES
-#include "app/ecd/ecd_iso8583_profile.h"
-#include "hps/iso8583/iso8583_engine.h"
-#endif
+#include "hps/iso8583_engine/hps_iso8583_engine.h"
+#include "hps/iso8583_engine/hps_iso8583_ecd_profile.h"
 #include "hps/container/hps_view.h"
 #include "app/ecd/ecd_tlv.h"
 #include "hps/encoding/hps_number_text.h"
@@ -243,38 +240,18 @@ static bool venon_op(txn_op_type_t op)
            op == TXN_OP_VENON_CONFIRM || op == TXN_OP_VENON_REVERSAL;
 }
 
-/* Per-call storage. Only one of the two DTOs is live, even in Debug. */
+/* A private pool and DTO belong to one encode or decode operation. */
 typedef struct {
     hps_iso8583_dto_t dto;
     hps_mempool_t pool;
     uint8_t bytes[2048];
     unsigned short stack[1];
     unsigned char live[1];
-} ecd_workspace_t;
-
-typedef struct {
-    union {
-        ecd_workspace_t current;
-#ifdef ECD_COMPARE_ENGINES
-        iso8583_dto_t old;
-#endif
-    } data;
-    bool legacy;
 } ecd_packet_t;
 
-static bool packet_open(ecd_packet_t *p, bool legacy)
+static bool packet_open(ecd_packet_t *w)
 {
-    ecd_workspace_t *w = &p->data.current;
     hps_lock_t owner = hps_lock_single_owner();
-    p->legacy = legacy;
-    if (legacy) {
-#ifdef ECD_COMPARE_ENGINES
-        iso8583_init(&p->data.old);
-        return true;
-#else
-        return false;
-#endif
-    }
     return hps_mempool_init_with_lock(&w->pool, w->bytes, w->stack, w->live,
                sizeof(w->bytes), 1u, owner) == HPS_OK &&
            hps_iso8583_dto_init(&w->dto, &w->pool, owner) == HPS_OK;
@@ -282,7 +259,7 @@ static bool packet_open(ecd_packet_t *p, bool legacy)
 
 static bool packet_close(ecd_packet_t *p, bool ok)
 {
-    if (!p->legacy && hps_iso8583_dto_release(&p->data.current.dto) != HPS_OK)
+    if (hps_iso8583_dto_release(&p->dto) != HPS_OK)
         ok = false;
     hps_secure_zero(p, sizeof(*p));
     return ok;
@@ -290,27 +267,18 @@ static bool packet_close(ecd_packet_t *p, bool ok)
 
 static bool packet_set_mti(ecd_packet_t *p, const char *mti)
 {
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy) return iso8583_message_set_mti(&p->data.old, mti);
-#endif
-    return hps_iso8583_dto_set_mti(&p->data.current.dto, (const uint8_t *)mti) == HPS_OK;
+    return hps_iso8583_dto_set_mti(&p->dto, (const uint8_t *)mti) == HPS_OK;
 }
 
 static bool packet_mti(ecd_packet_t *p, char mti[5])
 {
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy) return iso8583_get_mti(&p->data.old, mti);
-#endif
     mti[4] = '\0';
-    return hps_iso8583_dto_get_mti(&p->data.current.dto, (uint8_t *)mti) == HPS_OK;
+    return hps_iso8583_dto_get_mti(&p->dto, (uint8_t *)mti) == HPS_OK;
 }
 
 static bool packet_put(ecd_packet_t *p, uint16_t de, const uint8_t *v, uint16_t n)
 {
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy) return iso8583_put_bytes(&p->data.old, de, v, n);
-#endif
-    return hps_iso8583_dto_set(&p->data.current.dto, de, v, n) == HPS_OK;
+    return hps_iso8583_dto_set(&p->dto, de, v, n) == HPS_OK;
 }
 
 static bool packet_put_text(ecd_packet_t *p, uint16_t de, const char *text)
@@ -326,10 +294,7 @@ static uint16_t packet_get_text(ecd_packet_t *p, uint16_t de, char *out, size_t 
     size_t n;
     if (!out || !cap) return 0u;
     out[0] = '\0';
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy) return iso8583_get_str(&p->data.old, de, out, cap);
-#endif
-    if (hps_iso8583_dto_get(&p->data.current.dto, de, (uint8_t *)out, cap-1u, &n) != HPS_OK)
+    if (hps_iso8583_dto_get(&p->dto, de, (uint8_t *)out, cap-1u, &n) != HPS_OK)
         return 0u;
     out[n] = '\0';
     return (uint16_t)n;
@@ -342,21 +307,7 @@ static bool packet_encode(ecd_packet_t *p, hps_byte_buffer_t *body,
     hps_iso8583_msg_t meta;
     hps_iso8583_mac_t mac;
     hps_status_t st;
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy) {
-        uint8_t tag[ECD_MAC_BYTES];
-        bool ok;
-        if (iso8583_message_pack(body, &p->data.old, &ecd_iso8583_request_profile) != HPS_OK)
-            return false;
-        if (!sign) return true;
-        ok = body->length >= ECD_MAC_BYTES &&
-            sign(body->data, body->length - ECD_MAC_BYTES, tag, user);
-        if (ok) hps_memcpy(body->data + body->length - ECD_MAC_BYTES, tag, sizeof(tag));
-        hps_secure_zero(tag, sizeof(tag));
-        return ok;
-    }
-#endif
-    ctx.dto = &p->data.current.dto;
+    ctx.dto = &p->dto;
     ctx.prf = &hps_iso8583_ecd_request;
     mac.de = ECD_MAC_FIELD;
     mac.sign = sign;
@@ -376,12 +327,7 @@ static hps_status_t packet_decode(ecd_packet_t *p, const uint8_t *body, size_t n
 {
     hps_iso8583_ctx_t ctx;
     hps_iso8583_msg_t meta;
-#ifdef ECD_COMPARE_ENGINES
-    if (p->legacy)
-        return iso8583_message_unpack(&p->data.old, hps_bytes_view_make(body, n),
-            zero ? &ecd_zero_pad_response_profile : &ecd_iso8583_response_profile);
-#endif
-    ctx.dto = &p->data.current.dto;
+    ctx.dto = &p->dto;
     ctx.prf = zero ? &hps_iso8583_ecd_response_zero : &hps_iso8583_ecd_response;
     return hps_iso8583_msg_unpack_ex(&ctx, body, n, &meta);
 }
@@ -921,14 +867,15 @@ static bool parse_response(ecd_packet_t *packet, const uint8_t *HPS_RESTRICT in_
     }
 }
 
-bool ecd_pack_selected(bool legacy, const transaction_dto_t *dto,
-    hps_iso8583_mac_fn sign, void *user, uint8_t *wire, size_t cap, size_t *written)
+bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
+    hps_iso8583_mac_fn sign, void *user, uint8_t *HPS_RESTRICT wire,
+    size_t cap, size_t *HPS_RESTRICT written)
 {
     ecd_packet_t packet;
     bool ok;
     if (!written) return false;
     *written = 0u;
-    if (!dto || !wire || !packet_open(&packet, legacy)) return false;
+    if (!dto || !wire || !packet_open(&packet)) return false;
     ok = build_request(&packet, dto, sign, user, wire, cap, written);
     if (!packet_close(&packet, ok)) {
         hps_secure_zero(wire, cap);
@@ -938,37 +885,24 @@ bool ecd_pack_selected(bool legacy, const transaction_dto_t *dto,
     return true;
 }
 
-bool ecd_unpack_selected(bool legacy, const uint8_t *wire, size_t length,
-    bool framed, transaction_dto_t *dto)
+bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT wire, size_t length,
+    bool framed, transaction_dto_t *HPS_RESTRICT dto)
 {
     ecd_packet_t packet;
     bool ok;
-    if (!wire || !dto || !packet_open(&packet, legacy)) return false;
+    if (!wire || !dto || !packet_open(&packet)) return false;
     ok = parse_response(&packet, wire, length, framed, dto);
     return packet_close(&packet, ok);
 }
 
-bool ecd_switch_pack_wire(const transaction_dto_t *HPS_RESTRICT dto,
-    hps_iso8583_mac_fn sign, void *user, uint8_t *HPS_RESTRICT wire,
-    size_t cap, size_t *HPS_RESTRICT written)
-{
-    return ecd_pack_selected(false, dto, sign, user, wire, cap, written);
-}
-
-bool ecd_switch_unpack_wire(const uint8_t *HPS_RESTRICT wire, size_t length,
-    bool framed, transaction_dto_t *HPS_RESTRICT dto)
-{
-    return ecd_unpack_selected(false, wire, length, framed, dto);
-}
-
 #ifndef RELEASE
-bool ecd_trace_fields(bool legacy, const uint8_t *body, size_t length,
+bool ecd_trace_fields(const uint8_t *body, size_t length,
     char stan[7], char response[3], bool *has_tid)
 {
     ecd_packet_t packet;
     bool ok;
     char tid[9];
-    if (!body || !stan || !response || !has_tid || !packet_open(&packet, legacy)) return false;
+    if (!body || !stan || !response || !has_tid || !packet_open(&packet)) return false;
     ok = packet_decode(&packet, body, length, false) == HPS_OK;
     if (ok) {
         (void)packet_get_text(&packet, 11u, stan, 7u);

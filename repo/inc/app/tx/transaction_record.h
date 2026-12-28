@@ -9,7 +9,7 @@
  *   - Stores ONLY non-sensitive persistent fields (masked PAN, STAN, RRN,
  *     AuthCode, Amount, Status, Timestamps).
  *   - Sensitive authorization data (PIN block, full Track2, host keys) belong
- *     strictly to ephemeral per-switch `iso_dto_t` (`Inc/iso8583/iso_dto.h`).
+ *     strictly to ephemeral per-switch `iso_dto_t` (`inc/app/iso8583/iso_dto.h`).
  *   - Standards: Strict ISO C99..C23, zero heap, zero SDK dependency.
  */
 

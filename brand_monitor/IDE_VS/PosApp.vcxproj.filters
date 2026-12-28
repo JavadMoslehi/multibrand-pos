@@ -127,11 +127,8 @@
     <Filter Include="hps\i18n">
       <UniqueIdentifier>{4E4D78A1-DAAA-51C0-B8E5-5255B64B0170}</UniqueIdentifier>
     </Filter>
-    <Filter Include="hps\iso8583_msg">
+    <Filter Include="hps\iso8583_engine">
       <UniqueIdentifier>{EA81AF05-E11E-41C8-A849-38329F9D9881}</UniqueIdentifier>
-    </Filter>
-    <Filter Include="hps\iso8583">
-      <UniqueIdentifier>{A34542FE-91D0-5BB1-8DDA-DD1CF596467B}</UniqueIdentifier>
     </Filter>
     <Filter Include="hps\log">
       <UniqueIdentifier>{078234DB-BE86-5490-BDEF-E1F095641546}</UniqueIdentifier>
@@ -281,9 +278,6 @@
     </ClCompile>
     <ClCompile Include="..\..\repo\src\app\customer\picc_test.c">
       <Filter>app\customer</Filter>
-    </ClCompile>
-    <ClCompile Include="..\..\repo\src\app\ecd\ecd_iso8583_profile.c">
-      <Filter>app\ecd</Filter>
     </ClCompile>
     <ClCompile Include="..\..\repo\src\app\ecd\ecd_switch_codec.c">
       <Filter>app\ecd</Filter>
@@ -597,59 +591,68 @@
     <ClCompile Include="..\..\repo\src\hps\i18n\hps_i18n.c">
       <Filter>hps\i18n</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_mti.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_ascii_profile.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_length.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_bcd.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_def.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_bitmap.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_bitmap.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_content.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_dto.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_dto.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_codec.c">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_ecd_profile.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_dto.c">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_engine.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_msg.c">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_field_codec.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583_msg\hps_iso_profiles.c">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_field_content.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_engine.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_format.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_codec.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_length.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_field_content.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_mac.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_format.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_msg.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_len_type.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_mti.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_length_encoding.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_pad.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_pad.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_prefix.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso8583_wire.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_presence.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
-    <ClCompile Include="..\..\repo\src\hps\iso8583\iso_mti_encoding.c">
-      <Filter>hps\iso8583</Filter>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_profile.c">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_rule.c">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_unit.c">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClCompile>
+    <ClCompile Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_wire.c">
+      <Filter>hps\iso8583_engine</Filter>
     </ClCompile>
     <ClCompile Include="..\..\repo\src\hps\log\hps_log.c">
       <Filter>hps\log</Filter>
@@ -1018,9 +1021,6 @@
       <Filter>app\ecd</Filter>
     </ClInclude>
     <ClInclude Include="..\..\repo\inc\app\ecd\ecd_ip_addr.h">
-      <Filter>app\ecd</Filter>
-    </ClInclude>
-    <ClInclude Include="..\..\repo\inc\app\ecd\ecd_iso8583_profile.h">
       <Filter>app\ecd</Filter>
     </ClInclude>
     <ClInclude Include="..\..\repo\inc\app\ecd\ecd_kcv_hex.h">
@@ -1737,65 +1737,80 @@
     <ClInclude Include="..\..\repo\inc\hps\i18n\hps_i18n.h">
       <Filter>hps\i18n</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_bitmap.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_dto.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_ascii_profile.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso8583.h">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_content.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583_msg\hps_iso_profiles.h">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_ctx.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\src\hps\iso8583_msg\hps_iso_internal.h">
-      <Filter>hps\iso8583_msg</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_dto.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_engine.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_ecd_profile.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_engine.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field_codec.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_field.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field_content.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_format.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_field_def.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_length.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_format.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_limits.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_len_type.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_mac.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_length.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_msg.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_length_encoding.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_pad.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_mti.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_presence.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_mti_type.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_profile.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_pad.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_profiles.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_profile.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_rule.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso8583_wire.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_transform.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\inc\hps\iso8583\iso_mti_encoding.h">
-      <Filter>hps\iso8583</Filter>
+    <ClInclude Include="..\..\repo\inc\hps\iso8583_engine\hps_iso8583_unit.h">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_bitmap.h">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_field_codec.h">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_internal.h">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_mti.h">
+      <Filter>hps\iso8583_engine</Filter>
+    </ClInclude>
+    <ClInclude Include="..\..\repo\src\hps\iso8583_engine\hps_iso8583_wire.h">
+      <Filter>hps\iso8583_engine</Filter>
     </ClInclude>
     <ClInclude Include="..\..\repo\inc\hps\log\hps_log.h">
       <Filter>hps\log</Filter>
@@ -2175,9 +2190,6 @@
     <ClInclude Include="..\..\repo\src\hps\cache\cache_internal.h">
       <Filter>hps\cache</Filter>
     </ClInclude>
-    <ClInclude Include="..\..\repo\src\hps\iso8583\iso8583_internal.h">
-      <Filter>hps\iso8583</Filter>
-    </ClInclude>
     <ClInclude Include="..\..\repo\src\hps\memory\hps_region_internal.h">
       <Filter>hps\memory</Filter>
     </ClInclude>
@@ -2267,7 +2279,7 @@
     <None Include="..\..\repo\inc\hps\mermaid-diagram.png">
       <Filter>hps</Filter>
     </None>
-    <None Include="..\..\repo\inc\hps\iso8583_msg\README.fa.md">
+    <None Include="..\..\repo\inc\hps\iso8583_engine\README.fa.md">
       <Filter>hps</Filter>
     </None>
     <None Include="..\..\repo\docs\i18n.fa.md">
@@ -2354,11 +2366,17 @@
     <None Include="..\..\repo\tests\ecd\test_followup_once.c">
       <Filter>tests\ecd</Filter>
     </None>
+    <None Include="..\..\repo\tests\ecd\request_sha256.txt">
+      <Filter>tests\ecd</Filter>
+    </None>
     <None Include="..\..\repo\tests\ecd\test_purchase.c">
       <Filter>tests\ecd</Filter>
     </None>
     <None Include="..\..\repo\tests\venon_test.c">
       <Filter>tests\ecd</Filter>
+    </None>
+    <None Include="..\..\repo\tests\hps\check_iso8583_engine.sh">
+      <Filter>tests\hps</Filter>
     </None>
     <None Include="..\..\repo\tests\hps\check_freestanding.sh">
       <Filter>tests\hps</Filter>
@@ -2367,6 +2385,9 @@
       <Filter>tests\hps</Filter>
     </None>
     <None Include="..\..\repo\tests\hps\test_enum_traits.c">
+      <Filter>tests\hps</Filter>
+    </None>
+    <None Include="..\..\repo\tests\hps\test_iso8583_engine.c">
       <Filter>tests\hps</Filter>
     </None>
     <None Include="..\..\repo\tests\hps\test_iso8583_portability.c">
