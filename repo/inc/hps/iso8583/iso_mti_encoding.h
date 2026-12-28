@@ -13,6 +13,7 @@ typedef enum {
     ISO_MTI_UINT16_BE /* Numeric value of the four decimal digits. */
 } iso_mti_encoding_t;
 
+
 #define ISO_MTI_ENCODING_ITEMS(item_) \
     item_(ISO_MTI_ASCII, "ISO_MTI_ASCII") \
     item_(ISO_MTI_BCD, "ISO_MTI_BCD") \
